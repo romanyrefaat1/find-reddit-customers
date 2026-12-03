@@ -15,4 +15,4 @@ This is how I suggest you offer PigenAI to each one:
 
 3. Acknowledge the tools they're comparing and gently introduce PigenAI as an all-in-one AI platform that provides access to multiple models for video generation, subtitles, and image creation under one affordable subscription, with a free tier.
 
-I gave you these 3 for free, I will also give you the other 3 for free, if you allow us to use this report on [ThreadScout](linkhere)
+I gave you these 3 for free, I will also give you the other 3 for free, if you allow us to use this report on [findredditcustomers](linkhere)

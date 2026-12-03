@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 const FAQS = [
   {
-    q: "How does ThreadScout find potential customers?",
+    q: `How does ${BRAND_CONFIG.name} find potential customers?`,
     a: "You provide your website URL and a description of your target audience. Our research agent analyzes what your product solves, searches relevant Reddit discussions for people describing those exact problems, evaluates the context, and ranks the strongest opportunities.",
   },
   {

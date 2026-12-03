@@ -1,5 +1,5 @@
 export const BRAND_CONFIG = {
-  name: "ThreadScout",
+  name: "FindRedditCustomers",
   tagline: "Customer discovery from real Reddit conversations.",
   description:
     "Give us your website and target audience. Our research agent discovers relevant Reddit conversations, identifies potential customers, and ranks the opportunities worth pursuing.",
@@ -24,7 +24,7 @@ export const BRAND_CONFIG = {
       description:
         "Let us showcase a sanitized, anonymized example of your results on our landing page.",
       consentLabel:
-        "I grant ThreadScout permission to publish a sanitized, anonymized summary or redacted example from this run on its public landing page.",
+        "I grant FindRedditCustomers permission to publish a sanitized, anonymized summary or redacted example from this run on its public landing page.",
       badge: "Save $0.50",
     },
   },

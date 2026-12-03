@@ -36,7 +36,6 @@ export async function createCheckoutSession(
       ? BRAND_CONFIG.pricing.showcase.price
       : BRAND_CONFIG.pricing.private.price;
 
-  // Enforce explicit consent requirement on the server too
   if (input.pricingTier === "showcase" && !input.showcaseConsentGranted) {
     return {
       ok: false,
@@ -87,7 +86,6 @@ export async function createCheckoutSession(
     process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ||
     "http://localhost:3000";
 
-  // Demo or unconfigured Dodo credentials -> clearly labelled mock checkout flow
   if (BRAND_CONFIG.isDemoMode || !isDodoPaymentsConfigured()) {
     const sessionId = `demo_chk_${Date.now().toString(36)}`;
     const params = new URLSearchParams({
@@ -111,7 +109,6 @@ export async function createCheckoutSession(
     };
   }
 
-  // Real Dodo Payments Checkout Session creation (official SDK)
   try {
     const client = new DodoPayments({
       bearerToken: process.env.DODO_PAYMENTS_API_KEY,
@@ -210,11 +207,34 @@ export async function verifyCheckoutSession(
   }
 
   try {
-    const client = new DodoPayments({
-      bearerToken: process.env.DODO_PAYMENTS_API_KEY,
-    });
-    const session = await client.checkoutSessions.retrieve(sessionId);
-    const paymentStatus = session.payment_status;
+    const apiBase =
+      process.env.DODO_PAYMENTS_ENVIRONMENT === "test_mode"
+        ? "https://test.dodopayments.com"
+        : "https://live.dodopayments.com";
+
+    const response = await fetch(
+      `${apiBase}/checkouts/${encodeURIComponent(sessionId)}`,
+      {
+        headers: {
+          Authorization: `Bearer ${process.env.DODO_PAYMENTS_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        cache: "no-store",
+      }
+    );
+
+    if (!response.ok) {
+      return {
+        ok: false,
+        statusCode: response.status,
+        error: `Unable to verify checkout session (HTTP ${response.status}).`,
+      };
+    }
+
+    const session = (await response.json()) as {
+      payment_status?: string | null;
+    };
+    const paymentStatus = session.payment_status ?? null;
 
     if (paymentStatus === "succeeded") {
       return {

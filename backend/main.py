@@ -35,9 +35,9 @@ store = RunStore(DATA_DIR)
 runner = AgentRunner(store, DATA_DIR)
 
 app = FastAPI(
-    title="ThreadScout Research Backend",
+    title="findredditcustomers Research Backend",
     version="0.1.0",
-    description="FastAPI wrapper around backend/agent.py for ThreadScout.",
+    description="FastAPI wrapper around backend/agent.py for findredditcustomers.",
 )
 
 app.add_middleware(
