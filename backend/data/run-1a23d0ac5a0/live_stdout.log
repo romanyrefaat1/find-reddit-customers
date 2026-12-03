@@ -1,0 +1,29 @@
+Brain: Gemini (gemini-3.8-flash, fallback: Cloudflare Workers AI) | Retrieval: Gemini (gemini-embedding-001, fallback: @cf/qwen/qwen3-embedding-0.6b)
+
+Reading https://closebyleads.com ...
+
+Building & sharpening search plan...
+
+Product:  CloseBy Leads provides targeted B2B local leads, decision-maker contact info, and custom first outreach messages for any US city for a one-time fee of $9.99.
+Buyer:    A local service business owner or B2B freelancer struggling to find new local clients and needing a quick, affordable list of local decision-makers without dealing with expensive monthly subscriptions.
+Looking for people in this situation: "I need to find local B2B clients in my city for my service business, but all the lead generation tools require expensive monthly subscriptions or I am tired of manually scraping Google Maps and LinkedIn to find decision-makers."
+Not counted: Enterprise sales teams looking for millions of global contacts with CRM integrations; B2C businesses selling direct to consumers online; Marketers looking for a free web scraping Python script to build their own scrapers; Founders looking for generic email marketing automation software
+Subreddits to try: r/smallbusiness, r/entrepreneur, r/sales, r/localbusiness, r/b2b, r/freelance, r/consulting, r/agency, r/startups, r/digitalmarketing, r/leadgeneration, r/sweatystartup
+Directory discovery terms: leads, prospecting, sales, local, clients
+
+Checking & discovering active subreddits in the archive...
+  skip r/localbusiness (only 766 members)
+  skip r/b2b (not found)
+  r/smallbusiness (2,570,808 members): 138 posts collected
+  r/entrepreneur (5,313,224 members): 62 posts collected
+  r/sales (615,374 members): 43 posts collected
+  r/freelance (708,277 members): 5 posts collected
+  r/consulting (389,398 members): 33 posts collected
+  r/agency (104,541 members): 8 posts collected
+  r/startups (2,154,906 members): 137 posts collected
+  r/digitalmarketing (480,277 members): 83 posts collected
+
+Embedding 497 posts + 5 intent anchors with gemini-embedding-001 (fallback: @cf/qwen/qwen3-embedding-0.6b) ...
+  [fallback] Gemini embeddings unavailable (rate_limit) -> switching to Cloudflare @cf/qwen/qwen3-embedding-0.6b...
+
+Pass 1: screening 100 semantic matches in 20 batch(es) (5/batch, concurrency=2, primary: gemini-3.5-flash-lite) ...

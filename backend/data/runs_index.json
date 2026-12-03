@@ -1,5 +1,341 @@
 [
   {
+    "id": "run-1a23d0ac5a0",
+    "websiteUrl": "https://closebyleads.com",
+    "targetAudience": "CloseBy Leads is a B2B lead-generation service that finds potential customers for businesses in their target US city.\\\nFor $9.99, customers receive 10+ qualified leads with company details, decision-makers, contact information, and reasons they're a good fit.\\\nIt also provides personalized outreach messages so customers know who to contact, why, and what to say.",
+    "pricingTier": "private",
+    "showcaseConsentGranted": false,
+    "status": "running",
+    "createdAt": "2026-12-03T17:54:05.856146+00:00",
+    "updatedAt": "2026-12-03T17:56:59.635762+00:00",
+    "completedAt": null,
+    "prospectsCount": null,
+    "aTierCount": null,
+    "averageScore": null,
+    "errorMessage": null,
+    "isDemo": false,
+    "currentStageIndex": 3,
+    "stages": [
+      {
+        "id": "understand_website",
+        "label": "Understanding the website",
+        "description": "Analyzing product positioning, features, and value proposition.",
+        "status": "completed"
+      },
+      {
+        "id": "identify_audience",
+        "label": "Identifying the target audience",
+        "description": "Extracting buyer pain points and high-intent search queries.",
+        "status": "completed"
+      },
+      {
+        "id": "discover_conversations",
+        "label": "Discovering relevant Reddit conversations",
+        "description": "Searching relevant subreddits for active problem discussions.",
+        "status": "completed"
+      },
+      {
+        "id": "evaluate_opportunities",
+        "label": "Evaluating candidate opportunities",
+        "description": "Reviewing excerpts, intent signals, and validation flags.",
+        "status": "active"
+      },
+      {
+        "id": "rank_prospects",
+        "label": "Ranking potential customers",
+        "description": "Applying semantic similarity and buyer scoring.",
+        "status": "pending"
+      },
+      {
+        "id": "prepare_deliverables",
+        "label": "Preparing the final deliverables",
+        "description": "Compiling results.csv, results.md, and log.md.",
+        "status": "pending"
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "run-1a23cfc8bb0",
+    "websiteUrl": "https://kri.rocks",
+    "targetAudience": "**Who it's for:** Independent beauty and appointment-based professionals (barbers, nail and brow artists, lash studios, massage therapists, small salons, tattoo and piercing studios) who currently take bookings through DMs.\n\n**Their pain:** They lose time answering repeated \"is Friday free?\" and \"how much is\u2026?\" messages, and want their own branded booking website instead of a marketplace listing that takes a cut or controls the client relationship.\n\n**Profile:** Solo operators and small teams (1+ specialists) who want something simple and phone-friendly, set up in about 10 minutes, at a flat monthly price (from \u20ac15) with no commission, including people switching from another booking service.",
+    "pricingTier": "private",
+    "showcaseConsentGranted": false,
+    "status": "running",
+    "createdAt": "2026-12-03T17:38:33.520435+00:00",
+    "updatedAt": "2026-12-03T17:39:54.008259+00:00",
+    "completedAt": null,
+    "prospectsCount": null,
+    "aTierCount": null,
+    "averageScore": null,
+    "errorMessage": null,
+    "isDemo": false,
+    "currentStageIndex": 2,
+    "stages": [
+      {
+        "id": "understand_website",
+        "label": "Understanding the website",
+        "description": "Analyzing product positioning, features, and value proposition.",
+        "status": "completed"
+      },
+      {
+        "id": "identify_audience",
+        "label": "Identifying the target audience",
+        "description": "Extracting buyer pain points and high-intent search queries.",
+        "status": "completed"
+      },
+      {
+        "id": "discover_conversations",
+        "label": "Discovering relevant Reddit conversations",
+        "description": "Searching relevant subreddits for active problem discussions.",
+        "status": "active"
+      },
+      {
+        "id": "evaluate_opportunities",
+        "label": "Evaluating candidate opportunities",
+        "description": "Reviewing excerpts, intent signals, and validation flags.",
+        "status": "pending"
+      },
+      {
+        "id": "rank_prospects",
+        "label": "Ranking potential customers",
+        "description": "Applying semantic similarity and buyer scoring.",
+        "status": "pending"
+      },
+      {
+        "id": "prepare_deliverables",
+        "label": "Preparing the final deliverables",
+        "description": "Compiling results.csv, results.md, and log.md.",
+        "status": "pending"
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "run-1a23cfaf903",
+    "websiteUrl": "https://kri.rocks",
+    "targetAudience": "a website plus online booking for barbers, nail techs and small beauty studios. Clients can only book slots when someone on the team is free, and there is no commission.",
+    "pricingTier": "private",
+    "showcaseConsentGranted": false,
+    "status": "failed",
+    "createdAt": "2026-12-03T17:36:50.435167+00:00",
+    "updatedAt": "2026-12-03T17:37:29.600848+00:00",
+    "completedAt": null,
+    "prospectsCount": null,
+    "aTierCount": null,
+    "averageScore": null,
+    "errorMessage": "The model didn't return a usable plan. Try again or rephrase the audience.",
+    "isDemo": false,
+    "currentStageIndex": 1,
+    "stages": [
+      {
+        "id": "understand_website",
+        "label": "Understanding the website",
+        "description": "Analyzing product positioning, features, and value proposition.",
+        "status": "completed"
+      },
+      {
+        "id": "identify_audience",
+        "label": "Identifying the target audience",
+        "description": "Extracting buyer pain points and high-intent search queries.",
+        "status": "failed"
+      },
+      {
+        "id": "discover_conversations",
+        "label": "Discovering relevant Reddit conversations",
+        "description": "Searching relevant subreddits for active problem discussions.",
+        "status": "pending"
+      },
+      {
+        "id": "evaluate_opportunities",
+        "label": "Evaluating candidate opportunities",
+        "description": "Reviewing excerpts, intent signals, and validation flags.",
+        "status": "pending"
+      },
+      {
+        "id": "rank_prospects",
+        "label": "Ranking potential customers",
+        "description": "Applying semantic similarity and buyer scoring.",
+        "status": "pending"
+      },
+      {
+        "id": "prepare_deliverables",
+        "label": "Preparing the final deliverables",
+        "description": "Compiling results.csv, results.md, and log.md.",
+        "status": "pending"
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "run-1a23cf80a88",
+    "websiteUrl": "https://kri.rocks",
+    "targetAudience": "a website plus online booking for barbers, nail techs and small beauty studios. Clients can only book slots when someone on the team is free, and there is no commission.",
+    "pricingTier": "private",
+    "showcaseConsentGranted": false,
+    "status": "failed",
+    "createdAt": "2026-12-03T17:33:38.312574+00:00",
+    "updatedAt": "2026-12-03T17:33:40.661712+00:00",
+    "completedAt": null,
+    "prospectsCount": null,
+    "aTierCount": null,
+    "averageScore": null,
+    "errorMessage": "Neither GEMINI_API_KEY nor Cloudflare credentials (CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID) are configured.",
+    "isDemo": false,
+    "currentStageIndex": 0,
+    "stages": [
+      {
+        "id": "understand_website",
+        "label": "Understanding the website",
+        "description": "Analyzing product positioning, features, and value proposition.",
+        "status": "failed"
+      },
+      {
+        "id": "identify_audience",
+        "label": "Identifying the target audience",
+        "description": "Extracting buyer pain points and high-intent search queries.",
+        "status": "pending"
+      },
+      {
+        "id": "discover_conversations",
+        "label": "Discovering relevant Reddit conversations",
+        "description": "Searching relevant subreddits for active problem discussions.",
+        "status": "pending"
+      },
+      {
+        "id": "evaluate_opportunities",
+        "label": "Evaluating candidate opportunities",
+        "description": "Reviewing excerpts, intent signals, and validation flags.",
+        "status": "pending"
+      },
+      {
+        "id": "rank_prospects",
+        "label": "Ranking potential customers",
+        "description": "Applying semantic similarity and buyer scoring.",
+        "status": "pending"
+      },
+      {
+        "id": "prepare_deliverables",
+        "label": "Preparing the final deliverables",
+        "description": "Compiling results.csv, results.md, and log.md.",
+        "status": "pending"
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "run-1a23cef6b16",
+    "websiteUrl": "https://kri.rocks",
+    "targetAudience": "a website plus online booking for barbers, nail techs and small beauty studios. Clients can only book slots when someone on the team is free, and there is no commission.",
+    "pricingTier": "private",
+    "showcaseConsentGranted": false,
+    "status": "failed",
+    "createdAt": "2026-12-03T17:24:13.206350+00:00",
+    "updatedAt": "2026-12-03T17:24:13.400335+00:00",
+    "completedAt": null,
+    "prospectsCount": null,
+    "aTierCount": null,
+    "averageScore": null,
+    "errorMessage": "Neither GEMINI_API_KEY nor Cloudflare credentials (CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID) are configured.",
+    "isDemo": false,
+    "currentStageIndex": 0,
+    "stages": [
+      {
+        "id": "understand_website",
+        "label": "Understanding the website",
+        "description": "Analyzing product positioning, features, and value proposition.",
+        "status": "failed"
+      },
+      {
+        "id": "identify_audience",
+        "label": "Identifying the target audience",
+        "description": "Extracting buyer pain points and high-intent search queries.",
+        "status": "pending"
+      },
+      {
+        "id": "discover_conversations",
+        "label": "Discovering relevant Reddit conversations",
+        "description": "Searching relevant subreddits for active problem discussions.",
+        "status": "pending"
+      },
+      {
+        "id": "evaluate_opportunities",
+        "label": "Evaluating candidate opportunities",
+        "description": "Reviewing excerpts, intent signals, and validation flags.",
+        "status": "pending"
+      },
+      {
+        "id": "rank_prospects",
+        "label": "Ranking potential customers",
+        "description": "Applying semantic similarity and buyer scoring.",
+        "status": "pending"
+      },
+      {
+        "id": "prepare_deliverables",
+        "label": "Preparing the final deliverables",
+        "description": "Compiling results.csv, results.md, and log.md.",
+        "status": "pending"
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "run-1a23cef04c5",
+    "websiteUrl": "https://kri.rocks",
+    "targetAudience": "a website plus online booking for barbers, nail techs and small beauty studios. Clients can only book slots when someone on the team is free, and there is no commission.",
+    "pricingTier": "private",
+    "showcaseConsentGranted": false,
+    "status": "failed",
+    "createdAt": "2026-12-03T17:23:47.013276+00:00",
+    "updatedAt": "2026-12-03T17:23:47.170662+00:00",
+    "completedAt": null,
+    "prospectsCount": null,
+    "aTierCount": null,
+    "averageScore": null,
+    "errorMessage": "Neither GEMINI_API_KEY nor Cloudflare credentials (CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID) are configured.",
+    "isDemo": false,
+    "currentStageIndex": 0,
+    "stages": [
+      {
+        "id": "understand_website",
+        "label": "Understanding the website",
+        "description": "Analyzing product positioning, features, and value proposition.",
+        "status": "failed"
+      },
+      {
+        "id": "identify_audience",
+        "label": "Identifying the target audience",
+        "description": "Extracting buyer pain points and high-intent search queries.",
+        "status": "pending"
+      },
+      {
+        "id": "discover_conversations",
+        "label": "Discovering relevant Reddit conversations",
+        "description": "Searching relevant subreddits for active problem discussions.",
+        "status": "pending"
+      },
+      {
+        "id": "evaluate_opportunities",
+        "label": "Evaluating candidate opportunities",
+        "description": "Reviewing excerpts, intent signals, and validation flags.",
+        "status": "pending"
+      },
+      {
+        "id": "rank_prospects",
+        "label": "Ranking potential customers",
+        "description": "Applying semantic similarity and buyer scoring.",
+        "status": "pending"
+      },
+      {
+        "id": "prepare_deliverables",
+        "label": "Preparing the final deliverables",
+        "description": "Compiling results.csv, results.md, and log.md.",
+        "status": "pending"
+      }
+    ],
+    "notes": null
+  },
+  {
     "id": "run-1a23ca24691",
     "websiteUrl": "https://whoownsnumber.com",
     "targetAudience": "Built for startups, small businesses, indie developers and content creators looking for affordable, unconventional ways to promote their products and gain online visibility.",

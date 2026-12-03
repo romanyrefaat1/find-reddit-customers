@@ -1,0 +1,23 @@
+Brain: Gemini (gemini-3.8-flash, fallback: Cloudflare Workers AI) | Retrieval: Gemini (gemini-embedding-001, fallback: @cf/qwen/qwen3-embedding-0.6b)
+
+Reading https://kri.rocks ...
+
+Building & sharpening search plan...
+
+Product:  An online booking system and ready-made website for beauty professionals with zero commission and automated client scheduling.
+Buyer:    An independent nail artist or small salon owner currently wasting hours managing client appointments and price inquiries through Instagram and WhatsApp DMs.
+Looking for people in this situation: "I spend half my evening replying to 'is Friday open?' and 'how much for a lash lift?' messages on Instagram DMs, but I don't want to use a booking marketplace that takes a massive commission or hides my business profile."
+Not counted: Enterprise beauty franchises with custom multi-location booking architectures; Freelance graphic designers who do not take time-slotted client appointments; Restaurant owners looking for table reservation software; E-commerce store owners selling physical beauty products instead of services
+Subreddits to try: r/nails, r/lashartists, r/barbers, r/Esthetics, r/HairStylists, r/MassageTherapists, r/tattoo, r/beauty, r/smallbusiness, r/Entrepreneur, r/MakeupAddiction, r/SkincareAddiction
+Directory discovery terms: nails, barber, salon, esthetics, massage
+
+Checking & discovering active subreddits in the archive...
+  skip r/lashartists (not found)
+  skip r/barbers (only 2,504 members)
+  skip r/HairStylists (only 9 members)
+  r/nails (4,210,144 members): 102 posts collected
+  r/Esthetics (68,217 members): 155 posts collected
+  r/MassageTherapists (43,802 members): 108 posts collected
+  r/tattoo (1,048,165 members): 114 posts collected
+  r/beauty (1,861,733 members): 125 posts collected
+  r/smallbusiness (2,570,808 members): 138 posts collected
