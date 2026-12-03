@@ -14,8 +14,7 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Allow /beta, the /api/beta signup endpoint, Next.js internals, and static files
-  if (
-  pathname === "/beta" ||
+  const condition1 = process.env.BETA_LOCK_ENABLED == "true" ? (pathname === "/beta" ||
   pathname.startsWith("/beta/") ||
   pathname === "/api/beta" ||
   pathname.startsWith("/_next/") ||
@@ -23,7 +22,11 @@ export function middleware(request: NextRequest) {
   pathname === "/robots.txt" ||
   pathname === "/sitemap.xml" ||
   pathname.startsWith("/app/runs/") ||
-  pathname === "/api/research"
+  pathname === "/api/research") : true
+
+  
+  if (
+  condition1
 ) {
   return NextResponse.next();
 }

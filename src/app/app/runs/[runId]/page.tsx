@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ArrowLeft, AlertCircle } from "lucide-react";
+import { ArrowLeft, AlertCircle, Lock } from "lucide-react";
 import { toast } from "sonner";
 import { DemoCheckoutPanel } from "@/components/checkout/demo-checkout-panel";
 import { useDemoRuns } from "@/components/providers/demo-runs-provider";
@@ -17,6 +17,7 @@ import { getDemoDeliverables } from "@/lib/api/mock-data";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import type {
   ExecutionStage,
+  PricingTier,
   ResearchDeliverables,
   ResearchRun,
   RunStatus,
@@ -25,13 +26,20 @@ import type {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = Record<string, any>;
 
+// Client components can only read NEXT_PUBLIC_* vars. Set BOTH in Vercel:
+//   BETA_LOCK_ENABLED=true              (server: API routes)
+//   NEXT_PUBLIC_BETA_LOCK_ENABLED=true  (client: this page)
+const BETA_LOCKED = process.env.NEXT_PUBLIC_BETA_LOCK_ENABLED === "true";
+
 // Supabase row (public.research_runs) -> ResearchRun
 // NOTE: adjust column names here if your table differs.
 function rowToRun(row: Row): ResearchRun {
   return {
     id: row.id,
     websiteUrl: row.website_url,
-    pricingTier: row.pricing_tier,
+    targetAudience: row.target_audience ?? "",
+    pricingTier: (row.pricing_tier ?? "private") as PricingTier,
+    showcaseConsentGranted: Boolean(row.showcase_consent_granted),
     status: row.status as RunStatus,
     currentStageIndex: row.current_stage_index ?? 0,
     stages: Array.isArray(row.stages) ? (row.stages as ExecutionStage[]) : [],
@@ -257,9 +265,16 @@ export default function ResearchRunPage() {
           <Button variant="outline" asChild>
             <Link href="/app">Back to dashboard</Link>
           </Button>
-          <Button asChild>
-            <Link href="/app/new">Start a new run</Link>
-          </Button>
+          {BETA_LOCKED && !BRAND_CONFIG.isDemoMode ? (
+            <Button disabled>
+              <Lock className="h-4 w-4" />
+              New runs locked (beta)
+            </Button>
+          ) : (
+            <Button asChild>
+              <Link href="/app/new">Start a new run</Link>
+            </Button>
+          )}
         </div>
       </div>
     );
@@ -331,6 +346,21 @@ export default function ResearchRunPage() {
           </div>
         )}
       </div>
+
+      {BETA_LOCKED &&
+        !run.isDemo &&
+        run.status !== "completed" &&
+        run.status !== "failed" && (
+          <Alert>
+            <Lock className="h-4 w-4" />
+            <AlertTitle>Private beta: processing is locked</AlertTitle>
+            <AlertDescription>
+              Runs are not processed automatically during the beta. This page
+              updates live and will switch to your results as soon as this run
+              is marked completed.
+            </AlertDescription>
+          </Alert>
+        )}
 
       {run.status === "waiting_for_payment" && run.isDemo && (
         <DemoCheckoutPanel
