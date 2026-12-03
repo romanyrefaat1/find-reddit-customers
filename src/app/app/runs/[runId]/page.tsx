@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { ArrowLeft, AlertCircle, Lock } from "lucide-react";
+import { useParams, useRouter } from "next/navigation";
+import { ArrowLeft, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
 import { DemoCheckoutPanel } from "@/components/checkout/demo-checkout-panel";
 import { useDemoRuns } from "@/components/providers/demo-runs-provider";
@@ -17,7 +17,6 @@ import { getDemoDeliverables } from "@/lib/api/mock-data";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import type {
   ExecutionStage,
-  PricingTier,
   ResearchDeliverables,
   ResearchRun,
   RunStatus,
@@ -26,20 +25,15 @@ import type {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = Record<string, any>;
 
-// Client components can only read NEXT_PUBLIC_* vars. Set BOTH in Vercel:
-//   BETA_LOCK_ENABLED=true              (server: API routes)
-//   NEXT_PUBLIC_BETA_LOCK_ENABLED=true  (client: this page)
-const BETA_LOCKED = process.env.NEXT_PUBLIC_BETA_LOCK_ENABLED === "true";
-
 // Supabase row (public.research_runs) -> ResearchRun
 // NOTE: adjust column names here if your table differs.
 function rowToRun(row: Row): ResearchRun {
   return {
     id: row.id,
     websiteUrl: row.website_url,
-    targetAudience: row.target_audience ?? "",
-    pricingTier: (row.pricing_tier ?? "private") as PricingTier,
-    showcaseConsentGranted: Boolean(row.showcase_consent_granted),
+    targetAudience: row.target_audience,
+    pricingTier: row.pricing_tier,
+    showcaseConsentGranted: row.showcase_consent_granted,
     status: row.status as RunStatus,
     currentStageIndex: row.current_stage_index ?? 0,
     stages: Array.isArray(row.stages) ? (row.stages as ExecutionStage[]) : [],
@@ -73,8 +67,20 @@ function rowToDeliverables(runId: string, row: Row): ResearchDeliverables {
   };
 }
 
+interface ServerResearchPayload {
+  ok: boolean;
+  statusCode?: number;
+  error?: string;
+  betaLocked?: boolean;
+  data?: {
+    run: ResearchRun;
+    deliverables: ResearchDeliverables;
+  };
+}
+
 export default function ResearchRunPage() {
   const params = useParams<{ runId: string }>();
+  const router = useRouter();
   const runId = params.runId;
 
   const { getRun, updateDemoRun, hydrated } = useDemoRuns();
@@ -91,19 +97,10 @@ export default function ResearchRunPage() {
 
   const run = BRAND_CONFIG.isDemoMode ? demoRun : liveRun;
 
-  // Live mode: read the run straight from Supabase (no backend / no /api/research).
-  // Poll + Realtime subscription; stops polling once completed or failed.
+  // Live mode: read from Supabase browser client when available, and always fall back
+  // to /api/research (which checks server Supabase, backend API, and committed runs).
   useEffect(() => {
     if (BRAND_CONFIG.isDemoMode) return;
-
-    const supabase = createSupabaseBrowserClient();
-    if (!supabase) {
-      setLiveError(
-        "Supabase is not configured. Check NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY."
-      );
-      setLiveLoading(false);
-      return;
-    }
 
     let active = true;
     let pollTimer: ReturnType<typeof setInterval> | null = null;
@@ -115,11 +112,13 @@ export default function ResearchRunPage() {
       }
     };
 
-    const applyRow = (row: Row) => {
-      const next = rowToRun(row);
+    const applyResolvedRun = (
+      next: ResearchRun,
+      nextDeliverables: ResearchDeliverables
+    ) => {
       setLiveRun(next);
       setLiveError(null);
-      setDeliverables(rowToDeliverables(runId, row));
+      setDeliverables(nextDeliverables);
 
       if (next.status === "completed") {
         setViewMode("results");
@@ -127,6 +126,55 @@ export default function ResearchRunPage() {
       } else if (next.status === "failed") {
         stopPolling();
       }
+    };
+
+    const fetchFromServerApi = async (): Promise<boolean> => {
+      try {
+        const res = await fetch(
+          `/api/research?runId=${encodeURIComponent(runId)}&withDeliverables=1`,
+          { cache: "no-store" }
+        );
+        const payload = (await res.json()) as ServerResearchPayload;
+        if (!active) return true;
+
+        if (res.status === 403 && payload.betaLocked) {
+          stopPolling();
+          router.replace("/beta");
+          return true;
+        }
+
+        if (payload.ok && payload.data) {
+          applyResolvedRun(payload.data.run, payload.data.deliverables);
+          return true;
+        }
+
+        setLiveError(payload.error || "Research run not found.");
+        return false;
+      } catch {
+        if (!active) return true;
+        setLiveError("Research run not found.");
+        return false;
+      }
+    };
+
+    const supabase = createSupabaseBrowserClient();
+    if (!supabase) {
+      const pollServer = async () => {
+        await fetchFromServerApi();
+        if (active) setLiveLoading(false);
+      };
+
+      pollServer();
+      pollTimer = setInterval(pollServer, 2500);
+
+      return () => {
+        active = false;
+        stopPolling();
+      };
+    }
+
+    const applyRow = (row: Row) => {
+      applyResolvedRun(rowToRun(row), rowToDeliverables(runId, row));
     };
 
     const fetchRun = async () => {
@@ -138,14 +186,12 @@ export default function ResearchRunPage() {
 
       if (!active) return;
 
-      if (error) {
-        setLiveError(`Supabase error: ${error.message}`);
-      } else if (!data) {
-        setLiveError("Research run not found.");
+      if (error || !data) {
+        await fetchFromServerApi();
       } else {
         applyRow(data as Row);
       }
-      setLiveLoading(false);
+      if (active) setLiveLoading(false);
     };
 
     fetchRun();
@@ -175,7 +221,7 @@ export default function ResearchRunPage() {
       stopPolling();
       supabase.removeChannel(channel);
     };
-  }, [runId]);
+  }, [runId, router]);
 
   // Demo mode: sync default viewMode & deliverables
   useEffect(() => {
@@ -265,16 +311,9 @@ export default function ResearchRunPage() {
           <Button variant="outline" asChild>
             <Link href="/app">Back to dashboard</Link>
           </Button>
-          {BETA_LOCKED && !BRAND_CONFIG.isDemoMode ? (
-            <Button disabled>
-              <Lock className="h-4 w-4" />
-              New runs locked (beta)
-            </Button>
-          ) : (
-            <Button asChild>
-              <Link href="/app/new">Start a new run</Link>
-            </Button>
-          )}
+          <Button asChild>
+            <Link href="/app/new">Start a new run</Link>
+          </Button>
         </div>
       </div>
     );
@@ -347,21 +386,6 @@ export default function ResearchRunPage() {
         )}
       </div>
 
-      {BETA_LOCKED &&
-        !run.isDemo &&
-        run.status !== "completed" &&
-        run.status !== "failed" && (
-          <Alert>
-            <Lock className="h-4 w-4" />
-            <AlertTitle>Private beta: processing is locked</AlertTitle>
-            <AlertDescription>
-              Runs are not processed automatically during the beta. This page
-              updates live and will switch to your results as soon as this run
-              is marked completed.
-            </AlertDescription>
-          </Alert>
-        )}
-
       {run.status === "waiting_for_payment" && run.isDemo && (
         <DemoCheckoutPanel
           runId={run.id}
@@ -382,7 +406,7 @@ export default function ResearchRunPage() {
             if (run.isDemo) {
               setDeliverables(getDemoDeliverables(run.id));
             }
-            // Live mode: deliverables are already loaded from the Supabase row.
+            // Live mode: deliverables are already loaded from Supabase or /api/research.
             setViewMode("results");
           }}
           onRetryDemo={run.isDemo ? handleRetryDemo : undefined}
