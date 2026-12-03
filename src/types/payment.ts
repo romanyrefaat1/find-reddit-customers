@@ -20,10 +20,11 @@ export interface CheckoutSessionResponse {
   sessionId: string;
   runId: string;
   checkoutUrl: string;
-  provider: "dodo" | "demo";
+  provider: "dodo" | "demo" | "bypass";
   amountUsd: number;
   pricingTier: PricingTier;
   isDemo: boolean;
+  paymentsDisabled?: boolean;
 }
 
 export interface PaymentVerificationResult {

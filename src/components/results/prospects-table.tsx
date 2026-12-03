@@ -219,10 +219,10 @@ export function ProspectsTable({
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All tiers</SelectItem>
-                  <SelectItem value="A">Tier A, Strongest</SelectItem>
-                  <SelectItem value="B">Tier B, Candidate</SelectItem>
-                  <SelectItem value="C">Tier C, Qualify</SelectItem>
-                  <SelectItem value="D">Tier D, Weak fit</SelectItem>
+                  <SelectItem value="A">Tier A — Strongest</SelectItem>
+                  <SelectItem value="B">Tier B — Candidate</SelectItem>
+                  <SelectItem value="C">Tier C — Qualify</SelectItem>
+                  <SelectItem value="D">Tier D — Weak fit</SelectItem>
                 </SelectContent>
               </Select>
             </div>

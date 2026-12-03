@@ -36,7 +36,7 @@ const ILLUSTRATIVE_PROSPECTS: SampleProspect[] = [
     subreddit: "r/saas",
     intent: "Looking for alternatives",
     title:
-      "Our onboarding checklist tool is breaking when clients upload tax docs, what are teams using instead?",
+      "Our onboarding checklist tool is breaking when clients upload tax docs — what are teams using instead?",
     evidence:
       "\"We've lost two enterprise pilots this month because clients get stuck on step 3 of our intake portal and email us PDFs instead. Happy to pay $100-300/mo for something that just works out of the box.\"",
     who: "Operations lead at a 14-person B2B bookkeeping SaaS",

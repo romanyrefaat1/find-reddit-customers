@@ -9,9 +9,19 @@ function parseOptionalNumber(val: string | undefined): number | null {
   return Number.isFinite(num) ? num : null;
 }
 
-function parseReviewFlags(rawFlags: string | undefined, duplicateFlag: string | null, validationStatus: string | null): string[] {
+function parseReviewFlags(
+  rawFlags: string | undefined,
+  duplicateFlag: string | null,
+  validationStatus: string | null
+): string[] {
   const flags: string[] = [];
-  if (duplicateFlag && duplicateFlag.trim() && duplicateFlag.trim().toLowerCase() !== "false" && duplicateFlag.trim().toLowerCase() !== "no" && duplicateFlag.trim() !== "0") {
+  if (
+    duplicateFlag &&
+    duplicateFlag.trim() &&
+    duplicateFlag.trim().toLowerCase() !== "false" &&
+    duplicateFlag.trim().toLowerCase() !== "no" &&
+    duplicateFlag.trim() !== "0"
+  ) {
     flags.push(
       duplicateFlag.trim().toLowerCase() === "true"
         ? "Possible duplicate conversation"
@@ -46,25 +56,44 @@ function parseReviewFlags(rawFlags: string | undefined, duplicateFlag: string | 
   return flags;
 }
 
-function normalizeTier(rawTier: string | undefined): string | null {
-  if (!rawTier) return null;
-  const upper = rawTier.trim().toUpperCase();
-  if (!upper) return null;
-  if (["A", "B", "C", "D"].includes(upper)) return upper;
-  if (upper.startsWith("A")) return "A";
-  if (upper.startsWith("B")) return "B";
-  if (upper.startsWith("C")) return "C";
-  if (upper.startsWith("D")) return "D";
-  return upper;
+function normalizeTier(
+  rawTier: string | undefined,
+  rawLeadTier?: string | undefined
+): string | null {
+  const candidate = (rawTier || "").trim().toUpperCase();
+  if (candidate) {
+    if (["A", "B", "C", "D"].includes(candidate)) return candidate;
+    if (candidate.startsWith("A")) return "A";
+    if (candidate.startsWith("B")) return "B";
+    if (candidate.startsWith("C")) return "C";
+    if (candidate.startsWith("D")) return "D";
+    return candidate;
+  }
+
+  const lt = (rawLeadTier || "").trim().toLowerCase();
+  if (lt === "high") return "A";
+  if (lt === "medium") return "B";
+  if (lt === "low") return "C";
+  return null;
+}
+
+function normalizeIntent(rawIntent: string | undefined): string {
+  const trimmed = (rawIntent || "").trim();
+  if (!trimmed) return "Unspecified";
+  if (trimmed.includes("_")) {
+    const spaced = trimmed.replace(/_/g, " ");
+    return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+  }
+  return trimmed;
 }
 
 /**
  * Parses results.csv using Papa Parse.
- * Tolerates missing optional columns, additional future columns, quoted values,
- * embedded commas, escaped quotation marks, and multiline values.
- * Never overwrites the agent's supplied final score; flags discrepancies if > 0.05.
+ * Tolerates missing optional columns, additional future columns, and agent.py's lead_tier format.
  */
-export function parseProspectsCsv(csvText: string | null | undefined): CsvParseSummary {
+export function parseProspectsCsv(
+  csvText: string | null | undefined
+): CsvParseSummary {
   if (!csvText || !csvText.trim()) {
     return {
       prospects: [],
@@ -106,7 +135,9 @@ export function parseProspectsCsv(csvText: string | null | undefined): CsvParseS
 
     const spiScore = parseOptionalNumber(row.switching_purchase_intent_score);
     const spiWeight = parseOptionalNumber(row.switching_purchase_intent_weight);
-    const spiContrib = parseOptionalNumber(row.switching_purchase_intent_contribution);
+    const spiContrib = parseOptionalNumber(
+      row.switching_purchase_intent_contribution
+    );
 
     const recScore = parseOptionalNumber(row.recency_score);
     const recWeight = parseOptionalNumber(row.recency_weight);
@@ -144,18 +175,28 @@ export function parseProspectsCsv(csvText: string | null | undefined): CsvParseS
         : `r/${subredditRaw}`
       : "Unknown subreddit";
 
+    const parsedRank = parseOptionalNumber(row.rank);
+    const dateVal = row.date?.trim() || null;
+    let ageDays = parseOptionalNumber(row.age_days);
+    if (ageDays === null && dateVal) {
+      const t = new Date(dateVal).getTime();
+      if (!Number.isNaN(t)) {
+        ageDays = Math.max(0, Math.floor((Date.now() - t) / 86400000));
+      }
+    }
+
     prospects.push({
       id: `prospect-${i + 1}-${row.rank?.trim() || i + 1}`,
-      rank: parseOptionalNumber(row.rank),
+      rank: parsedRank ?? i + 1,
       score,
-      tier: normalizeTier(row.tier),
+      tier: normalizeTier(row.tier, row.lead_tier),
       originalScore: parseOptionalNumber(row.original_score),
       sim: parseOptionalNumber(row.sim),
-      date: row.date?.trim() || null,
-      ageDays: parseOptionalNumber(row.age_days),
+      date: dateVal,
+      ageDays,
       subreddit,
       author: row.author?.trim() || "Unknown author",
-      intent: row.intent?.trim() || "Unspecified",
+      intent: normalizeIntent(row.intent),
       title: row.title?.trim() || "Untitled Reddit discussion",
       evidence: row.evidence?.trim() || "",
       who: row.who?.trim() || "",

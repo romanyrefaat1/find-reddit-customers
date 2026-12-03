@@ -39,6 +39,8 @@ export function NewResearchForm() {
   const searchParams = useSearchParams();
   const { createDemoRun } = useDemoRuns();
 
+  const paymentsEnabled = BRAND_CONFIG.paymentsEnabled;
+
   const initialTier: PricingTier =
     searchParams.get("tier") === "showcase" &&
     searchParams.get("consent") === "1"
@@ -127,7 +129,7 @@ export function NewResearchForm() {
       setAudienceError(null);
     }
 
-    if (pricingTier === "showcase" && !showcaseConsent) {
+    if (paymentsEnabled && pricingTier === "showcase" && !showcaseConsent) {
       setConsentError(
         "Check the consent box to use the $2.49 anonymized showcase option, or choose $2.99 Private."
       );
@@ -146,8 +148,9 @@ export function NewResearchForm() {
         body: JSON.stringify({
           websiteUrl: urlCheck.normalized,
           targetAudience: trimmedAudience,
-          pricingTier,
-          showcaseConsentGranted: pricingTier === "showcase" && showcaseConsent,
+          pricingTier: paymentsEnabled ? pricingTier : "private",
+          showcaseConsentGranted:
+            paymentsEnabled && pricingTier === "showcase" && showcaseConsent,
           notes: optionalNotes.trim() || undefined,
         }),
       });
@@ -160,7 +163,7 @@ export function NewResearchForm() {
 
       if (!response.ok || !payload.ok || !payload.data) {
         setSubmitError(
-          payload.error || "Unable to create checkout session. Please try again."
+          payload.error || "Unable to start research run. Please try again."
         );
         setSubmitting(false);
         return;
@@ -168,18 +171,34 @@ export function NewResearchForm() {
 
       const session = payload.data;
       if (session.isDemo) {
-        createDemoRun(session.runId, {
-          websiteUrl: urlCheck.normalized,
-          targetAudience: trimmedAudience,
-          pricingTier,
-          showcaseConsentGranted:
-            pricingTier === "showcase" && showcaseConsent,
-          notes: optionalNotes.trim() || undefined,
-        });
-        toast.info("Demo checkout ready", {
-          description:
-            "Simulating checkout in demo mode—no real charge will be made.",
-        });
+        createDemoRun(
+          session.runId,
+          {
+            websiteUrl: urlCheck.normalized,
+            targetAudience: trimmedAudience,
+            pricingTier: paymentsEnabled ? pricingTier : "private",
+            showcaseConsentGranted:
+              paymentsEnabled && pricingTier === "showcase" && showcaseConsent,
+            notes: optionalNotes.trim() || undefined,
+          },
+          session.paymentsDisabled ? "payment_confirmed" : "waiting_for_payment"
+        );
+        if (session.paymentsDisabled) {
+          toast.success("Research run started", {
+            description: "Payments are disabled; starting demo agent run.",
+          });
+        } else {
+          toast.info("Demo checkout ready", {
+            description:
+              "Simulating checkout in demo mode—no real charge will be made.",
+          });
+        }
+        router.push(session.checkoutUrl);
+        return;
+      }
+
+      // If payments are disabled on a live backend, go straight to the run page
+      if (session.paymentsDisabled || session.provider === "bypass") {
         router.push(session.checkoutUrl);
         return;
       }
@@ -188,7 +207,7 @@ export function NewResearchForm() {
       window.location.href = session.checkoutUrl;
     } catch {
       setSubmitError(
-        "A network error occurred while preparing checkout. Your inputs have been preserved."
+        "A network error occurred while starting your run. Your inputs have been preserved."
       );
       setSubmitting(false);
     }
@@ -351,7 +370,7 @@ export function NewResearchForm() {
                 </label>
                 <Input
                   id="optional-notes"
-                  placeholder="e.g., Focus on B2B teams; exclude enterprise RFPs"
+                  placeholder="e.g., Focus on r/saas, r/startups; exclude enterprise RFPs"
                   value={optionalNotes}
                   onChange={(e) => setOptionalNotes(e.target.value)}
                 />
@@ -360,129 +379,130 @@ export function NewResearchForm() {
           </CardContent>
         </Card>
 
-        {/* Pricing selector */}
-        <div className="space-y-3">
-          <p className="text-sm font-medium text-foreground">
-            Choose privacy &amp; pricing for this run
-          </p>
+        {/* Pricing selector (shown only when Dodo Payments is enabled) */}
+        {paymentsEnabled && (
+          <div className="space-y-3">
+            <p className="text-sm font-medium text-foreground">
+              Choose privacy &amp; pricing for this run
+            </p>
 
-          <div className="grid gap-3 sm:grid-cols-2">
-            {/* Option A: $2.99 Private */}
-            <div
-              role="button"
-              tabIndex={0}
-              aria-pressed={pricingTier === "private"}
-              onClick={() => {
-                setPricingTier("private");
-                setConsentError(null);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div
+                role="button"
+                tabIndex={0}
+                aria-pressed={pricingTier === "private"}
+                onClick={() => {
                   setPricingTier("private");
                   setConsentError(null);
-                }
-              }}
-              className={cn(
-                "cursor-pointer rounded-lg border p-4 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                pricingTier === "private"
-                  ? "border-primary bg-primary-soft/25 ring-1 ring-primary"
-                  : "border-border bg-surface hover:border-[#CFD6D1]"
-              )}
-            >
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground">
-                  <Lock className="h-3.5 w-3.5 text-primary" />
-                  {BRAND_CONFIG.pricing.private.priceFormatted}
-                </span>
-                {pricingTier === "private" && (
-                  <Badge variant="default" className="text-[11px]">
-                    <Check className="h-3 w-3" />
-                    Selected
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setPricingTier("private");
+                    setConsentError(null);
+                  }
+                }}
+                className={cn(
+                  "cursor-pointer rounded-lg border p-4 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  pricingTier === "private"
+                    ? "border-primary bg-primary-soft/25 ring-1 ring-primary"
+                    : "border-border bg-surface hover:border-[#CFD6D1]"
+                )}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                    <Lock className="h-3.5 w-3.5 text-primary" />
+                    {BRAND_CONFIG.pricing.private.priceFormatted}
+                  </span>
+                  {pricingTier === "private" && (
+                    <Badge variant="default" className="text-[11px]">
+                      <Check className="h-3 w-3" />
+                      Selected
+                    </Badge>
+                  )}
+                </div>
+                <p className="mt-1.5 text-sm font-medium text-foreground">
+                  {BRAND_CONFIG.pricing.private.shortLabel}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Your website, audience, and results remain private.
+                </p>
+              </div>
+
+              <div
+                role="button"
+                tabIndex={0}
+                aria-pressed={pricingTier === "showcase"}
+                onClick={() => setPricingTier("showcase")}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setPricingTier("showcase");
+                  }
+                }}
+                className={cn(
+                  "cursor-pointer rounded-lg border p-4 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  pricingTier === "showcase"
+                    ? "border-primary bg-primary-soft/25 ring-1 ring-primary"
+                    : "border-border bg-surface hover:border-[#CFD6D1]"
+                )}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                    <Sparkles className="h-3.5 w-3.5 text-primary" />
+                    {BRAND_CONFIG.pricing.showcase.priceFormatted}
+                  </span>
+                  <Badge
+                    variant={pricingTier === "showcase" ? "default" : "outline"}
+                    className="text-[11px]"
+                  >
+                    {pricingTier === "showcase" ? "Selected" : "Save $0.50"}
                   </Badge>
+                </div>
+                <p className="mt-1.5 text-sm font-medium text-foreground">
+                  {BRAND_CONFIG.pricing.showcase.shortLabel}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Same research depth. Allows sanitized, anonymized examples on
+                  our landing page.
+                </p>
+              </div>
+            </div>
+
+            {pricingTier === "showcase" && (
+              <div className="space-y-2 rounded-lg border border-border bg-surface p-4">
+                <div className="flex items-start gap-2.5">
+                  <Checkbox
+                    id="form-showcase-consent"
+                    checked={showcaseConsent}
+                    onCheckedChange={(val) => {
+                      setShowcaseConsent(Boolean(val));
+                      if (val) setConsentError(null);
+                    }}
+                    className="mt-0.5"
+                  />
+                  <label
+                    htmlFor="form-showcase-consent"
+                    className="cursor-pointer text-xs leading-relaxed text-foreground"
+                  >
+                    {BRAND_CONFIG.pricing.showcase.consentLabel} Usernames,
+                    direct Reddit URLs, and personal identifiers are never
+                    published.
+                  </label>
+                </div>
+                {consentError && (
+                  <p
+                    role="alert"
+                    className="flex items-center gap-1.5 text-xs font-medium text-destructive"
+                  >
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                    {consentError}
+                  </p>
                 )}
               </div>
-              <p className="mt-1.5 text-sm font-medium text-foreground">
-                {BRAND_CONFIG.pricing.private.shortLabel}
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Your website, audience, and results remain private.
-              </p>
-            </div>
-
-            {/* Option B: $2.49 Showcase */}
-            <div
-              role="button"
-              tabIndex={0}
-              aria-pressed={pricingTier === "showcase"}
-              onClick={() => setPricingTier("showcase")}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setPricingTier("showcase");
-                }
-              }}
-              className={cn(
-                "cursor-pointer rounded-lg border p-4 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                pricingTier === "showcase"
-                  ? "border-primary bg-primary-soft/25 ring-1 ring-primary"
-                  : "border-border bg-surface hover:border-[#CFD6D1]"
-              )}
-            >
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground">
-                  <Sparkles className="h-3.5 w-3.5 text-primary" />
-                  {BRAND_CONFIG.pricing.showcase.priceFormatted}
-                </span>
-                <Badge
-                  variant={pricingTier === "showcase" ? "default" : "outline"}
-                  className="text-[11px]"
-                >
-                  {pricingTier === "showcase" ? "Selected" : "Save $0.50"}
-                </Badge>
-              </div>
-              <p className="mt-1.5 text-sm font-medium text-foreground">
-                {BRAND_CONFIG.pricing.showcase.shortLabel}
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Same research depth. Allows sanitized, anonymized examples on
-                our landing page.
-              </p>
-            </div>
+            )}
           </div>
-
-          {pricingTier === "showcase" && (
-            <div className="rounded-lg border border-border bg-surface p-4 space-y-2">
-              <div className="flex items-start gap-2.5">
-                <Checkbox
-                  id="form-showcase-consent"
-                  checked={showcaseConsent}
-                  onCheckedChange={(val) => {
-                    setShowcaseConsent(Boolean(val));
-                    if (val) setConsentError(null);
-                  }}
-                  className="mt-0.5"
-                />
-                <label
-                  htmlFor="form-showcase-consent"
-                  className="cursor-pointer text-xs leading-relaxed text-foreground"
-                >
-                  {BRAND_CONFIG.pricing.showcase.consentLabel} Usernames, direct
-                  Reddit URLs, and personal identifiers are never published.
-                </label>
-              </div>
-              {consentError && (
-                <p
-                  role="alert"
-                  className="flex items-center gap-1.5 text-xs font-medium text-destructive"
-                >
-                  <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                  {consentError}
-                </p>
-              )}
-            </div>
-          )}
-        </div>
+        )}
 
         {submitError && (
           <Alert variant="destructive">
@@ -493,7 +513,9 @@ export function NewResearchForm() {
 
         <div className="flex flex-col-reverse items-stretch justify-between gap-3 sm:flex-row sm:items-center">
           <p className="text-xs text-muted-foreground">
-            {BRAND_CONFIG.isDemoMode
+            {!paymentsEnabled
+              ? "Checkout is disabled; your research run will start immediately."
+              : BRAND_CONFIG.isDemoMode
               ? "Demo mode: opens simulated checkout—no real payment."
               : "You will be redirected to Dodo Payments hosted checkout."}
           </p>
@@ -506,11 +528,13 @@ export function NewResearchForm() {
             {submitting ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Preparing checkout...
+                {paymentsEnabled ? "Preparing checkout..." : "Starting run..."}
               </>
             ) : (
               <>
-                Continue to checkout, {selectedPriceLabel}
+                {paymentsEnabled
+                  ? `Continue to checkout — ${selectedPriceLabel}`
+                  : "Start research run"}
                 <ArrowRight className="h-4 w-4" />
               </>
             )}

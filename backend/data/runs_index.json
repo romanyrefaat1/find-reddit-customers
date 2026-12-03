@@ -1,0 +1,226 @@
+[
+  {
+    "id": "run-1a23bf9bc2d",
+    "websiteUrl": "https://www.saas-scientist.com",
+    "targetAudience": "I built SaaS-Scientist - it turns distribution into an interesting crew game.\n\nIt's a daily distribution system that works like a team game. You get one distribution task every day, but the interesting part is that you're doing it alongside 5 other founders. You see each other's progress, keep each other accountable, and there's no quietly disappearing when you skip a day!\n\nBuilt for every indie builders, solo founders, app devs and vibe coders.\n\nWhy is this built?\n\nTo help founders who hides in code bases and avoid distribution.",
+    "pricingTier": "private",
+    "showcaseConsentGranted": false,
+    "status": "completed",
+    "createdAt": "2026-12-03T12:55:52.109538+00:00",
+    "updatedAt": "2026-12-03T13:18:47.985052+00:00",
+    "completedAt": "2026-12-03T13:18:47.985035+00:00",
+    "prospectsCount": 18,
+    "aTierCount": 3,
+    "averageScore": 7.78,
+    "errorMessage": null,
+    "isDemo": false,
+    "currentStageIndex": 6,
+    "stages": [
+      {
+        "id": "understand_website",
+        "label": "Understanding the website",
+        "description": "Analyzing product positioning, features, and value proposition.",
+        "status": "completed"
+      },
+      {
+        "id": "identify_audience",
+        "label": "Identifying the target audience",
+        "description": "Extracting buyer pain points and high-intent search queries.",
+        "status": "completed"
+      },
+      {
+        "id": "discover_conversations",
+        "label": "Discovering relevant Reddit conversations",
+        "description": "Searching relevant subreddits for active problem discussions.",
+        "status": "completed"
+      },
+      {
+        "id": "evaluate_opportunities",
+        "label": "Evaluating candidate opportunities",
+        "description": "Reviewing excerpts, intent signals, and validation flags.",
+        "status": "completed"
+      },
+      {
+        "id": "rank_prospects",
+        "label": "Ranking potential customers",
+        "description": "Applying semantic similarity and buyer scoring.",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_deliverables",
+        "label": "Preparing the final deliverables",
+        "description": "Compiling results.csv, results.md, and log.md.",
+        "status": "completed"
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "run-1a23bf62a98",
+    "websiteUrl": "https://www.saas-scientist.com",
+    "targetAudience": "I built SaaS-Scientist - it turns distribution into an interesting crew game.\n\nIt's a daily distribution system that works like a team game. You get one distribution task every day, but the interesting part is that you're doing it alongside 5 other founders. You see each other's progress, keep each other accountable, and there's no quietly disappearing when you skip a day!\n\nBuilt for every indie builders, solo founders, app devs and vibe coders.\n\nWhy is this built?\n\nTo help founders who hides in code bases and avoid distribution.",
+    "pricingTier": "private",
+    "showcaseConsentGranted": false,
+    "status": "running",
+    "createdAt": "2026-12-03T12:51:58.232224+00:00",
+    "updatedAt": "2026-12-03T12:54:36.781416+00:00",
+    "completedAt": null,
+    "prospectsCount": null,
+    "aTierCount": null,
+    "averageScore": null,
+    "errorMessage": null,
+    "isDemo": false,
+    "currentStageIndex": 3,
+    "stages": [
+      {
+        "id": "understand_website",
+        "label": "Understanding the website",
+        "description": "Analyzing product positioning, features, and value proposition.",
+        "status": "completed"
+      },
+      {
+        "id": "identify_audience",
+        "label": "Identifying the target audience",
+        "description": "Extracting buyer pain points and high-intent search queries.",
+        "status": "completed"
+      },
+      {
+        "id": "discover_conversations",
+        "label": "Discovering relevant Reddit conversations",
+        "description": "Searching relevant subreddits for active problem discussions.",
+        "status": "completed"
+      },
+      {
+        "id": "evaluate_opportunities",
+        "label": "Evaluating candidate opportunities",
+        "description": "Reviewing excerpts, intent signals, and validation flags.",
+        "status": "active"
+      },
+      {
+        "id": "rank_prospects",
+        "label": "Ranking potential customers",
+        "description": "Applying semantic similarity and buyer scoring.",
+        "status": "pending"
+      },
+      {
+        "id": "prepare_deliverables",
+        "label": "Preparing the final deliverables",
+        "description": "Compiling results.csv, results.md, and log.md.",
+        "status": "pending"
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "run-1a23bf2d451",
+    "websiteUrl": "https://example.com",
+    "targetAudience": "blah blasdhjfjdshjhf",
+    "pricingTier": "private",
+    "showcaseConsentGranted": false,
+    "status": "running",
+    "createdAt": "2026-12-03T12:48:19.537715+00:00",
+    "updatedAt": "2026-12-03T12:49:01.210763+00:00",
+    "completedAt": null,
+    "prospectsCount": null,
+    "aTierCount": null,
+    "averageScore": null,
+    "errorMessage": null,
+    "isDemo": false,
+    "currentStageIndex": 3,
+    "stages": [
+      {
+        "id": "understand_website",
+        "label": "Understanding the website",
+        "description": "Analyzing product positioning, features, and value proposition.",
+        "status": "completed"
+      },
+      {
+        "id": "identify_audience",
+        "label": "Identifying the target audience",
+        "description": "Extracting buyer pain points and high-intent search queries.",
+        "status": "completed"
+      },
+      {
+        "id": "discover_conversations",
+        "label": "Discovering relevant Reddit conversations",
+        "description": "Searching relevant subreddits for active problem discussions.",
+        "status": "completed"
+      },
+      {
+        "id": "evaluate_opportunities",
+        "label": "Evaluating candidate opportunities",
+        "description": "Reviewing excerpts, intent signals, and validation flags.",
+        "status": "active"
+      },
+      {
+        "id": "rank_prospects",
+        "label": "Ranking potential customers",
+        "description": "Applying semantic similarity and buyer scoring.",
+        "status": "pending"
+      },
+      {
+        "id": "prepare_deliverables",
+        "label": "Preparing the final deliverables",
+        "description": "Compiling results.csv, results.md, and log.md.",
+        "status": "pending"
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "run-1a23bf0146b",
+    "websiteUrl": "https://www.saas-scientist.com",
+    "targetAudience": "I built SaaS-Scientist - it turns distribution into an interesting crew game.\n\nIt's a daily distribution system that works like a team game. You get one distribution task every day, but the interesting part is that you're doing it alongside 5 other founders. You see each other's progress, keep each other accountable, and there's no quietly disappearing when you skip a day!\n\nBuilt for every indie builders, solo founders, app devs and vibe coders.\n\nWhy is this built?\n\nTo help founders who hides in code bases and avoid distribution.",
+    "pricingTier": "private",
+    "showcaseConsentGranted": false,
+    "status": "running",
+    "createdAt": "2026-12-03T12:45:19.339384+00:00",
+    "updatedAt": "2026-12-03T12:45:56.596627+00:00",
+    "completedAt": null,
+    "prospectsCount": null,
+    "aTierCount": null,
+    "averageScore": null,
+    "errorMessage": null,
+    "isDemo": false,
+    "currentStageIndex": 3,
+    "stages": [
+      {
+        "id": "understand_website",
+        "label": "Understanding the website",
+        "description": "Analyzing product positioning, features, and value proposition.",
+        "status": "completed"
+      },
+      {
+        "id": "identify_audience",
+        "label": "Identifying the target audience",
+        "description": "Extracting buyer pain points and high-intent search queries.",
+        "status": "completed"
+      },
+      {
+        "id": "discover_conversations",
+        "label": "Discovering relevant Reddit conversations",
+        "description": "Searching relevant subreddits for active problem discussions.",
+        "status": "completed"
+      },
+      {
+        "id": "evaluate_opportunities",
+        "label": "Evaluating candidate opportunities",
+        "description": "Reviewing excerpts, intent signals, and validation flags.",
+        "status": "active"
+      },
+      {
+        "id": "rank_prospects",
+        "label": "Ranking potential customers",
+        "description": "Applying semantic similarity and buyer scoring.",
+        "status": "pending"
+      },
+      {
+        "id": "prepare_deliverables",
+        "label": "Preparing the final deliverables",
+        "description": "Compiling results.csv, results.md, and log.md.",
+        "status": "pending"
+      }
+    ],
+    "notes": null
+  }
+]

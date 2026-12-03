@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
+  AlertCircle,
   ArrowRight,
   Calendar,
   ExternalLink,
@@ -19,8 +20,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BRAND_CONFIG } from "@/config/brand";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { formatShortDate } from "@/lib/utils";
-import type { RunStatus } from "@/types/research";
+import type { ResearchRun, RunStatus } from "@/types/research";
 
 function getStatusBadge(status: RunStatus) {
   switch (status) {
@@ -40,10 +42,67 @@ function getStatusBadge(status: RunStatus) {
 }
 
 export function DashboardView() {
-  const { runs, hydrated } = useDemoRuns();
+  const { runs: demoRuns, hydrated } = useDemoRuns();
+  const [liveRuns, setLiveRuns] = useState<ResearchRun[]>([]);
+  const [liveLoading, setLiveLoading] = useState(!BRAND_CONFIG.isDemoMode);
+  const [liveError, setLiveError] = useState<string | null>(null);
   const [showEmptyPreview, setShowEmptyPreview] = useState(false);
 
-  const displayedRuns = showEmptyPreview ? [] : runs;
+  useEffect(() => {
+    if (BRAND_CONFIG.isDemoMode) return;
+
+    let active = true;
+    const loadRuns = async () => {
+      try {
+        const res = await fetch("/api/research", { cache: "no-store" });
+        const payload = (await res.json()) as {
+          ok: boolean;
+          data?: ResearchRun[];
+          error?: string;
+        };
+        if (!active) return;
+        if (res.ok && payload.ok && Array.isArray(payload.data)) {
+          setLiveRuns(payload.data);
+          setLiveError(null);
+        } else {
+          setLiveError(payload.error || "Unable to load research runs.");
+        }
+      } catch {
+        if (active) {
+          setLiveError("Unable to reach the research backend.");
+        }
+      } finally {
+        if (active) setLiveLoading(false);
+      }
+    };
+
+    loadRuns();
+
+    const supabase = createSupabaseBrowserClient();
+    const channel = supabase
+      ? supabase
+          .channel("dashboard-research-runs")
+          .on(
+            "postgres_changes",
+            { event: "*", schema: "public", table: "research_runs" },
+            () => {
+              loadRuns();
+            }
+          )
+          .subscribe()
+      : null;
+
+    return () => {
+      active = false;
+      if (supabase && channel) {
+        supabase.removeChannel(channel);
+      }
+    };
+  }, []);
+
+  const isLoading = BRAND_CONFIG.isDemoMode ? !hydrated : liveLoading;
+  const activeRuns = BRAND_CONFIG.isDemoMode ? demoRuns : liveRuns;
+  const displayedRuns = showEmptyPreview ? [] : activeRuns;
 
   return (
     <div className="space-y-8">
@@ -92,6 +151,14 @@ export function DashboardView() {
         </Alert>
       )}
 
+      {!BRAND_CONFIG.isDemoMode && liveError && (
+        <Alert variant="destructive">
+          <AlertCircle className="h-4 w-4" />
+          <AlertTitle>Backend connection issue</AlertTitle>
+          <AlertDescription>{liveError}</AlertDescription>
+        </Alert>
+      )}
+
       {/* Recent research list */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
@@ -106,7 +173,7 @@ export function DashboardView() {
           </div>
         </div>
 
-        {!hydrated ? (
+        {isLoading ? (
           <div className="space-y-3">
             <Skeleton className="h-28 w-full rounded-lg" />
             <Skeleton className="h-28 w-full rounded-lg" />

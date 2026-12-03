@@ -65,4 +65,5 @@ export const BRAND_CONFIG = {
     { label: "FAQ", href: "/#faq" },
   ],
   isDemoMode: process.env.NEXT_PUBLIC_DEMO_MODE !== "false",
+  paymentsEnabled: process.env.NEXT_PUBLIC_ENABLE_DODO_PAYMENTS === "true",
 } as const;

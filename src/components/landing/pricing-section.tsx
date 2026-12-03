@@ -152,7 +152,7 @@ export function PricingSection() {
               </p>
 
               <p className="mt-3 rounded-md border border-border bg-surface p-3 text-xs leading-relaxed text-muted-foreground">
-                &ldquo;We know the difference isn&apos;t huge, it&apos;s just
+                &ldquo;We know the difference isn&apos;t huge — it&apos;s just
                 $0.50. But choosing this option helps us build real examples that
                 show other businesses what {BRAND_CONFIG.name} can do. We
                 genuinely appreciate it.&rdquo;
@@ -231,7 +231,7 @@ export function PricingSection() {
                   "pointer-events-none opacity-50"
               )}
             >
-              Start research run,{" "}
+              Start research run —{" "}
               {selectedTier === "showcase" && canContinueShowcase
                 ? BRAND_CONFIG.pricing.showcase.priceFormatted
                 : BRAND_CONFIG.pricing.private.priceFormatted}

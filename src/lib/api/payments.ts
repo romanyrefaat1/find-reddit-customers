@@ -5,13 +5,21 @@ import type {
   CheckoutSessionResponse,
   PaymentVerificationResult,
 } from "@/types/payment";
+import { createResearchRun } from "./research";
 import type { ApiResponse } from "./types";
 
 /**
  * Server-side Dodo Payments adapter.
- * Never exposes API secrets or webhook keys to client components.
- * Falls back to a clearly labelled mock checkout flow when credentials are absent or demo mode is active.
+ * Can be turned off completely via ENABLE_DODO_PAYMENTS=false (or NEXT_PUBLIC_ENABLE_DODO_PAYMENTS=false).
  */
+export function isDodoPaymentsEnabled(): boolean {
+  const serverFlag = process.env.ENABLE_DODO_PAYMENTS;
+  if (serverFlag !== undefined) {
+    return serverFlag.trim().toLowerCase() === "true";
+  }
+  return BRAND_CONFIG.paymentsEnabled;
+}
+
 export function isDodoPaymentsConfigured(): boolean {
   return Boolean(
     process.env.DODO_PAYMENTS_API_KEY &&
@@ -35,6 +43,42 @@ export async function createCheckoutSession(
       statusCode: 400,
       error:
         "Explicit consent is required to select the $2.49 anonymized showcase option.",
+    };
+  }
+
+  // Payments turned off -> create research run directly and bypass checkout
+  if (!isDodoPaymentsEnabled()) {
+    const runRes = await createResearchRun({
+      websiteUrl: input.websiteUrl,
+      targetAudience: input.targetAudience,
+      pricingTier: input.pricingTier,
+      showcaseConsentGranted: input.showcaseConsentGranted,
+      notes: input.notes,
+    });
+
+    if (!runRes.ok || !runRes.data) {
+      return {
+        ok: false,
+        statusCode: runRes.statusCode || 503,
+        error:
+          runRes.error ||
+          "Payments are disabled, but the research run could not be created.",
+      };
+    }
+
+    return {
+      ok: true,
+      isDemo: BRAND_CONFIG.isDemoMode,
+      data: {
+        sessionId: `bypass_${runRes.data.id}`,
+        runId: runRes.data.id,
+        checkoutUrl: `/app/runs/${runRes.data.id}`,
+        provider: "bypass",
+        amountUsd: 0,
+        pricingTier: input.pricingTier,
+        isDemo: BRAND_CONFIG.isDemoMode,
+        paymentsDisabled: true,
+      },
     };
   }
 
@@ -62,6 +106,7 @@ export async function createCheckoutSession(
         amountUsd,
         pricingTier: input.pricingTier,
         isDemo: true,
+        paymentsDisabled: false,
       },
     };
   }
@@ -107,6 +152,7 @@ export async function createCheckoutSession(
         amountUsd,
         pricingTier: input.pricingTier,
         isDemo: false,
+        paymentsDisabled: false,
       },
     };
   } catch (err) {
@@ -121,14 +167,25 @@ export async function createCheckoutSession(
   }
 }
 
-/**
- * Server-side payment verification stub.
- * Production must verify webhook / payment status server-side before marking an order paid.
- */
 export async function verifyCheckoutSession(
   sessionId: string,
   runId: string
 ): Promise<ApiResponse<PaymentVerificationResult>> {
+  if (!isDodoPaymentsEnabled() || sessionId.startsWith("bypass_")) {
+    return {
+      ok: true,
+      isDemo: BRAND_CONFIG.isDemoMode,
+      data: {
+        sessionId,
+        runId,
+        status: "confirmed",
+        verifiedByServer: true,
+        isDemo: BRAND_CONFIG.isDemoMode,
+        message: "Dodo Payments is disabled; checkout bypassed.",
+      },
+    };
+  }
+
   if (BRAND_CONFIG.isDemoMode || sessionId.startsWith("demo_chk_")) {
     return {
       ok: true,

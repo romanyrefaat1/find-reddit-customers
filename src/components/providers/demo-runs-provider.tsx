@@ -3,13 +3,17 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { BRAND_CONFIG } from "@/config/brand";
 import { DEMO_RUNS } from "@/lib/api/mock-data";
-import type { CreateResearchInput, ResearchRun } from "@/types/research";
+import type { CreateResearchInput, ResearchRun, RunStatus } from "@/types/research";
 
 interface DemoRunsContextValue {
   runs: ResearchRun[];
   hydrated: boolean;
   getRun: (runId: string) => ResearchRun | undefined;
-  createDemoRun: (runId: string, input: CreateResearchInput) => ResearchRun;
+  createDemoRun: (
+    runId: string,
+    input: CreateResearchInput,
+    initialStatus?: RunStatus
+  ) => ResearchRun;
   updateDemoRun: (runId: string, patch: Partial<ResearchRun>) => void;
 }
 
@@ -54,7 +58,11 @@ export function DemoRunsProvider({ children }: { children: React.ReactNode }) {
 
   const getRun = (runId: string) => runs.find((r) => r.id === runId);
 
-  const createDemoRun = (runId: string, input: CreateResearchInput): ResearchRun => {
+  const createDemoRun = (
+    runId: string,
+    input: CreateResearchInput,
+    initialStatus: RunStatus = "waiting_for_payment"
+  ): ResearchRun => {
     const now = new Date().toISOString();
     const newRun: ResearchRun = {
       id: runId,
@@ -62,7 +70,7 @@ export function DemoRunsProvider({ children }: { children: React.ReactNode }) {
       targetAudience: input.targetAudience,
       pricingTier: input.pricingTier,
       showcaseConsentGranted: input.showcaseConsentGranted,
-      status: "waiting_for_payment",
+      status: initialStatus,
       createdAt: now,
       updatedAt: now,
       isDemo: true,

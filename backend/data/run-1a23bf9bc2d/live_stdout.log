@@ -1,0 +1,303 @@
+Brain: Gemini (gemini-3.8-flash) | Retrieval: Gemini (gemini-embedding-001, fallback: qwen3-embedding:4b)
+
+Reading https://www.saas-scientist.com ...
+
+Building & sharpening search plan...
+
+Product:  A daily accountability game for technical founders that forces them to do 15 minutes of distribution work with a small crew or face getting kicked out.
+Buyer:    Solo software developer or indie hacker who spends all day writing code and completely avoids marketing or talking to potential users.
+Looking for people in this situation: "I spent the last three months building a great SaaS product in my code editor, but I've done zero marketing, I'm terrified of cold outreach, and every time I try to promote it I just end up tweaking features instead."
+Not counted: Experienced growth marketers with established agency clients; People who already love doing cold DMs and social media posting every day; Non-technical founders who outsource all their coding and marketing; Entrepreneurs who have never built a software product before
+Subreddits to try: r/SaaS, r/indiehackers, r/startups, r/Entrepreneur, r/microsaas, r/SideProject, r/webdev, r/BuildinPublic, r/SoloDevelopment, r/marketing, r/freelance, r/smallbusiness
+Directory discovery terms: saas, indie, marketing, startup, coding
+
+Checking & discovering active subreddits in the archive...
+  r/SaaS (851,575 members): 115 posts collected
+  r/indiehackers (202,972 members): 1 posts collected
+  r/startups (2,154,906 members): 139 posts collected
+  r/Entrepreneur (5,313,224 members): 0 posts collected
+  r/microsaas (226,365 members): 103 posts collected
+  r/SideProject (913,956 members): 61 posts collected
+  r/webdev (3,334,175 members): 31 posts collected
+  r/BuildinPublic (133,648 members): 168 posts collected
+
+Embedding 605 posts + 5 intent anchors with gemini-embedding-001 (fallback: qwen3-embedding:4b) ...
+  [rate-limit] Gemini embeddings busy (~45s <= 60s); waiting 46s for gemini-embedding-2...
+  [fallback] Gemini embeddings exhausted -> switching to local qwen3-embedding:4b...
+
+Pass 1: screening top 100 semantic matches with gemini-3.8-flash ...
+
+  1/100
+  2/100
+  3/100
+  4/100
+  5/100
+  6/100
+  7/100
+  8/100
+  9/100
+  10/100
+  11/100
+  12/100
+  13/100
+  14/100
+  15/100
+  16/100
+  17/100
+  18/100
+  19/100
+  20/100
+  21/100
+  22/100
+  23/100
+  24/100
+  25/100
+  26/100
+  27/100
+  28/100
+  29/100
+  30/100
+  31/100
+  32/100
+  33/100
+  34/100
+  35/100
+  36/100
+  37/100
+  38/100
+  39/100
+  40/100
+  41/100
+  42/100
+  43/100
+  44/100
+  45/100
+  46/100
+  47/100
+  48/100
+  49/100
+  50/100
+  51/100
+  52/100
+  53/100
+  54/100
+  55/100
+  56/100
+  57/100
+  58/100
+  59/100
+  60/100
+  61/100
+  62/100
+  63/100
+  64/100
+  65/100
+  66/100
+  67/100
+  68/100
+  69/100
+  70/100
+  71/100
+  72/100
+  73/100
+  74/100
+  75/100
+  76/100
+  77/100
+  78/100
+  79/100
+  80/100
+  81/100
+  82/100
+  83/100
+  84/100
+  85/100
+  86/100
+  87/100
+  88/100
+  89/100
+  90/100
+  91/100
+  92/100
+  93/100
+  94/100
+  95/100
+  96/100
+  97/100
+  98/100
+  99/100
+  100/100
+  32 describe your specific situation
+Pass 2: strict check of 32 posts ...
+
+  1/32
+  2/32
+  3/32
+  4/32
+  5/32
+  6/32
+  7/32
+  8/32
+  9/32
+  10/32
+  11/32
+  12/32
+  13/32
+  14/32
+  15/32
+  16/32
+  17/32
+  18/32
+  19/32
+  20/32
+  21/32
+  22/32
+  23/32
+  24/32
+  25/32
+  26/32
+  27/32
+  28/32
+  29/32
+  30/32
+  31/32
+  32/32
+
+================================================================
+Scanned 1200 recent posts in 8 subreddits (r/SaaS, r/indiehackers, r/startups, r/Entrepreneur, r/microsaas, r/SideProject, r/webdev, r/BuildinPublic)
+  -> 618 valid posts  (13 skipped as sensitive)
+  -> 100 semantic shortlist  -> 32 describe your specific situation
+  -> 18 confirmed buyers  (0 dropped: quote not found in the post)
+  -> LEAD TIER: HIGH — 18 confirmed buyers (12 scoring 8+/10) — strong active Reddit demand.
+================================================================
+
+[9/10 | sim 0.68] r/SaaS  2026-12-03  u/One_Novel_8878  (asking_for_help)
+  Missed my main launch because I ignored marketing. Starting from 0 followers with a Mac app, where would you actually focus?
+  who: Indie developer who built an app and struggles with marketing
+  quote: "Distribution is where I'm stuck. Zero followers on IG"
+  angle: Acknowledge the pain of transitioning from coding to distribution, then share how small accountability groups help tackle marketing tasks without feeling overwhelmed.
+  https://www.reddit.com/comments/1ybktx0/
+
+[9/10 | sim 0.66] r/buildinpublic  2026-12-02  u/CostaGraphic  (asking_for_help)
+  I built an app a few months ago but I'm struggling to get sales. What am I doing wrong?
+  who: A solo indie developer struggling with SaaS sales and marketing.
+  quote: "I started promoting it everywhere I could think of, but after a while, I ran out of ideas"
+  angle: Acknowledge the struggle of running out of marketing ideas after a launch, and gently suggest that daily structured accountability with peers can reignite momentum without requiring a massive upfront strategy.
+  https://www.reddit.com/comments/1yb2dxg/
+
+[9/10 | sim 0.61] r/buildinpublic  2026-12-03  u/Old-Newspaper9774  (asking_for_help)
+  I made a quiet app for thinking, and so far I'm the only user
+  who: Solo indie developer struggling with distribution and marketing.
+  quote: "Kind of hard to ask people to post into an empty room."
+  angle: Acknowledge how tough cold starts are for new apps and mention how small-group accountability crews can help push through the initial marketing paralysis.
+  https://www.reddit.com/comments/1yblure/
+
+[8/10 | sim 0.71] r/buildinpublic  2026-12-02  u/Secret_Vehicle8067  (asking_for_help)
+  Spent a year to build a free framework, made 0 money and got almost 0 users. What am i doing wrong?
+  who: Solo developer who built a tool but got no users
+  quote: "almost 0 users is not fine lol"
+  angle: Acknowledge the great technical work on brim.js and suggest that shifting just 15 minutes a day to structured distribution tasks could help break the zero-user barrier.
+  https://www.reddit.com/comments/1ybbc5t/
+
+[8/10 | sim 0.65] r/microsaas  2026-12-02  u/nextammy  (asking_for_help)
+  Micro SaaS founders: what do you do in the first 30 days after launch when almost nobody signs up?
+  who: Indie developer experiencing a slow SaaS launch
+  quote: "keep going back and forth between fixing the product, changing the landing page"
+  angle: Suggest that the temptation to endlessly tweak the product instead of marketing is common, and mention how structured daily distribution accountability helps break that cycle.
+  https://www.reddit.com/comments/1yb3vlp/
+
+[8/10 | sim 0.62] r/SaaS  2026-12-02  u/Ok_Camp4925  (asking_for_help)
+  Dificuldade pra marcar horário e vender meu SaaS
+  who: A solo software developer struggling to sell his SaaS product.
+  quote: "faz tempo que quero vender meu SaaS, mas não sei direito como"
+  angle: Acknowledge the struggle with cold outreach to barbershops and suggest that small, structured daily distribution tasks might reduce the friction of finding customers.
+  https://www.reddit.com/comments/1yarim7/
+
+[8/10 | sim 0.59] r/SaaS  2026-12-02  u/Comfortable_Pause_85  (asking_for_help)
+  New training app marketing
+  who: Indie developer struggling with marketing and distribution
+  quote: "How does everyone market their apps and websites without feeling like you’re ramming content"
+  angle: Acknowledge the struggle of feeling spammy with content creation and suggest shifting from solo endless posting to small-group daily accountability games.
+  https://www.reddit.com/comments/1yb1f5q/
+
+[8/10 | sim 0.58] r/SaaS  2026-12-02  u/Few-Ad-1155  (asking_for_help)
+  Launched my first B2B SaaS today. 34 comments on Indie Hackers, 1 point on HN, 0 sign-ups. What would you do next?
+  who: Solo software developer who launched a SaaS but got zero sign-ups.
+  quote: "Sign-ups: 0 so far. What I've learned in one day: Comments are not users."
+  angle: Acknowledge how brutal launch days are for solo devs, and share how daily accountability groups help push past the fear of distribution.
+  https://www.reddit.com/comments/1yb02o5/
+
+[8/10 | sim 0.58] r/startups  2026-12-03  u/Bills_08  (asking_for_help)
+  What are some relevant subreddits for Tech related B2B SaaS  - I will not promote
+  who: A B2B SaaS founder struggling with distribution consistency and audience targeting.
+  quote: "lacking the consistency to post instead wasting my time finding which ones are more suitable"
+  angle: Acknowledge the frustration of manual subreddit research and suggest that a structured accountability system might be more effective than manual posting.
+  https://www.reddit.com/comments/1ybpc4j/
+
+[8/10 | sim 0.57] r/startups  2026-12-01  u/tueieo  (asking_for_help)
+  How do you go about finding the first customers for your pilot? (I will not promote)
+  who: A founder who has a product ready but lacks distribution experience.
+  quote: "I don't have a lot of people in my network who have done it"
+  angle: Acknowledge the difficulty of cold outreach and suggest that having a structured accountability group can make the process less daunting and more consistent.
+  https://www.reddit.com/comments/1y9vdj7/
+
+[8/10 | sim 0.57] r/startups  2026-12-01  u/SheepherderOwn6409  (asking_for_help)
+  Launched my first iOS app 2 weeks ago, stuck at 12 users. How do you actually get users? (I will not promote)
+  who: First-year university student and solo app developer
+  quote: "I'm a first-year uni student and I just shipped my first app"
+  angle: Acknowledge the difficulty of transitioning from building to marketing as a solo dev, and share how small accountability groups can help maintain daily marketing habits.
+  https://www.reddit.com/comments/1ya0u2w/
+
+[8/10 | sim 0.56] r/startups  2026-12-01  u/tueieo  (asking_for_help)
+  How do you go about finding the first customers for your pilot? (I will not promote)
+  who: An indie founder with a ready product looking for initial customers.
+  quote: "I don't have a lot of people in my network who have done it"
+  angle: Suggest joining small founder peer accountability groups focused specifically on daily distribution tasks to build outreach consistency.
+  https://www.reddit.com/comments/1y9vzlc/
+
+[7/10 | sim 0.63] r/startups  2026-12-02  u/Apart_Cookie9891  (asking_for_help)
+  Busco colaborador (marketing) para un SaaS, i will not promote
+  who: Technical founder looking for marketing help.
+  quote: "busco un colaborador, no un empleado. Si estas interesado enviame un dm"
+  angle: Since you don't want to promote your SaaS yourself, maybe a game-like accountability system could make daily distribution less painful?
+  https://www.reddit.com/comments/1ybb6le/
+
+[7/10 | sim 0.62] r/buildinpublic  2026-12-02  u/Mahdich02  (asking_for_help)
+  I finally launched my first independent product. Now comes the challenge of getting users.
+  who: Software engineer who launched a product and doesn't know how to market.
+  quote: "As a software engineer, I'm much more familiar with building products than marketing them."
+  angle: Offer advice on building a daily distribution habit alongside other technical founders to make early marketing manageable.
+  https://www.reddit.com/comments/1yb3sl5/
+
+[7/10 | sim 0.58] r/startups  2026-11-28  u/No-Pea-6896  (asking_for_help)
+  How to bring users to a new social media app??? i will not promote
+  who: Indie developer launching a new social media app
+  quote: "How do you fill all that in so it looks lively?"
+  angle: Suggest framing the initial seeding tasks as small daily habits to build momentum without feeling overwhelmed by cold outreach.
+  https://www.reddit.com/comments/1y7lgie/
+
+[7/10 | sim 0.58] r/startups  2026-11-28  u/Spare_Suit3701  (asking_for_help)
+  Solo dev with a working product: how should I approach commercializing it? (I will not promote)
+  who: Solo software developer working on a desktop app
+  quote: "I've run into some real limitations with the current AI ecosystem"
+  angle: Acknowledge the visa and commercialization hurdles while gently suggesting that early validation often starts with just a handful of beta users through structured outreach.
+  https://www.reddit.com/comments/1y7fzsi/
+
+[7/10 | sim 0.56] r/SaaS  2026-12-02  u/akshat_code007  (complaining)
+  800+ visitors, ~30 signups, 0 paid. How blunt feedback exposed a trust gap on my security SaaS
+  who: Technical founder struggling with SaaS distribution and zero sales
+  quote: "Since launch, the numbers are pretty humbling: 800+ visitors, around 30 signups, and 0 paid users"
+  angle: Acknowledge how tough it is to get traction after months of building, and suggest treating distribution as a daily habit game to break the fear of promoting.
+  https://www.reddit.com/comments/1yat106/
+
+[6/10 | sim 0.59] r/buildinpublic  2026-12-03  u/ImaginationMajor9737  (asking_for_help)
+  Real playing customer, still fearful
+  who: Indie developer who built a SaaS and feels fearful
+  quote: "We built a product, have few paying customers also which paid us about total 1000 USD"
+  angle: Acknowledge that fear and uncertainty are completely normal after shipping, and share how structured accountability helps manage that anxiety.
+  https://www.reddit.com/comments/1ybl8ri/
+
+Where they came from: r/startups (7), r/SaaS (5), r/buildinpublic (5), r/microsaas (1)
+Saved /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23bf9bc2d/results.csv, /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23bf9bc2d/results.md, and /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23bf9bc2d/log.md
+
+The count only covers the subreddits above, so it's a lower bound. Open the top links and check them by hand before you send anyone a number.

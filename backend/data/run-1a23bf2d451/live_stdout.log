@@ -1,0 +1,33 @@
+Brain: Gemini (gemini-3.8-flash) | Retrieval: Gemini (gemini-embedding-001, fallback: qwen3-embedding:4b)
+
+Reading https://example.com ...
+
+I couldn't read the site properly: the page has almost no readable text (it probably loads with JavaScript).
+Open it in your browser, press Cmd+A then Cmd+C to copy the whole page,
+paste it here, then type END on a new line and press Enter.
+(Type END on its own to skip and continue without the page.)
+
+No page text. Continuing from your audience description only (results will be weaker).
+
+Building & sharpening search plan...
+
+Product:  Example Domain provides placeholder web addresses intended solely for use in instructional documentation and technical examples.
+Buyer:    A technical writer or developer creating documentation who needs a safe, non-functional URL to use as an example.
+Looking for people in this situation: "I need to write a software tutorial and I'm terrified my example URL will accidentally link to a live site or get flagged."
+Not counted: A consumer looking to purchase a real website domain for their business.; A systems administrator setting up automated server uptime monitoring.; A digital marketer running SEO backlink campaigns.; A developer building a live web application backend.
+Subreddits to try: r/technicalwriting, r/webdev, r/programming, r/softwaredevelopment, r/Documentation, r/coding, r/frontend, r/webdesign, r/devops, r/sysadmin, r/learnprogramming, r/AskProgramming
+Directory discovery terms: documentation, technical, writing, developer, tutorial
+
+Checking & discovering active subreddits in the archive...
+  skip r/Documentation (only 536 members)
+  r/technicalwriting (52,158 members): 70 posts collected
+  r/webdev (3,334,175 members): 57 posts collected
+  r/programming (6,936,496 members): 112 posts collected
+  r/softwaredevelopment (168,313 members): 26 posts collected
+  r/coding (649,691 members): 47 posts collected
+  r/frontend (354,335 members): 52 posts collected
+  r/webdesign (92,301 members): 92 posts collected
+  r/devops (523,109 members): 0 posts collected
+
+Embedding 446 posts + 5 intent anchors with gemini-embedding-001 (fallback: qwen3-embedding:4b) ...
+  [rate-limit] Gemini embeddings busy (~42s <= 60s); waiting 43s for gemini-embedding-2...

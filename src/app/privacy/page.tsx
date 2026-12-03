@@ -21,7 +21,7 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          {BRAND_CONFIG.name}, Data handling &amp; showcase consent policy
+          {BRAND_CONFIG.name} — Data handling &amp; showcase consent policy
         </p>
 
         <div className="mt-8 space-y-6 rounded-lg border border-border bg-surface p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">

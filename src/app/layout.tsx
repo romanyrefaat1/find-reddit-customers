@@ -18,7 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: `${BRAND_CONFIG.name}, Customer Discovery on Reddit`,
+    default: `${BRAND_CONFIG.name} — Customer Discovery on Reddit`,
     template: `%s | ${BRAND_CONFIG.name}`,
   },
   description: BRAND_CONFIG.description,

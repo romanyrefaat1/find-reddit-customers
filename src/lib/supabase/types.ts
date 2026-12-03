@@ -1,7 +1,7 @@
 /**
  * Clean interfaces for future Supabase authentication and persistence.
- * We intentionally do not invent a database schema or migrations before
- * the backend contract is finalized.
+ * Supports both NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (current Supabase convention)
+ * and NEXT_PUBLIC_SUPABASE_ANON_KEY (legacy fallback).
  */
 
 export interface AuthUserSummary {
@@ -15,9 +15,16 @@ export interface SupabaseStatus {
   hasServiceRole: boolean;
 }
 
+export function getSupabasePublishableKey(): string | undefined {
+  return (
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim() ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ||
+    undefined
+  );
+}
+
 export function isSupabaseConfigured(): boolean {
   return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() && getSupabasePublishableKey()
   );
 }
