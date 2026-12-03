@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft, AlertCircle } from "lucide-react";
@@ -22,6 +22,49 @@ import type {
   RunStatus,
 } from "@/types/research";
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Row = Record<string, any>;
+
+// Supabase row (public.research_runs) -> ResearchRun
+// NOTE: adjust column names here if your table differs.
+function rowToRun(row: Row): ResearchRun {
+  return {
+    id: row.id,
+    websiteUrl: row.website_url,
+    pricingTier: row.pricing_tier,
+    status: row.status as RunStatus,
+    currentStageIndex: row.current_stage_index ?? 0,
+    stages: Array.isArray(row.stages) ? (row.stages as ExecutionStage[]) : [],
+    errorMessage: row.error_message ?? undefined,
+    prospectsCount: row.prospects_count ?? 0,
+    aTierCount: row.a_tier_count ?? 0,
+    averageScore: row.average_score ?? 0,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+    completedAt: row.completed_at ?? undefined,
+    isDemo: false,
+  } as unknown as ResearchRun;
+}
+
+// Supabase row -> deliverables (results.csv / results.md / log.md live in the row)
+function rowToDeliverables(runId: string, row: Row): ResearchDeliverables {
+  const csv = typeof row.results_csv === "string" ? row.results_csv : null;
+  const md = typeof row.results_md === "string" ? row.results_md : null;
+  const log = typeof row.log_md === "string" ? row.log_md : null;
+  const missing: Array<"results.csv" | "results.md" | "log.md"> = [];
+  if (!csv) missing.push("results.csv");
+  if (!md) missing.push("results.md");
+  if (!log) missing.push("log.md");
+  return {
+    runId,
+    resultsCsv: csv,
+    resultsMd: md,
+    logMd: log,
+    isDemo: false,
+    missingFiles: missing,
+  };
+}
+
 export default function ResearchRunPage() {
   const params = useParams<{ runId: string }>();
   const runId = params.runId;
@@ -40,179 +83,91 @@ export default function ResearchRunPage() {
 
   const run = BRAND_CONFIG.isDemoMode ? demoRun : liveRun;
 
-  const fetchLiveResults = useCallback(async () => {
-    try {
-      const res = await fetch(
-        `/api/research?runId=${encodeURIComponent(runId)}&results=1`,
-        { cache: "no-store" }
-      );
-      const payload = (await res.json()) as {
-        ok: boolean;
-        data?: ResearchDeliverables;
-      };
-      if (res.ok && payload.ok && payload.data) {
-        setDeliverables(payload.data);
-      }
-    } catch {
-      // Ignore transient polling errors for deliverables
-    }
-  }, [runId]);
-
-  // Live backend fetch + polling + Supabase Realtime subscription
+  // Live mode: read the run straight from Supabase (no backend / no /api/research).
+  // Poll + Realtime subscription; stops polling once completed or failed.
   useEffect(() => {
     if (BRAND_CONFIG.isDemoMode) return;
+
+    const supabase = createSupabaseBrowserClient();
+    if (!supabase) {
+      setLiveError(
+        "Supabase is not configured. Check NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY."
+      );
+      setLiveLoading(false);
+      return;
+    }
 
     let active = true;
     let pollTimer: ReturnType<typeof setInterval> | null = null;
 
-    const fetchRun = async () => {
-      try {
-        const res = await fetch(
-          `/api/research?runId=${encodeURIComponent(runId)}`,
-          { cache: "no-store" }
-        );
-        const payload = (await res.json()) as {
-          ok: boolean;
-          data?: ResearchRun;
-          error?: string;
-        };
-        if (!active) return;
-        if (res.ok && payload.ok && payload.data) {
-          setLiveRun(payload.data);
-          setLiveError(null);
-          if (payload.data.status === "completed") {
-            setViewMode("results");
-            await fetchLiveResults();
-            if (pollTimer) {
-              clearInterval(pollTimer);
-              pollTimer = null;
-            }
-          } else if (payload.data.status === "failed") {
-            await fetchLiveResults();
-            if (pollTimer) {
-              clearInterval(pollTimer);
-              pollTimer = null;
-            }
-          } else {
-            // Fetch live log.md while running
-            await fetchLiveResults();
-          }
-        } else {
-          setLiveError(payload.error || "Research run not found.");
-        }
-      } catch {
-        if (active) {
-          setLiveError("Unable to reach the research backend.");
-        }
-      } finally {
-        if (active) setLiveLoading(false);
+    const stopPolling = () => {
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
       }
+    };
+
+    const applyRow = (row: Row) => {
+      const next = rowToRun(row);
+      setLiveRun(next);
+      setLiveError(null);
+      setDeliverables(rowToDeliverables(runId, row));
+
+      if (next.status === "completed") {
+        setViewMode("results");
+        stopPolling();
+      } else if (next.status === "failed") {
+        stopPolling();
+      }
+    };
+
+    const fetchRun = async () => {
+      const { data, error } = await supabase
+        .from("research_runs")
+        .select("*")
+        .eq("id", runId)
+        .maybeSingle();
+
+      if (!active) return;
+
+      if (error) {
+        setLiveError(`Supabase error: ${error.message}`);
+      } else if (!data) {
+        setLiveError("Research run not found.");
+      } else {
+        applyRow(data as Row);
+      }
+      setLiveLoading(false);
     };
 
     fetchRun();
-
-    // Poll every 2.5s while run is active as a reliable fallback alongside Supabase Realtime
     pollTimer = setInterval(fetchRun, 2500);
 
-    // Subscribe to Supabase Realtime updates on public.research_runs if configured
-    const supabase = createSupabaseBrowserClient();
     const channel = supabase
-      ? supabase
-          .channel(`research-run-${runId}`)
-          .on(
-            "postgres_changes",
-            {
-              event: "*",
-              schema: "public",
-              table: "research_runs",
-              filter: `id=eq.${runId}`,
-            },
-            (payload) => {
-              const row = payload.new as Record<string, unknown> | undefined;
-              if (!row) return;
-              const nextStatus = row.status as RunStatus | undefined;
-              setLiveRun((prev) => {
-                if (!prev) return prev;
-                return {
-                  ...prev,
-                  status: nextStatus ?? prev.status,
-                  currentStageIndex:
-                    typeof row.current_stage_index === "number"
-                      ? row.current_stage_index
-                      : prev.currentStageIndex,
-                  stages: Array.isArray(row.stages)
-                    ? (row.stages as ExecutionStage[])
-                    : prev.stages,
-                  errorMessage:
-                    typeof row.error_message === "string"
-                      ? row.error_message
-                      : prev.errorMessage,
-                  prospectsCount:
-                    typeof row.prospects_count === "number"
-                      ? row.prospects_count
-                      : prev.prospectsCount,
-                  aTierCount:
-                    typeof row.a_tier_count === "number"
-                      ? row.a_tier_count
-                      : prev.aTierCount,
-                  averageScore:
-                    typeof row.average_score === "number"
-                      ? row.average_score
-                      : prev.averageScore,
-                  updatedAt:
-                    typeof row.updated_at === "string"
-                      ? row.updated_at
-                      : prev.updatedAt,
-                  completedAt:
-                    typeof row.completed_at === "string"
-                      ? row.completed_at
-                      : prev.completedAt,
-                };
-              });
-
-              if (
-                row.results_csv !== undefined ||
-                row.results_md !== undefined ||
-                row.log_md !== undefined
-              ) {
-                const csv =
-                  typeof row.results_csv === "string" ? row.results_csv : null;
-                const md =
-                  typeof row.results_md === "string" ? row.results_md : null;
-                const log =
-                  typeof row.log_md === "string" ? row.log_md : null;
-                const missing: Array<"results.csv" | "results.md" | "log.md"> =
-                  [];
-                if (!csv) missing.push("results.csv");
-                if (!md) missing.push("results.md");
-                if (!log) missing.push("log.md");
-                setDeliverables({
-                  runId,
-                  resultsCsv: csv,
-                  resultsMd: md,
-                  logMd: log,
-                  isDemo: false,
-                  missingFiles: missing,
-                });
-              }
-
-              if (nextStatus === "completed") {
-                setViewMode("results");
-                fetchLiveResults();
-              }
-            }
-          )
-          .subscribe()
-      : null;
+      .channel(`research-run-${runId}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "research_runs",
+          filter: `id=eq.${runId}`,
+        },
+        (payload) => {
+          const row = payload.new as Row | undefined;
+          if (row && Object.keys(row).length > 0) {
+            applyRow(row);
+          }
+        }
+      )
+      .subscribe();
 
     return () => {
       active = false;
-      if (pollTimer) clearInterval(pollTimer);
-      if (supabase && channel) {
-        supabase.removeChannel(channel);
-      }
+      stopPolling();
+      supabase.removeChannel(channel);
     };
-  }, [runId, fetchLiveResults]);
+  }, [runId]);
 
   // Demo mode: sync default viewMode & deliverables
   useEffect(() => {
@@ -396,9 +351,8 @@ export default function ResearchRunPage() {
           onViewResults={() => {
             if (run.isDemo) {
               setDeliverables(getDemoDeliverables(run.id));
-            } else {
-              fetchLiveResults();
             }
+            // Live mode: deliverables are already loaded from the Supabase row.
             setViewMode("results");
           }}
           onRetryDemo={run.isDemo ? handleRetryDemo : undefined}
