@@ -1,4 +1,6 @@
+
 import { createServerClient } from "@supabase/ssr";
+import type { CookieOptions } from "@supabase/ssr";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { getSupabasePublishableKey, type AuthUserSummary } from "./types";
@@ -22,7 +24,13 @@ export async function createSupabaseServerClient(): Promise<SupabaseClient | nul
       getAll() {
         return cookieStore.getAll();
       },
-      setAll(cookiesToSet) {
+      setAll(
+        cookiesToSet: {
+          name: string;
+          value: string;
+          options: CookieOptions;
+        }[]
+      ) {
         try {
           cookiesToSet.forEach(({ name, value, options }) =>
             cookieStore.set(name, value, options)
@@ -62,6 +70,7 @@ export async function getCurrentUser(): Promise<AuthUserSummary | null> {
   try {
     const { data, error } = await client.auth.getUser();
     if (error || !data.user) return null;
+
     return {
       id: data.user.id,
       email: data.user.email ?? null,
