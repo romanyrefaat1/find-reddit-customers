@@ -6,6 +6,10 @@ import {
 } from "@/lib/api/research";
 import { getServerResearchRunWithDeliverables } from "@/lib/api/research-server";
 
+function isRunCompleted(status: unknown): boolean {
+  return String(status ?? "").trim().toLowerCase() === "completed";
+}
+
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const runId = searchParams.get("runId");
@@ -29,7 +33,7 @@ export async function GET(req: Request) {
       );
     }
 
-    if (betaLocked && found.run.status !== "completed") {
+    if (betaLocked && !isRunCompleted(found.run.status)) {
       return NextResponse.json(
         {
           ok: false,
@@ -54,7 +58,7 @@ export async function GET(req: Request) {
     }
     const found = await getServerResearchRunWithDeliverables(runId);
     if (found) {
-      if (betaLocked && found.run.status !== "completed") {
+      if (betaLocked && !isRunCompleted(found.run.status)) {
         return NextResponse.json(
           {
             ok: false,
@@ -81,7 +85,7 @@ export async function GET(req: Request) {
   }
   const found = await getServerResearchRunWithDeliverables(runId);
   if (found) {
-    if (betaLocked && found.run.status !== "completed") {
+    if (betaLocked && !isRunCompleted(found.run.status)) {
       return NextResponse.json(
         {
           ok: false,

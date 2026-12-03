@@ -9,10 +9,16 @@ import type { NextRequest } from "next/server";
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Support singular /app/run/<runId> links by redirecting to /app/runs/<runId>
+  // Support shorthand /app/run/<runId> and /runs/<runId> links by redirecting to /app/runs/<runId>
   if (pathname.startsWith("/app/run/")) {
     const url = request.nextUrl.clone();
     url.pathname = `/app/runs/${pathname.slice("/app/run/".length)}`;
+    return NextResponse.redirect(url);
+  }
+
+  if (pathname.startsWith("/runs/")) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/app/runs/${pathname.slice("/runs/".length)}`;
     return NextResponse.redirect(url);
   }
 
@@ -29,7 +35,7 @@ export function middleware(request: NextRequest) {
     pathname === "/favicon.ico" ||
     pathname === "/robots.txt" ||
     pathname === "/sitemap.xml" ||
-    pathname.startsWith("/app/runs/") ||
+    // pathname.startsWith("/app/runs/") ||
     pathname === "/api/research"
   ) {
     return NextResponse.next();
