@@ -1,0 +1,229 @@
+Brain: Gemini (gemini-3.8-flash, fallback: Cloudflare Workers AI) | Retrieval: Gemini (gemini-embedding-001, fallback: @cf/qwen/qwen3-embedding-0.6b)
+
+Reading https://tubehunts.com/?utm_source=chatgpt.com ...
+
+Building & sharpening search plan...
+
+Product:  TubeHunts is a platform where small and beginner YouTube creators can promote their channels for free and get discovered through community upvotes.
+Buyer:    A small YouTube channel creator with under 500 subscribers who is struggling to get any organic impressions or new viewers from YouTube's algorithm.
+Looking for people in this situation: "I just uploaded my tenth video and it's sitting at 3 views after three days, and I have no idea how to get people to actually click on my channel."
+Not counted: Established YouTubers with over 100,000 subscribers who already have organic reach; Businesses looking for paid corporate video advertising campaigns; Marketers who only focus on SEO optimization rather than community promotion; Podcasters who do not upload video content to YouTube
+Subreddits to try: r/NewTubers, r/SmallYoutubers, r/youtubers, r/YouTube_startups, r/Channelpp, r/GetMoreViewsYT, r/YouTube_promoters, r/ContentCreators, r/PartneredYouTube, r/CreatorServices, r/SmallYTChannel, r/YouTube
+Directory discovery terms: youtubers, creators, videos, channels, vlog
+
+Checking & discovering active subreddits in the archive...
+  r/NewTubers (742,899 members): 0 posts collected
+  r/SmallYoutubers (259,724 members): 116 posts collected
+  r/youtubers (351,065 members): 69 posts collected
+  r/YouTube_startups (159,053 members): 104 posts collected
+  r/Channelpp: 0 posts collected
+  r/GetMoreViewsYT (132,060 members): 0 posts collected
+  r/YouTube_promoters: 0 posts collected
+  r/ContentCreators (94,216 members): 110 posts collected
+
+Embedding 397 posts + 5 intent anchors with gemini-embedding-001 (fallback: @cf/qwen/qwen3-embedding-0.6b) ...
+  [rate-limit] Gemini gemini-embedding-001 busy at post 195/397 (~21s <= 60s); waiting 22s to resume...
+  [partial-preserve] Gemini gemini-embedding-001 embedded 195/397 posts before rate_limit. Resuming remaining 202 posts on Cloudflare @cf/qwen/qwen3-embedding-0.6b...
+
+Pass 1: screening 100 semantic matches in 10 batch(es) (10/batch, concurrency=2, primary: gemini-3.5-flash-lite) ...
+
+  batch 1/10
+  batch 2/10
+  batch 3/10
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 4/10
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 5/10
+  batch 6/10
+  batch 7/10
+  batch 8/10
+  batch 9/10
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 10/10
+  [warning] Pass 1 encountered provider/budget errors on one or more batches.
+
+  29 plausibly match your specific situation
+Pass 2: strict individual check of 29 posts (primary: gemini-3.8-flash) ...
+
+  1/29
+  2/29
+  3/29
+  4/29
+  5/29
+  6/29
+  7/29
+  8/29
+  9/29
+  10/29
+  11/29
+  12/29
+  [fallback] Gemini exhausted for pass2 -> switching to Cloudflare Workers AI...
+
+  13/29
+  14/29
+  15/29
+  16/29
+  17/29
+  [fallback] Gemini exhausted for pass2 -> switching to Cloudflare Workers AI...
+
+  18/29
+  19/29
+  20/29
+  21/29
+  22/29
+  23/29
+  [fallback] Gemini exhausted for pass2 -> switching to Cloudflare Workers AI...
+
+  24/29
+  25/29
+  26/29
+  27/29
+  28/29
+  29/29
+
+  [agent] Skipping automatic pivot because screening failed or hit quota limits.
+
+================================================================
+Scanned 700 recent posts in 8 subreddits (r/NewTubers, r/SmallYoutubers, r/youtubers, r/YouTube_startups, r/Channelpp, r/GetMoreViewsYT, r/YouTube_promoters, r/ContentCreators)
+  -> 399 valid posts  (2 skipped as sensitive)
+  -> 100 semantic shortlist  -> 29 describe your specific situation
+  -> 17 confirmed buyers  (1 dropped: quote not found in the post)
+  -> LEAD TIER: HIGH — 17 confirmed buyers (15 scoring 8+/10) — strong active Reddit demand.
+================================================================
+
+[9/10 | sim 0.88] r/SmallYoutubers  2026-12-02  u/Space_CreeperYT  (asking_for_help)
+  Just made my first video
+  who: A brand new YouTube creator with zero subscribers.
+  quote: "what can I expect to see on the numbers? And when?"
+  angle: Acknowledge the normal struggle of getting initial views on a brand new channel and mention community-driven discovery platforms as a helpful way to get those first eyes on the content.
+  https://www.reddit.com/comments/1yaxmiv/
+
+[9/10 | sim 0.87] r/SmallYoutubers  2026-12-01  u/One-Lion3945  (asking_for_help)
+  I started youtube channel in July and today is 1st dec I have 54sub in a channel and 15 in other channel I am constantly uploading every day except my exam days but still I don't see any improvement anyone have any advice ..
+  who: A small YouTube creator struggling to grow their channel.
+  quote: "I am constantly uploading every day except my exam days but still I don't see any improvement"
+  angle: Acknowledge their consistency and suggest community-driven discovery platforms like TubeHunts as a way to get initial eyes on their videos.
+  https://www.reddit.com/comments/1yaaida/
+
+[9/10 | sim 0.87] r/SmallYoutubers  2026-12-03  u/hkrouf89  (asking_for_help)
+  Has anyone gone from 5 views per video to a breakthrough?
+  who: A struggling small YouTube channel creator with very low views
+  quote: "most of my videos still get only 4–5 views"
+  angle: Acknowledge the brutal nature of the early 0-view stage and mention that free community-driven platforms like TubeHunts can help get those vital first eyeballs on their content.
+  https://www.reddit.com/comments/1ybrsr2/
+
+[9/10 | sim 0.85] r/SmallYoutubers  2026-12-03  u/rbryant_1991  (asking_for_help)
+  I'm looking for some constructive critisim on my channel
+  who: Small YouTube channel creator with 83 subscribers
+  quote: "currently has 83 subscribers and trying to reach my goal of 100 before Christmas,but I feel like I'm hitting a brick wall."
+  angle: Acknowledge the grind of getting those first 100 subscribers and suggest sharing their channel on a community-driven discovery platform like TubeHunts to get initial eyes on their content.
+  https://www.reddit.com/comments/1ybt3mk/
+
+[8/10 | sim 0.89] r/youtubers  2026-12-01  u/Gold_Law_6702  (asking_for_help)
+  Need help growing my YouTube channel. Views have been stagnant
+  who: A small YouTube creator struggling with low and stagnant views.
+  quote: "rest are completely dead. 11 views, 60 views etc."
+  angle: Acknowledge the struggle with the Shorts algorithm and suggest sharing their videos on community-driven discovery platforms like TubeHunts to get initial eyeballs.
+  https://www.reddit.com/comments/1y9tqli/
+
+[8/10 | sim 0.88] r/SmallYoutubers  2026-12-01  u/Specific-Mortgage-93  (complaining)
+  Why is Youtube gatekeeping my video ?
+  who: A small YouTube creator struggling with low video impressions.
+  quote: "It's the first time that my video just doesn't get pushed at all"
+  angle: Acknowledge the frustration with algorithm stagnation and suggest trying community-driven platforms like TubeHunts to get initial eyeballs on new videos.
+  https://www.reddit.com/comments/1yag64z/
+
+[8/10 | sim 0.88] r/SmallYoutubers  2026-12-02  u/Positive_Injury5089  (complaining)
+  I've uploaded 100 videos to my sleep sounds channel, and I'm still getting nowhere. Should I just give up?
+  who: Creator of a sleep sounds channel with 100 videos
+  quote: "YouTube simply refuses to push my content to the right audience"
+  angle: Validate their frustration with the algorithm on long-form sleep content and gently suggest community-driven discovery platforms as a way to jumpstart initial traction.
+  https://www.reddit.com/comments/1yaywq4/
+
+[8/10 | sim 0.88] r/SmallYoutubers  2026-11-30  u/Relevant-Designer-68  (asking_for_help)
+  New channel: last 4 Shorts show 0 "Shown in feed". Has anyone fixed this?
+  who: Small YouTube Shorts creator experiencing zero views and distribution issues
+  quote: "I'd understand low views if people were swiping away, but these videos aren't being shown at all"
+  angle: Acknowledge the frustration of the Shorts algorithm hiding new content, and suggest using community-driven promotion platforms to jumpstart initial visibility.
+  https://www.reddit.com/comments/1y9awa8/
+
+[8/10 | sim 0.88] r/youtubers  2026-12-03  u/Able-Trip8158  (asking_for_help)
+  How are you planning on promoting a new channel?
+  who: A creator with a newly created YouTube channel.
+  quote: "Just created a new channel and overthinking about anything haha"
+  angle: Acknowledge the struggle of starting fresh and suggest checking out community-driven discovery platforms like TubeHunts as a free way to get initial eyeballs.
+  https://www.reddit.com/comments/1ybnlvf/
+
+[8/10 | sim 0.88] r/SmallYoutubers  2026-12-01  u/sheikh_tom  (asking_for_help)
+  how can i impove? is there something im doing wrong?
+  who: A small football YouTube creator struggling with low views.
+  quote: "barely got any traction, why is that?"
+  angle: Acknowledge the difficulty of the YouTube algorithm for football content and suggest community-driven discovery platforms like TubeHunts to get initial eyeballs on long-form videos.
+  https://www.reddit.com/comments/1yag5nc/
+
+[8/10 | sim 0.86] r/SmallYoutubers  2026-12-02  u/solarpunktheworld  (asking_for_help)
+  Where to hire legit thumbnail creators?
+  who: A struggling small YouTube creator needing help with getting views.
+  quote: "I can just not figure out how to get people to actually watch the video"
+  angle: Acknowledge the struggle with thumbnails, and while suggesting a place to find designers, gently mention that free community discovery platforms like TubeHunts can also help get those first eyeballs on videos while they work on packaging.
+  https://www.reddit.com/comments/1yam5z3/
+
+[8/10 | sim 0.85] r/SmallYoutubers  2026-12-03  u/Kate_Birdie  (asking_for_help)
+  Need Help to Be Better at Youtube
+  who: A struggling small immigrant YouTuber looking for feedback and growth.
+  quote: "What is it that isn't giving me the reach or subscribers?"
+  angle: Offer genuine, constructive feedback on their channel concept first, then gently mention TubeHunts as a free community to get initial eyes on their videos.
+  https://www.reddit.com/comments/1ybo194/
+
+[8/10 | sim 0.85] r/SmallYoutubers  2026-12-02  u/Illustrious_Bad3285  (asking_for_help)
+  How can i retain viewers?
+  who: A small animation channel creator struggling to get viewers
+  quote: "why am i not able to get audience? Don’t you guys like"
+  angle: Acknowledge the difficulty of breaking through the algorithm with animation on Shorts, and mention that community-driven discovery platforms can help get those initial eyes on their work.
+  https://www.reddit.com/comments/1ybc46e/
+
+[8/10 | sim 0.49] r/YouTube_startups  2026-12-02  u/TooFastForRust  (asking_for_help)
+  Could anyone give me some honest feedback on my new gaming channel?
+  who: Small gaming channel creator seeking feedback
+  quote: "I’m trying to improve with every upload and would genuinely appreciate some constructive criticism"
+  angle: Acknowledge their effort on the GTA 6 series and suggest sharing their videos on community-driven discovery platforms like TubeHunts to get initial eyes.
+  https://www.reddit.com/comments/1yaqnlo/
+
+[8/10 | sim 0.46] r/YouTube_startups  2026-12-01  u/1peterisaac  (asking_for_help)
+  Hello, guys
+  who: Creator of a new software engineering YouTube channel
+  quote: "suggestions on how I can improve the channel, I am all ears"
+  angle: Acknowledge the difficulty of getting initial traction in the tech niche and suggest listing their channel on TubeHunts to get their first batch of community views.
+  https://www.reddit.com/comments/1ya2ggs/
+
+[7/10 | sim 0.87] r/SmallYoutubers  2026-12-02  u/Qedax  (asking_for_help)
+  Opinions on my Thumbnails/Titles
+  who: Small YouTube creator with a new channel
+  quote: "I have a new channel with only 4 videos in 3 months"
+  angle: Acknowledge the struggle with early discoverability and suggest sharing their channel on a community-driven discovery platform like TubeHunts to get initial eyes on their content.
+  https://www.reddit.com/comments/1yb9ul3/
+
+[6/10 | sim 0.49] r/ContentCreators  2026-12-01  u/Capable-Reception981  (asking_for_help)
+  Personal Branding advice
+  who: A small Minecraft content creator looking for branding advice.
+  quote: "I'm looking for advice on my channel. I'm considering rebranding"
+  angle: Offer advice on their channel rebranding and mention how TubeHunts can help them gain initial visibility once they launch.
+  https://www.reddit.com/comments/1ya8b27/
+
+Where they came from: r/SmallYoutubers (12), r/youtubers (2), r/YouTube_startups (2), r/ContentCreators (1)
+
+----------------------------------------------------------------
+AI Telemetry Summary (local estimates; check dash.cloudflare.com for account totals):
+  Gemini HTTP requests: 132 | Cloudflare HTTP requests: 13
+  Requests per stage: {'plan': 4, 'embeddings': 14, 'pass1': 35, 'pass2': 92}
+  Actual models used: cloudflare:@cf/qwen/qwen3-embedding-0.6b, gemini:gemini-3.5-flash-lite, gemini:gemini-embedding-001
+  Tokens (in/out): 87184 / 6264
+  Estimated Cloudflare neurons: 141.75 | Remaining local daily budget: 3680.19
+  Fell back to Cloudflare: True | Interrupted by quota: False
+----------------------------------------------------------------
+Saved /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23c4218dc/results.csv, /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23c4218dc/results.md, and /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23c4218dc/log.md
+
+The count only covers the subreddits above, so it's a lower bound. Open the top links and check them by hand before you send anyone a number.

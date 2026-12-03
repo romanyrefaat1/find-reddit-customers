@@ -1,28 +1,29 @@
 #!/usr/bin/env python3
 """
-lead_finder.py  (v7 - Real Subreddit Discovery + Gemini Embeddings + Local Fallback)
+lead_finder.py  (v7.3 - Real Subreddit Discovery + Gemini + Cloudflare Workers AI Fallback)
 Paste a product link + who it's for. The agent:
-1. loads GEMINI_API_KEY from .env (if present) and reads the product site,
+1. loads GEMINI_API_KEY and CLOUDFLARE_* credentials from .env (if present) and reads the product site,
 2. works out the SPECIFIC situation a buyer is in, generates realistic "dream buyer posts",
    and automatically critiques & sharpens its own plan if the problem is too broad,
 3. validates LLM-suggested subreddits AND discovers real, high-member subreddits via
    Arctic Shift /subreddits/search so dead/hallucinated subreddits never waste a run,
 4. pulls recent posts from the last 30 days (paginated without brittle keyword filters),
 5. ranks posts by semantic similarity using Gemini (gemini-embedding-001) by default,
-   falling back immediately to local Ollama (qwen3-embedding:4b) if rate-limited,
-6. judges top candidates in two strict passes using Gemini (gemini-3.8-flash, falling back
-   to gemini-3.5-flash-lite / local qwen3:8b on rate limits),
-7. if fewer than 2 confirmed buyers are found, automatically pivots to fresh real subreddits,
+   resuming from the exact unembedded posts on fallback without re-embedding or mixing vector spaces,
+6. judges top candidates in two passes:
+   - Pass 1: batched (10 posts/request, 2 concurrent batches) with inclusive recall
+     (gemini-3.5-flash-lite -> @cf/zai-org/glm-4.7-flash),
+   - Pass 2: individual strict buyer verification (gemini-3.8-flash -> @cf/google/gemma-4-26b-a4b-it),
+7. if fewer than 2 confirmed buyers are found (and screening did not fail), automatically pivots to fresh real subreddits,
 8. saves a run log to data/<startup-name>/log.md and top results to data/<startup-name>/results.md.
 
 Setup:
     python3 -m venv .venv && source .venv/bin/activate
     pip install requests
-    # Put GEMINI_API_KEY=... in .env for fast Gemini brain + embeddings
-    # Local fallback: ollama pull qwen3-embedding:4b && ollama pull qwen3:8b
-    python lead_finder.py
-    python lead_finder.py "https://x.com freelance designers who can't find clients r/freelance"
-Flags: --brain auto|gemini|ollama   --gemini-model gemini-3.8-flash   --embed-model qwen3-embedding:4b
+    # Put GEMINI_API_KEY=... and CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID in .env
+    python agent.py
+    python agent.py "https://x.com freelance designers who can't find clients r/freelance"
+Flags: --brain auto|gemini|cloudflare   --gemini-model gemini-3.8-flash
        --subs a,b   --max 100   --pages 2   --page page.txt   --yes   --name startup   --data-dir data
 """
 import argparse
@@ -32,8 +33,11 @@ import math
 import os
 import re
 import sys
+import threading
 import time
+import uuid
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from html import unescape
 from pathlib import Path
@@ -68,9 +72,7 @@ def load_dotenv():
 
 load_dotenv()
 
-OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
-MODEL = os.getenv("OLLAMA_MODEL", "qwen3:8b")
-EMBED_MODEL = os.getenv("OLLAMA_EMBED_MODEL", "qwen3-embedding:4b")
+# ---------------------------------------------------------------- Models ---
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 GEMINI_BRAIN_MODELS = [
     GEMINI_MODEL,
@@ -80,7 +82,7 @@ GEMINI_BRAIN_MODELS = [
     "gemini-3.1-flash-lite",
     "gemini-2.5-flash-lite",
 ]
-GEMINI_SCREEN_MODELS = [
+GEMINI_PASS1_MODELS = [
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
     "gemini-2.5-flash-lite",
@@ -94,6 +96,34 @@ GEMINI_EMBED_MODELS = [
 ]
 GEMINI_EMBED_MODEL = GEMINI_EMBED_MODELS[0]
 GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
+
+# Cloudflare Workers AI models & centralized neuron rates (per 1M tokens)
+CF_MODEL_EMBED = "@cf/qwen/qwen3-embedding-0.6b"
+CF_MODEL_PASS1 = "@cf/zai-org/glm-4.7-flash"
+CF_MODEL_PASS2 = "@cf/google/gemma-4-26b-a4b-it"
+
+CLOUDFLARE_NEURON_RATES = {
+    CF_MODEL_EMBED: {
+        "input_per_1m": 1075,
+        "output_per_1m": 0,
+    },
+    CF_MODEL_PASS1: {
+        "input_per_1m": 5500,
+        "output_per_1m": 36400,
+    },
+    CF_MODEL_PASS2: {
+        "input_per_1m": 9091,
+        "output_per_1m": 27273,
+    },
+}
+
+DEFAULT_CF_DAILY_NEURON_BUDGET = 4000
+CF_USAGE_FILE = Path(__file__).resolve().parent / ".cloudflare_usage.json"
+
+# Pass 1 permanent batching & concurrency configuration
+PASS1_BATCH_SIZE = 10
+PASS1_CONCURRENCY = 2
+
 ARCTIC = "https://arctic-shift.photon-reddit.com/api"
 BROWSER_UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
@@ -104,64 +134,269 @@ MAX_SUBS = 8
 THIN_PAGE = 400          # fewer readable characters than this = ask the user to paste the page
 GOOD_INTENTS = {"asking_for_help", "complaining", "comparing_tools"}
 FIELDS = "id,title,selftext,subreddit,author,created_utc,score,num_comments,url"
-# Posts about these are never pitched to, whatever the product is.
 SENSITIVE = re.compile(
     r"\b(cancer|chemo\w*|heart failure|diagnos\w+|terminal(ly)?|hospice|suicid\w+|self[- ]harm|"
     r"depress(ed|ion)|funeral|passed away|died|bereave\w*|grie(f|ving)|divorc\w+|bankrupt\w*|"
     r"evict\w+|homeless|abus(e|ed|ive)|assault\w*|rehab|addict\w*|overdose|miscarriage)\b", re.I)
 
-ACTIVE_BRAIN = "ollama"
+ACTIVE_BRAIN = "gemini"
 ACTIVE_GEMINI_MODEL = GEMINI_MODEL
-_GEMINI_COOLDOWN_UNTIL = 0.0
-_GEMINI_EMBED_COOLDOWN_UNTIL = 0.0
+_LLM_STATE_LOCK = threading.Lock()
+
+
+# -------------------------------------------------------- Telemetry & CF ---
+class RunTelemetry:
+    """Thread-safe tracker for individual HTTP AI requests without storing credentials or headers."""
+
+    def __init__(self, run_id=None):
+        self.run_id = run_id or uuid.uuid4().hex[:12]
+        self.events = []
+        self.cf_quota_interrupted = False
+        self._lock = threading.Lock()
+
+    def record(
+        self,
+        stage,
+        provider,
+        model,
+        input_tokens=None,
+        output_tokens=None,
+        estimated_neurons=0.0,
+        success=False,
+        fallback_reason=None,
+        tokens_estimated=False,
+    ):
+        with self._lock:
+            self.events.append({
+                "run_id": self.run_id,
+                "stage": stage,
+                "provider": provider,
+                "model": model,
+                "input_tokens": input_tokens,
+                "output_tokens": output_tokens,
+                "tokens_estimated": tokens_estimated,
+                "estimated_neurons": round(float(estimated_neurons or 0.0), 3),
+                "success": bool(success),
+                "fallback_reason": fallback_reason,
+            })
+
+    def mark_quota_interrupted(self):
+        with self._lock:
+            self.cf_quota_interrupted = True
+
+    def summary(self, budget_tracker=None):
+        with self._lock:
+            events_copy = list(self.events)
+            interrupted = self.cf_quota_interrupted
+        gemini_reqs = [e for e in events_copy if e["provider"] == "gemini"]
+        cf_reqs = [e for e in events_copy if e["provider"] == "cloudflare"]
+        by_stage = Counter(e["stage"] for e in events_copy)
+        actual_models = sorted({
+            f"{e['provider']}:{e['model']}"
+            for e in events_copy
+            if e["success"] and e["model"]
+        })
+        in_tok = sum(e["input_tokens"] or 0 for e in events_copy)
+        out_tok = sum(e["output_tokens"] or 0 for e in events_copy)
+        cf_neurons = round(sum(e["estimated_neurons"] for e in cf_reqs), 2)
+        remaining = budget_tracker.remaining() if budget_tracker else None
+        return {
+            "run_id": self.run_id,
+            "gemini_requests": len(gemini_reqs),
+            "cloudflare_requests": len(cf_reqs),
+            "requests_per_stage": dict(by_stage),
+            "actual_models_used": actual_models,
+            "total_input_tokens": in_tok,
+            "total_output_tokens": out_tok,
+            "estimated_cloudflare_neurons": cf_neurons,
+            "remaining_local_cf_budget": round(remaining, 2) if remaining is not None else None,
+            "fell_back_to_cloudflare": any(e["success"] for e in cf_reqs),
+            "interrupted_by_quota": interrupted,
+        }
+
+
+_TELEMETRY = RunTelemetry()
+
+
+def reset_telemetry(run_id=None):
+    global _TELEMETRY
+    _TELEMETRY = RunTelemetry(run_id=run_id)
+    return _TELEMETRY
+
+
+def get_cf_daily_budget():
+    raw = os.getenv("CLOUDFLARE_DAILY_NEURON_BUDGET", str(DEFAULT_CF_DAILY_NEURON_BUDGET)).strip()
+    try:
+        val = int(raw)
+        return max(0, val)
+    except ValueError:
+        return DEFAULT_CF_DAILY_NEURON_BUDGET
+
+
+def _cf_credentials():
+    token = os.getenv("CLOUDFLARE_API_TOKEN", "").strip()
+    account_id = os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip()
+    return token, account_id
+
+
+def _estimate_tokens_from_texts(texts):
+    total_chars = sum(len(t or "") for t in texts)
+    return max(1, math.ceil(total_chars / 4))
+
+
+def estimate_cf_neurons(model_name, input_tokens, output_tokens=0):
+    rates = CLOUDFLARE_NEURON_RATES.get(model_name)
+    if not rates:
+        return 0.0
+    in_cost = (max(0, input_tokens) / 1_000_000.0) * rates["input_per_1m"]
+    out_cost = (max(0, output_tokens) / 1_000_000.0) * rates["output_per_1m"]
+    return in_cost + out_cost
+
+
+class CloudflareBudgetTracker:
+    """Thread-safe, fail-closed daily UTC neuron budget tracker with persistent pre-request reservations."""
+
+    def __init__(self, path=CF_USAGE_FILE, budget=None):
+        self.path = Path(path)
+        self.budget = get_cf_daily_budget() if budget is None else max(0, int(budget))
+        self.circuit_open = False
+        self.corrupted = False
+        self._lock = threading.Lock()
+        self._state = self._load()
+
+    @staticmethod
+    def _utc_today():
+        return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    def _load(self):
+        today = self._utc_today()
+        if not self.path.exists():
+            return {"utc_date": today, "estimated_neurons": 0.0, "requests": 0}
+        try:
+            data = json.loads(self.path.read_text(encoding="utf-8"))
+            if not isinstance(data, dict) or "utc_date" not in data or "estimated_neurons" not in data:
+                raise ValueError("Invalid usage file structure")
+            float(data["estimated_neurons"])
+            int(data.get("requests", 0))
+            if data.get("utc_date") == today:
+                return {
+                    "utc_date": today,
+                    "estimated_neurons": float(data["estimated_neurons"]),
+                    "requests": int(data.get("requests", 0)),
+                }
+            return {"utc_date": today, "estimated_neurons": 0.0, "requests": 0}
+        except (ValueError, TypeError, OSError):
+            self.circuit_open = True
+            self.corrupted = True
+            print(
+                f"\n  [cloudflare-budget] WARNING: {self.path.name} is corrupted or unreadable. "
+                "Failing closed and blocking Cloudflare requests to protect your free quota."
+            )
+            return {"utc_date": today, "estimated_neurons": float(self.budget), "requests": 0}
+
+    def _save_locked(self):
+        if self.corrupted:
+            return
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = self.path.with_name(f"{self.path.name}.{threading.get_ident()}.tmp")
+        tmp.write_text(json.dumps(self._state, indent=2), encoding="utf-8")
+        tmp.replace(self.path)
+
+    def _ensure_today_locked(self):
+        if self.corrupted:
+            return
+        today = self._utc_today()
+        if self._state.get("utc_date") != today:
+            self._state = {"utc_date": today, "estimated_neurons": 0.0, "requests": 0}
+            self.circuit_open = False
+
+    def used_today(self):
+        with self._lock:
+            self._ensure_today_locked()
+            return float(self._state.get("estimated_neurons", 0.0))
+
+    def remaining(self):
+        with self._lock:
+            if self.corrupted:
+                return 0.0
+            self._ensure_today_locked()
+            return max(0.0, self.budget - float(self._state.get("estimated_neurons", 0.0)))
+
+    def reserve(self, estimated_neurons):
+        """Persistently reserve estimated neurons before an HTTP attempt. Returns True if allowed."""
+        with self._lock:
+            self._ensure_today_locked()
+            if self.circuit_open or self.corrupted:
+                return False
+            used = float(self._state.get("estimated_neurons", 0.0))
+            if used + float(estimated_neurons) > self.budget:
+                self.circuit_open = True
+                return False
+            self._state["estimated_neurons"] = round(used + float(estimated_neurons), 4)
+            self._state["requests"] = int(self._state.get("requests", 0)) + 1
+            self._save_locked()
+            return True
+
+    def reconcile(self, reserved_neurons, actual_neurons):
+        """Adjust a prior reservation once actual provider usage is known."""
+        with self._lock:
+            if self.corrupted:
+                return
+            self._ensure_today_locked()
+            delta = float(actual_neurons) - float(reserved_neurons)
+            updated = max(0.0, float(self._state.get("estimated_neurons", 0.0)) + delta)
+            self._state["estimated_neurons"] = round(updated, 4)
+            self._save_locked()
+
+    def trip_circuit_breaker(self):
+        with self._lock:
+            self.circuit_open = True
+
+
+_CF_BUDGET = CloudflareBudgetTracker()
+
+
+def reset_cf_budget_tracker(path=CF_USAGE_FILE, budget=None):
+    global _CF_BUDGET
+    _CF_BUDGET = CloudflareBudgetTracker(path=path, budget=budget)
+    return _CF_BUDGET
 
 
 # ---------------------------------------------------------------- LLM ------
-def check_backends(brain_pref="auto", requested_embed=EMBED_MODEL, gemini_model=GEMINI_MODEL):
+def check_backends(brain_pref="auto", gemini_model=GEMINI_MODEL):
     global ACTIVE_BRAIN, ACTIVE_GEMINI_MODEL
     ACTIVE_GEMINI_MODEL = gemini_model
     has_gemini = bool(_gemini_keys())
+    cf_token, cf_account = _cf_credentials()
+    has_cf = bool(cf_token and cf_account)
 
     if brain_pref == "gemini" and not has_gemini:
-        sys.exit("GEMINI_API_KEY not found. Add GEMINI_API_KEY=... to your .env file or use --brain ollama.")
+        sys.exit("GEMINI_API_KEY not found. Add GEMINI_API_KEY=... to your .env file or use --brain cloudflare.")
+    if brain_pref == "cloudflare" and not has_cf:
+        sys.exit("Cloudflare credentials missing. Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to your .env file.")
+    if not has_gemini and not has_cf:
+        sys.exit("Neither GEMINI_API_KEY nor Cloudflare credentials (CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID) are configured.")
 
     use_gemini = (brain_pref == "gemini") or (brain_pref == "auto" and has_gemini)
-    ACTIVE_BRAIN = "gemini" if use_gemini else "ollama"
+    ACTIVE_BRAIN = "gemini" if use_gemini else "cloudflare"
 
-    ollama_ok = False
-    names = []
-    try:
-        tags = requests.get(f"{OLLAMA_URL}/api/tags", timeout=5).json()
-        names = [m.get("name", "") for m in tags.get("models", [])]
-        ollama_ok = True
-    except requests.RequestException:
-        if ACTIVE_BRAIN == "ollama":
-            sys.exit("Can't reach Ollama and no GEMINI_API_KEY is set. Start `ollama serve` or add GEMINI_API_KEY to .env.")
-
-    if ollama_ok and ACTIVE_BRAIN == "ollama" and not any(n == MODEL or n.startswith(MODEL) for n in names):
-        print(f"Warning: model '{MODEL}' not found. Installed: {', '.join(names) or 'none'}")
-
-    embed_found = None
-    if ollama_ok:
-        for candidate in (requested_embed, "qwen3-embedding:4b", "embeddinggemma:latest", "nomic-embed-text"):
-            if candidate and any(n == candidate or n.startswith(candidate.split(":")[0]) for n in names):
-                embed_found = next(n for n in names if n == candidate or n.startswith(candidate.split(":")[0]))
-                break
-
-    brain_label = f"Gemini ({ACTIVE_GEMINI_MODEL})" if ACTIVE_BRAIN == "gemini" else f"Ollama ({MODEL})"
     if ACTIVE_BRAIN == "gemini":
-        emb_label = f"Gemini ({GEMINI_EMBED_MODEL}, fallback: {embed_found or 'triage'})"
+        brain_label = f"Gemini ({ACTIVE_GEMINI_MODEL}, fallback: Cloudflare Workers AI)"
+        emb_label = f"Gemini ({GEMINI_EMBED_MODEL}, fallback: {CF_MODEL_EMBED})"
     else:
-        emb_label = embed_found or "LLM batch triage"
+        brain_label = f"Cloudflare Workers AI ({CF_MODEL_PASS2})"
+        emb_label = f"Cloudflare ({CF_MODEL_EMBED})"
     print(f"Brain: {brain_label} | Retrieval: {emb_label}")
-    return embed_found
+    return CF_MODEL_EMBED if has_cf else None
 
 
 def _gemini_keys():
     keys = []
+    seen = set()
     for var in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3"):
         val = os.getenv(var, "").strip()
-        if val and val not in keys:
+        if val and val not in seen:
+            seen.add(val)
             keys.append((var, val))
     return keys
 
@@ -202,7 +437,7 @@ def _parse_retry_after(resp):
 
 def _gemini_json(system, user, model_name, api_key, max_tokens=None):
     if not api_key:
-        return None, "missing_key", 0.0
+        return None, "missing_key", 0.0, None, None
     gen_cfg = {"temperature": 0.2, "responseMimeType": "application/json"}
     if max_tokens:
         gen_cfg["maxOutputTokens"] = max_tokens
@@ -215,94 +450,253 @@ def _gemini_json(system, user, model_name, api_key, max_tokens=None):
     try:
         r = requests.post(url, json=payload, timeout=120)
         if r.status_code == 429:
-            return None, "rate_limit", _parse_retry_after(r)
+            return None, "rate_limit", _parse_retry_after(r), None, None
         if r.status_code in (400, 404):
-            return None, f"bad_model_{r.status_code}", 0.0
+            return None, f"bad_model_{r.status_code}", 0.0, None, None
         if r.status_code >= 400:
-            return None, f"http_{r.status_code}", 0.0
+            return None, f"http_{r.status_code}", 0.0, None, None
         data = r.json()
+        usage = data.get("usageMetadata") or {}
+        in_tok = usage.get("promptTokenCount")
+        out_tok = usage.get("candidatesTokenCount")
         parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
         text = "".join(p.get("text", "") for p in parts).strip()
         m = re.search(r"\{.*\}", text, re.S)
-        return json.loads(m.group(0) if m else text), None, 0.0
+        return json.loads(m.group(0) if m else text), None, 0.0, in_tok, out_tok
     except (requests.RequestException, json.JSONDecodeError, KeyError, IndexError):
-        return None, "error", 0.0
+        return None, "error", 0.0, None, None
 
 
-def _ollama_json(system, user, retries=2, num_predict=None):
-    opts = {"temperature": 0.2, "num_ctx": 8192}
-    if num_predict:
-        opts["num_predict"] = num_predict
-    for attempt in range(retries + 1):
-        try:
-            r = requests.post(
-                f"{OLLAMA_URL}/api/chat",
-                json={"model": MODEL,
-                      "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-                      "stream": False, "think": False, "format": "json", "options": opts},
-                timeout=300,
+def _cf_model_for_task(task):
+    if task == "pass1":
+        return CF_MODEL_PASS1
+    return CF_MODEL_PASS2
+
+
+def _extract_json_object(text):
+    cleaned = re.sub(r"<think>.*?</think>", "", text or "", flags=re.S).strip()
+    m = re.search(r"\{.*\}", cleaned, re.S)
+    candidate = m.group(0) if m else cleaned
+    return json.loads(candidate)
+
+
+def _cloudflare_json(system, user, task="pass2", max_tokens=None, fallback_reason=None):
+    token, account_id = _cf_credentials()
+    model_name = _cf_model_for_task(task)
+    if not token or not account_id:
+        print("\n  [cloudflare] Missing CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID; cannot run Cloudflare fallback.")
+        _TELEMETRY.record(
+            stage=task, provider="cloudflare", model=model_name,
+            success=False, fallback_reason="missing_cloudflare_credentials",
+        )
+        return None
+
+    est_in = _estimate_tokens_from_texts([system, user])
+    est_out = max_tokens or (450 if task == "pass1" else 350)
+    reserved_neurons = estimate_cf_neurons(model_name, est_in, est_out)
+
+    url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1/chat/completions"
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json",
+    }
+    payload = {
+        "model": model_name,
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ],
+        "temperature": 0.2,
+        "max_tokens": est_out,
+    }
+
+    for attempt in range(2):
+        if not _CF_BUDGET.reserve(reserved_neurons):
+            _TELEMETRY.mark_quota_interrupted()
+            print(
+                f"\n  [cloudflare-budget] Daily local neuron budget reached "
+                f"({_CF_BUDGET.used_today():.1f}/{_CF_BUDGET.budget} neurons). Refusing further Cloudflare requests."
             )
-            r.raise_for_status()
-            text = re.sub(r"<think>.*?</think>", "", r.json()["message"]["content"], flags=re.S).strip()
-            m = re.search(r"\{.*\}", text, re.S)
-            return json.loads(m.group(0) if m else text)
-        except (requests.RequestException, json.JSONDecodeError, KeyError):
-            if attempt == retries:
+            _TELEMETRY.record(
+                stage=task, provider="cloudflare", model=model_name,
+                input_tokens=est_in, output_tokens=0, estimated_neurons=0.0,
+                success=False, fallback_reason="local_daily_budget_exhausted", tokens_estimated=True,
+            )
+            return None
+
+        try:
+            r = requests.post(url, headers=headers, json=payload, timeout=120)
+            if r.status_code in (401, 403):
+                print(f"\n  [cloudflare] Authentication failed (HTTP {r.status_code}). Check Cloudflare credentials.")
+                _CF_BUDGET.trip_circuit_breaker()
+                _TELEMETRY.record(
+                    stage=task, provider="cloudflare", model=model_name,
+                    input_tokens=est_in, output_tokens=0, estimated_neurons=reserved_neurons,
+                    success=False, fallback_reason=f"auth_http_{r.status_code}", tokens_estimated=True,
+                )
                 return None
-            time.sleep(1)
+            if r.status_code == 410:
+                print(f"\n  [cloudflare] Model {model_name} returned HTTP 410 (deprecated/unavailable).")
+                _TELEMETRY.record(
+                    stage=task, provider="cloudflare", model=model_name,
+                    input_tokens=est_in, output_tokens=0, estimated_neurons=reserved_neurons,
+                    success=False, fallback_reason="model_deprecated_410", tokens_estimated=True,
+                )
+                return None
+            if r.status_code == 429:
+                print("\n  [cloudflare] Quota/rate limit returned by Cloudflare (HTTP 429). Tripping circuit breaker.")
+                _CF_BUDGET.trip_circuit_breaker()
+                _TELEMETRY.mark_quota_interrupted()
+                _TELEMETRY.record(
+                    stage=task, provider="cloudflare", model=model_name,
+                    input_tokens=est_in, output_tokens=0, estimated_neurons=reserved_neurons,
+                    success=False, fallback_reason="cloudflare_http_429", tokens_estimated=True,
+                )
+                return None
+            if r.status_code >= 500:
+                _TELEMETRY.record(
+                    stage=task, provider="cloudflare", model=model_name,
+                    input_tokens=est_in, output_tokens=0, estimated_neurons=reserved_neurons,
+                    success=False, fallback_reason=f"http_{r.status_code}", tokens_estimated=True,
+                )
+                if attempt == 0:
+                    time.sleep(1.5)
+                    continue
+                return None
+            if r.status_code >= 400:
+                _TELEMETRY.record(
+                    stage=task, provider="cloudflare", model=model_name,
+                    input_tokens=est_in, output_tokens=0, estimated_neurons=reserved_neurons,
+                    success=False, fallback_reason=f"http_{r.status_code}", tokens_estimated=True,
+                )
+                return None
+
+            data = r.json()
+            usage = data.get("usage") or {}
+            has_usage = "prompt_tokens" in usage or "completion_tokens" in usage
+            in_tok = usage.get("prompt_tokens") if usage.get("prompt_tokens") is not None else est_in
+            out_tok = usage.get("completion_tokens") if usage.get("completion_tokens") is not None else est_out
+            actual_model = data.get("model") or model_name
+            actual_neurons = estimate_cf_neurons(model_name, in_tok, out_tok)
+            _CF_BUDGET.reconcile(reserved_neurons, actual_neurons)
+
+            choices = data.get("choices") or []
+            content = choices[0].get("message", {}).get("content", "") if choices else ""
+            parsed = _extract_json_object(content)
+            _TELEMETRY.record(
+                stage=task, provider="cloudflare", model=actual_model,
+                input_tokens=in_tok, output_tokens=out_tok,
+                estimated_neurons=actual_neurons, success=True,
+                fallback_reason=fallback_reason, tokens_estimated=not has_usage,
+            )
+            return parsed
+        except (requests.RequestException, json.JSONDecodeError, KeyError, IndexError, TypeError) as exc:
+            _TELEMETRY.record(
+                stage=task, provider="cloudflare", model=model_name,
+                input_tokens=est_in, output_tokens=0, estimated_neurons=reserved_neurons,
+                success=False, fallback_reason=f"request_or_parse_error:{exc.__class__.__name__}",
+                tokens_estimated=True,
+            )
+            if attempt == 0 and isinstance(exc, requests.RequestException):
+                time.sleep(1.0)
+                continue
+            return None
+    return None
 
 
-def _pick_gemini_models(task="brain"):
-    base = GEMINI_SCREEN_MODELS if task == "screen" else GEMINI_BRAIN_MODELS
-    ordered = [ACTIVE_GEMINI_MODEL] + [m for m in base if m != ACTIVE_GEMINI_MODEL] if task != "screen" else list(base)
-    return [m for m in dict.fromkeys(ordered) if m not in _DEAD_MODELS]
+def _pick_gemini_models(task="plan"):
+    with _LLM_STATE_LOCK:
+        dead = set(_DEAD_MODELS)
+    if task == "pass1":
+        ordered = list(GEMINI_PASS1_MODELS)
+    else:
+        ordered = [ACTIVE_GEMINI_MODEL] + [m for m in GEMINI_BRAIN_MODELS if m != ACTIVE_GEMINI_MODEL]
+    return [m for m in dict.fromkeys(ordered) if m not in dead]
 
 
-def llm_json(system, user, retries=2, num_predict=None, task="brain"):
+def llm_json(system, user, retries=2, num_predict=None, task="plan"):
     keys = _gemini_keys()
+    fallback_reason = None
     if ACTIVE_BRAIN == "gemini" and keys:
         models = _pick_gemini_models(task)
         short_waits = []
         now = time.time()
         for key_name, api_key in keys:
             for mname in models:
-                if _PAIR_COOLDOWN.get((key_name, mname), 0.0) > now:
+                with _LLM_STATE_LOCK:
+                    cooldown_until = _PAIR_COOLDOWN.get((key_name, mname), 0.0)
+                if cooldown_until > now:
                     continue
-                out, err, wait_s = _gemini_json(system, user, mname, api_key, max_tokens=num_predict)
+                out, err, wait_s, in_tok, out_tok = _gemini_json(
+                    system, user, mname, api_key, max_tokens=num_predict
+                )
                 if out is not None:
+                    _TELEMETRY.record(
+                        stage=task, provider="gemini", model=mname,
+                        input_tokens=in_tok, output_tokens=out_tok,
+                        estimated_neurons=0.0, success=True,
+                    )
                     return out
+
+                _TELEMETRY.record(
+                    stage=task, provider="gemini", model=mname,
+                    input_tokens=in_tok, output_tokens=out_tok,
+                    estimated_neurons=0.0, success=False, fallback_reason=err,
+                )
                 if err in ("bad_model_400", "bad_model_404"):
-                    _DEAD_MODELS.add(mname)
+                    with _LLM_STATE_LOCK:
+                        _DEAD_MODELS.add(mname)
+                    fallback_reason = err
                     continue
                 if err == "rate_limit":
-                    _PAIR_COOLDOWN[(key_name, mname)] = time.time() + max(wait_s, 15.0)
+                    with _LLM_STATE_LOCK:
+                        _PAIR_COOLDOWN[(key_name, mname)] = time.time() + max(wait_s, 15.0)
                     short_waits.append((wait_s, key_name, api_key, mname))
+                    fallback_reason = "gemini_rate_limit"
                     continue
+                fallback_reason = err or "gemini_error"
 
-        # All (key, model) pairs hit limits or are cooling down; wait if <= 60s
         if short_waits:
             wait_s, key_name, api_key, mname = min(short_waits, key=lambda x: x[0])
             if wait_s <= 60:
                 sleep_s = min(max(wait_s, 1.0) + 1.0, 61.0)
                 print(f"\n  [rate-limit] All Gemini models/keys busy (~{wait_s:.0f}s <= 60s); waiting {sleep_s:.0f}s for {mname}...")
                 time.sleep(sleep_s)
-                _PAIR_COOLDOWN.pop((key_name, mname), None)
-                out2, _, _ = _gemini_json(system, user, mname, api_key, max_tokens=num_predict)
+                with _LLM_STATE_LOCK:
+                    _PAIR_COOLDOWN.pop((key_name, mname), None)
+                out2, err2, _, in_tok2, out_tok2 = _gemini_json(
+                    system, user, mname, api_key, max_tokens=num_predict
+                )
+                _TELEMETRY.record(
+                    stage=task, provider="gemini", model=mname,
+                    input_tokens=in_tok2, output_tokens=out_tok2,
+                    estimated_neurons=0.0, success=(out2 is not None), fallback_reason=err2,
+                )
                 if out2 is not None:
                     return out2
 
-        print("\n  [fallback] Gemini models/keys exhausted -> switching to local Ollama...")
-        return _ollama_json(system, user, retries=1, num_predict=num_predict)
-    return _ollama_json(system, user, retries=retries, num_predict=num_predict)
+        print(f"\n  [fallback] Gemini exhausted for {task} -> switching to Cloudflare Workers AI...")
+        return _cloudflare_json(
+            system, user, task=task, max_tokens=num_predict,
+            fallback_reason=fallback_reason or "gemini_exhausted",
+        )
+
+    return _cloudflare_json(system, user, task=task, max_tokens=num_predict, fallback_reason="cloudflare_primary")
 
 
-def _gemini_embed_texts(texts, model_name, api_key, batch_size=50):
+# ----------------------------------------------------------- Embeddings ----
+def _gemini_embed_partial(texts, model_name, api_key, batch_size=50):
+    """
+    Embeds `texts` batch by batch, returning (partial_vecs, err, wait_s).
+    If batch N fails mid-run, `partial_vecs` preserves all vectors from batches 0..N-1!
+    """
     if not api_key or not texts:
-        return None, "missing_key", 0.0
+        return [], "missing_key", 0.0
     url = f"{GEMINI_API_BASE}/{model_name}:batchEmbedContents?key={api_key}"
     vecs = []
     for i in range(0, len(texts), batch_size):
         chunk = texts[i:i + batch_size]
+        est_in = _estimate_tokens_from_texts(chunk)
         reqs = [
             {
                 "model": f"models/{model_name}",
@@ -314,78 +708,272 @@ def _gemini_embed_texts(texts, model_name, api_key, batch_size=50):
         try:
             r = requests.post(url, json={"requests": reqs}, timeout=60)
             if r.status_code == 429:
-                return None, "rate_limit", _parse_retry_after(r)
+                _TELEMETRY.record(
+                    stage="embeddings", provider="gemini", model=model_name,
+                    input_tokens=est_in, output_tokens=0, estimated_neurons=0.0,
+                    success=False, fallback_reason="rate_limit", tokens_estimated=True,
+                )
+                return vecs, "rate_limit", _parse_retry_after(r)
             if r.status_code in (400, 404):
-                return None, f"bad_model_{r.status_code}", 0.0
+                _TELEMETRY.record(
+                    stage="embeddings", provider="gemini", model=model_name,
+                    input_tokens=est_in, output_tokens=0, estimated_neurons=0.0,
+                    success=False, fallback_reason=f"bad_model_{r.status_code}", tokens_estimated=True,
+                )
+                return vecs, f"bad_model_{r.status_code}", 0.0
             if r.status_code >= 400:
-                return None, f"http_{r.status_code}", 0.0
+                _TELEMETRY.record(
+                    stage="embeddings", provider="gemini", model=model_name,
+                    input_tokens=est_in, output_tokens=0, estimated_neurons=0.0,
+                    success=False, fallback_reason=f"http_{r.status_code}", tokens_estimated=True,
+                )
+                return vecs, f"http_{r.status_code}", 0.0
             embs = [e.get("values") for e in r.json().get("embeddings", [])]
             if not embs or len(embs) != len(chunk) or any(not v for v in embs):
-                return None, "bad_response", 0.0
+                _TELEMETRY.record(
+                    stage="embeddings", provider="gemini", model=model_name,
+                    input_tokens=est_in, output_tokens=0, estimated_neurons=0.0,
+                    success=False, fallback_reason="bad_response", tokens_estimated=True,
+                )
+                return vecs, "bad_response", 0.0
+            _TELEMETRY.record(
+                stage="embeddings", provider="gemini", model=model_name,
+                input_tokens=est_in, output_tokens=0, estimated_neurons=0.0,
+                success=True, tokens_estimated=True,
+            )
             vecs.extend(embs)
         except (requests.RequestException, ValueError, KeyError):
-            return None, "error", 0.0
+            _TELEMETRY.record(
+                stage="embeddings", provider="gemini", model=model_name,
+                input_tokens=est_in, output_tokens=0, estimated_neurons=0.0,
+                success=False, fallback_reason="error", tokens_estimated=True,
+            )
+            return vecs, "error", 0.0
     return vecs, None, 0.0
 
 
-def _ollama_embed_texts(texts, embed_model, batch_size=32):
-    if not embed_model or not texts:
+def _cloudflare_embed_texts(texts, batch_size=32, fallback_reason=None):
+    token, account_id = _cf_credentials()
+    if not token or not account_id:
+        print("\n  [cloudflare] Missing CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID; cannot run embeddings.")
+        _TELEMETRY.record(
+            stage="embeddings", provider="cloudflare", model=CF_MODEL_EMBED,
+            success=False, fallback_reason="missing_cloudflare_credentials",
+        )
         return None
+    if not texts:
+        return []
+
+    url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1/embeddings"
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json",
+    }
     vecs = []
     for i in range(0, len(texts), batch_size):
-        chunk = texts[i:i + batch_size]
+        chunk = [t[:4000] for t in texts[i:i + batch_size]]
+        est_in = _estimate_tokens_from_texts(chunk)
+        reserved_neurons = estimate_cf_neurons(CF_MODEL_EMBED, est_in, 0)
+        if not _CF_BUDGET.reserve(reserved_neurons):
+            _TELEMETRY.mark_quota_interrupted()
+            print(
+                f"\n  [cloudflare-budget] Daily local neuron budget reached "
+                f"({_CF_BUDGET.used_today():.1f}/{_CF_BUDGET.budget} neurons). Stopping Cloudflare embeddings."
+            )
+            _TELEMETRY.record(
+                stage="embeddings", provider="cloudflare", model=CF_MODEL_EMBED,
+                input_tokens=est_in, output_tokens=0, estimated_neurons=0.0,
+                success=False, fallback_reason="local_daily_budget_exhausted", tokens_estimated=True,
+            )
+            return vecs if vecs else None
+
         try:
             r = requests.post(
-                f"{OLLAMA_URL}/api/embed",
-                json={"model": embed_model, "input": chunk},
-                timeout=180,
+                url,
+                headers=headers,
+                json={"model": CF_MODEL_EMBED, "input": chunk},
+                timeout=120,
             )
-            r.raise_for_status()
-            embs = r.json().get("embeddings")
-            if not embs or len(embs) != len(chunk):
-                return None
+            if r.status_code in (401, 403):
+                print(f"\n  [cloudflare] Embedding auth failed (HTTP {r.status_code}). Check Cloudflare credentials.")
+                _CF_BUDGET.trip_circuit_breaker()
+                _TELEMETRY.record(
+                    stage="embeddings", provider="cloudflare", model=CF_MODEL_EMBED,
+                    input_tokens=est_in, output_tokens=0, estimated_neurons=reserved_neurons,
+                    success=False, fallback_reason=f"auth_http_{r.status_code}", tokens_estimated=True,
+                )
+                return vecs if vecs else None
+            if r.status_code == 410:
+                print(f"\n  [cloudflare] Embedding model {CF_MODEL_EMBED} returned HTTP 410 (deprecated).")
+                _TELEMETRY.record(
+                    stage="embeddings", provider="cloudflare", model=CF_MODEL_EMBED,
+                    input_tokens=est_in, output_tokens=0, estimated_neurons=reserved_neurons,
+                    success=False, fallback_reason="model_deprecated_410", tokens_estimated=True,
+                )
+                return vecs if vecs else None
+            if r.status_code == 429:
+                print("\n  [cloudflare] Embedding quota/rate limit (HTTP 429). Tripping circuit breaker.")
+                _CF_BUDGET.trip_circuit_breaker()
+                _TELEMETRY.mark_quota_interrupted()
+                _TELEMETRY.record(
+                    stage="embeddings", provider="cloudflare", model=CF_MODEL_EMBED,
+                    input_tokens=est_in, output_tokens=0, estimated_neurons=reserved_neurons,
+                    success=False, fallback_reason="cloudflare_http_429", tokens_estimated=True,
+                )
+                return vecs if vecs else None
+            if r.status_code >= 400:
+                _TELEMETRY.record(
+                    stage="embeddings", provider="cloudflare", model=CF_MODEL_EMBED,
+                    input_tokens=est_in, output_tokens=0, estimated_neurons=reserved_neurons,
+                    success=False, fallback_reason=f"http_{r.status_code}", tokens_estimated=True,
+                )
+                return vecs if vecs else None
+
+            data = r.json()
+            usage = data.get("usage") or {}
+            has_usage = "prompt_tokens" in usage or "total_tokens" in usage
+            in_tok = usage.get("prompt_tokens") or usage.get("total_tokens") or est_in
+            actual_model = data.get("model") or CF_MODEL_EMBED
+            actual_neurons = estimate_cf_neurons(CF_MODEL_EMBED, in_tok, 0)
+            _CF_BUDGET.reconcile(reserved_neurons, actual_neurons)
+
+            items = sorted(data.get("data") or [], key=lambda d: d.get("index", 0))
+            embs = [item.get("embedding") for item in items]
+            if not embs or len(embs) != len(chunk) or any(not v for v in embs):
+                _TELEMETRY.record(
+                    stage="embeddings", provider="cloudflare", model=actual_model,
+                    input_tokens=in_tok, output_tokens=0, estimated_neurons=actual_neurons,
+                    success=False, fallback_reason="bad_embedding_response", tokens_estimated=not has_usage,
+                )
+                return vecs if vecs else None
             vecs.extend(embs)
-        except (requests.RequestException, ValueError, KeyError):
-            return None
+            _TELEMETRY.record(
+                stage="embeddings", provider="cloudflare", model=actual_model,
+                input_tokens=in_tok, output_tokens=0, estimated_neurons=actual_neurons,
+                success=True, fallback_reason=fallback_reason, tokens_estimated=not has_usage,
+            )
+        except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
+            _TELEMETRY.record(
+                stage="embeddings", provider="cloudflare", model=CF_MODEL_EMBED,
+                input_tokens=est_in, output_tokens=0, estimated_neurons=reserved_neurons,
+                success=False, fallback_reason=f"embedding_request_error:{exc.__class__.__name__}",
+                tokens_estimated=True,
+            )
+            return vecs if vecs else None
     return vecs
 
 
-def embed_texts(texts, embed_model, batch_size=32):
-    """Rotate Gemini embedding models & keys first; wait if <= 60s, else fall back to local Ollama."""
+def _gemini_embed_partition(anchors, posts, batch_size=50):
+    """
+    Attempts to embed `anchors + posts` on a single Gemini embedding model,
+    resuming from the exact unembedded index across multiple Gemini keys or short cooldowns!
+    Returns (model_used, anchor_vecs, embedded_posts_with_vecs, remaining_posts, last_err).
+    """
+    keys = _gemini_keys()
+    if ACTIVE_BRAIN != "gemini" or not keys:
+        return None, None, [], list(posts), "gemini_disabled"
+
+    with _LLM_STATE_LOCK:
+        dead = set(_DEAD_MODELS)
+    models = [m for m in GEMINI_EMBED_MODELS if m not in dead]
+    last_err = None
+
+    for mname in models:
+        # Track partial progress within THIS specific Gemini model's vector space
+        anchor_vecs = None
+        embedded_post_vecs = []
+        cursor = 0  # number of posts already embedded in `mname`
+        short_waits = []
+        now = time.time()
+
+        for key_name, api_key in keys:
+            with _LLM_STATE_LOCK:
+                cooldown_until = _PAIR_COOLDOWN.get((key_name, mname), 0.0)
+            if cooldown_until > now:
+                continue
+
+            if anchor_vecs is None:
+                batch_inputs = list(anchors) + [f"{p['title']}\n{p['body'][:800]}" for p in posts[cursor:]]
+                partial, err, wait_s = _gemini_embed_partial(batch_inputs, mname, api_key, batch_size=batch_size)
+                if len(partial) >= len(anchors):
+                    anchor_vecs = partial[:len(anchors)]
+                    new_post_vecs = partial[len(anchors):]
+                    embedded_post_vecs.extend(new_post_vecs)
+                    cursor += len(new_post_vecs)
+            else:
+                batch_inputs = [f"{p['title']}\n{p['body'][:800]}" for p in posts[cursor:]]
+                partial, err, wait_s = _gemini_embed_partial(batch_inputs, mname, api_key, batch_size=batch_size)
+                embedded_post_vecs.extend(partial)
+                cursor += len(partial)
+
+            if cursor >= len(posts) and anchor_vecs is not None:
+                return mname, anchor_vecs, list(zip(posts, embedded_post_vecs)), [], None
+
+            last_err = err
+            if err in ("bad_model_400", "bad_model_404"):
+                with _LLM_STATE_LOCK:
+                    _DEAD_MODELS.add(mname)
+                break
+            if err == "rate_limit":
+                with _LLM_STATE_LOCK:
+                    _PAIR_COOLDOWN[(key_name, mname)] = time.time() + max(wait_s, 15.0)
+                short_waits.append((wait_s, key_name, api_key))
+
+        # If we have a short wait <= 60s on this model, wait once and resume from `cursor`
+        if short_waits and cursor < len(posts):
+            wait_s, key_name, api_key = min(short_waits, key=lambda x: x[0])
+            if wait_s <= 60:
+                sleep_s = min(max(wait_s, 1.0) + 1.0, 61.0)
+                print(
+                    f"  [rate-limit] Gemini {mname} busy at post {cursor}/{len(posts)} "
+                    f"(~{wait_s:.0f}s <= 60s); waiting {sleep_s:.0f}s to resume..."
+                )
+                time.sleep(sleep_s)
+                with _LLM_STATE_LOCK:
+                    _PAIR_COOLDOWN.pop((key_name, mname), None)
+                if anchor_vecs is None:
+                    batch_inputs = list(anchors) + [f"{p['title']}\n{p['body'][:800]}" for p in posts[cursor:]]
+                    partial, err2, _ = _gemini_embed_partial(batch_inputs, mname, api_key, batch_size=batch_size)
+                    if len(partial) >= len(anchors):
+                        anchor_vecs = partial[:len(anchors)]
+                        new_post_vecs = partial[len(anchors):]
+                        embedded_post_vecs.extend(new_post_vecs)
+                        cursor += len(new_post_vecs)
+                else:
+                    batch_inputs = [f"{p['title']}\n{p['body'][:800]}" for p in posts[cursor:]]
+                    partial, err2, _ = _gemini_embed_partial(batch_inputs, mname, api_key, batch_size=batch_size)
+                    embedded_post_vecs.extend(partial)
+                    cursor += len(partial)
+                if cursor >= len(posts) and anchor_vecs is not None:
+                    return mname, anchor_vecs, list(zip(posts, embedded_post_vecs)), [], None
+
+        # If this model embedded at least some posts (with anchors), preserve that partial partition!
+        if anchor_vecs is not None and embedded_post_vecs:
+            return (
+                mname,
+                anchor_vecs,
+                list(zip(posts[:cursor], embedded_post_vecs)),
+                list(posts[cursor:]),
+                last_err or "gemini_partial_exhausted",
+            )
+
+    return None, None, [], list(posts), last_err or "gemini_embeddings_exhausted"
+
+
+def embed_texts(texts, embed_model=None, batch_size=32):
+    """Backward-compatible helper for flat text lists."""
     if not texts:
         return None
     keys = _gemini_keys()
     if ACTIVE_BRAIN == "gemini" and keys:
-        short_waits = []
-        now = time.time()
-        for key_name, api_key in keys:
-            for mname in [m for m in GEMINI_EMBED_MODELS if m not in _DEAD_MODELS]:
-                if _PAIR_COOLDOWN.get((key_name, mname), 0.0) > now:
-                    continue
-                vecs, err, wait_s = _gemini_embed_texts(texts, mname, api_key)
-                if vecs is not None:
+        with _LLM_STATE_LOCK:
+            dead = set(_DEAD_MODELS)
+        for mname in [m for m in GEMINI_EMBED_MODELS if m not in dead]:
+            for key_name, api_key in keys:
+                vecs, err, _ = _gemini_embed_partial(texts, mname, api_key)
+                if err is None and len(vecs) == len(texts):
                     return vecs
-                if err in ("bad_model_400", "bad_model_404"):
-                    _DEAD_MODELS.add(mname)
-                    continue
-                if err == "rate_limit":
-                    _PAIR_COOLDOWN[(key_name, mname)] = time.time() + max(wait_s, 15.0)
-                    short_waits.append((wait_s, key_name, api_key, mname))
-                    continue
-
-        if short_waits:
-            wait_s, key_name, api_key, mname = min(short_waits, key=lambda x: x[0])
-            if wait_s <= 60:
-                sleep_s = min(max(wait_s, 1.0) + 1.0, 61.0)
-                print(f"  [rate-limit] Gemini embeddings busy (~{wait_s:.0f}s <= 60s); waiting {sleep_s:.0f}s for {mname}...")
-                time.sleep(sleep_s)
-                _PAIR_COOLDOWN.pop((key_name, mname), None)
-                vecs, _, _ = _gemini_embed_texts(texts, mname, api_key)
-                if vecs is not None:
-                    return vecs
-
-        print(f"  [fallback] Gemini embeddings exhausted -> switching to local {embed_model or 'batch triage'}...")
-    return _ollama_embed_texts(texts, embed_model, batch_size=batch_size)
+    return _cloudflare_embed_texts(texts, batch_size=batch_size, fallback_reason="embed_texts")
 
 
 def cosine_sim(a, b):
@@ -439,7 +1027,7 @@ def ask_paste(problem):
             line = input()
         except EOFError:
             break
-        line = re.sub(r"\x1b?\[20[01]~", "", line)   # terminal paste markers
+        line = re.sub(r"\x1b?\[20[01]~", "", line)
         if line.strip().upper() == "END":
             break
         lines.append(line)
@@ -499,8 +1087,7 @@ WHO IT'S FOR (user's words): {audience}{fix}
 Return JSON with keys:
 "product": what it does, one sentence,
 "buyer": the specific person who would pay (role + situation),
-"specific_problem": ONE concrete situation this person is in right before buying, written the way they'd
-  describe it in a Reddit post (e.g. "my clients pay 40+ days late and I waste hours chasing them"),
+"specific_problem": ONE common, realistic situation this buyer posts about on Reddit right before buying—include both problem complaints AND active fitment/recommendation questions (ignore any founder tech stack like Next.js, TypeScript, or Stripe),
 "not_buyers": JSON array of 4 strings describing people who would NOT buy,
 "generic": true if the problem is so broad that thousands of unrelated people would say they have it
   (like "get more visibility" or "save money"), otherwise false,
@@ -511,7 +1098,7 @@ Return JSON with keys:
   discover real active subreddits in Reddit's directory,
 "example_posts": JSON array of 4 realistic, natural Reddit posts (title + 2-3 casual sentences each) that a real
   buyer in this exact situation would write—using everyday language, NOT marketing buzzwords."""
-    plan = llm_json(system, user)
+    plan = llm_json(system, user, num_predict=900, task="plan")
     if not plan or not plan.get("subreddits") or not plan.get("specific_problem"):
         sys.exit("The model didn't return a usable plan. Try again or rephrase the audience.")
     return _normalize_plan(plan)
@@ -546,7 +1133,7 @@ Only list REAL, well-known active subreddits (including competitor communities w
 alternatives). Never invent compound subreddit names.
 Return the exact same JSON schema:
 "product", "buyer", "specific_problem", "not_buyers", "generic", "subreddits", "subreddit_queries", "example_posts"."""
-        refined = llm_json(system, user)
+        refined = llm_json(system, user, num_predict=900, task="critique")
         if not refined or not refined.get("subreddits") or not refined.get("specific_problem"):
             break
         history.append(f"Round {round_idx}: \"{plan['specific_problem']}\" -> \"{refined['specific_problem']}\"")
@@ -573,7 +1160,7 @@ Propose a DIFFERENT concrete buyer angle or competitor-alternative angle for thi
 active subreddits (excluding the already-searched ones) where those people ask for help, compare tools, or complain.
 Return JSON with keys:
 "product", "buyer", "specific_problem", "not_buyers", "generic", "subreddits", "subreddit_queries", "example_posts"."""
-    out = llm_json(system, user)
+    out = llm_json(system, user, num_predict=900, task="pivot")
     if not out or not out.get("subreddits") or not out.get("specific_problem"):
         return None
     pivoted = _normalize_plan(out)
@@ -615,16 +1202,16 @@ class Archive:
 
     def __init__(self):
         self.s = requests.Session()
-        self.s.headers["User-Agent"] = "lead-finder/0.7 (personal research script)"
+        self.s.headers["User-Agent"] = "lead-finder/0.7.3 (personal research script)"
         self.errors = set()
 
     def _get(self, path, params, tries=3):
-        for _ in range(tries):
+        for attempt in range(tries):
             try:
                 r = self.s.get(ARCTIC + path, params=params, timeout=60)
             except requests.RequestException as e:
                 self.errors.add(f"network error: {e.__class__.__name__}")
-                time.sleep(2)
+                time.sleep(2 * (attempt + 1))
                 continue
             if r.status_code == 429:
                 try:
@@ -641,12 +1228,14 @@ class Archive:
             err = data.get("error") if isinstance(data, dict) else None
             if r.status_code != 200 or err:
                 msg = str(err or r.text)[:80]
+                msg_l = msg.lower()
+                if "timed out" in msg_l or "timeout" in msg_l or "slow down" in msg_l:
+                    if attempt < tries - 1:
+                        time.sleep(3 * (attempt + 1))
+                        continue
                 self.errors.add(f"HTTP {r.status_code}: {msg}")
-                if "timed out" in msg.lower():
-                    time.sleep(2)
-                    continue
                 return None
-            time.sleep(0.4)
+            time.sleep(1.1)
             return data
         return None
 
@@ -726,7 +1315,6 @@ def discover_subreddits(arc, plan, forced, already_searched=None):
             break
         try_add(sub, is_forced=False)
 
-    # If LLM hallucinated dead subreddits, auto-discover real active ones from Arctic Shift
     auto_count = sum(1 for _, _, f in verified if not f)
     if auto_count < MAX_SUBS and plan.get("subreddit_queries"):
         print("  [agent] Discovering real active subreddits from Arctic Shift directory...")
@@ -765,7 +1353,7 @@ def collect(arc, plan, own_host, forced, pages=2, seen_ids=None, already_searche
                 continue
             text_l = f"{title} {body} {d.get('url', '')}".lower()
             if own_host and own_host in text_l:
-                continue                                   # the founder's own promo post
+                continue
             posts.setdefault(pid, {
                 "id": pid, "title": title, "body": body,
                 "subreddit": d.get("subreddit", ""), "author": d.get("author", ""),
@@ -796,64 +1384,197 @@ def profile_block(plan, audience):
             f"NOT BUYERS: {'; '.join(plan['not_buyers'])}\nAUDIENCE (user's words): {audience}")
 
 
-def rank_semantic(plan, posts, embed_model, max_posts):
-    """Rank posts by semantic similarity using a single consistent embedding space."""
-    if not posts or (not embed_model and ACTIVE_BRAIN != "gemini"):
-        return None
-    anchors = [plan["specific_problem"]] + plan.get("example_posts", [])
-    post_texts = [f"{p['title']}\n{p['body'][:800]}" for p in posts]
-    all_texts = anchors + post_texts
-    active_emb_label = f"{GEMINI_EMBED_MODEL} (fallback: {embed_model or 'triage'})" if ACTIVE_BRAIN == "gemini" else embed_model
-    print(f"\nEmbedding {len(posts)} posts + {len(anchors)} intent anchors with {active_emb_label} ...")
-    all_vecs = embed_texts(all_texts, embed_model)
-    if not all_vecs or len(all_vecs) != len(all_texts):
-        return None
-    dims = {len(v) for v in all_vecs}
+def _score_partition(anchor_vecs, post_vec_pairs):
+    """Score and rank posts strictly within a single consistent embedding model space."""
+    if not anchor_vecs or not post_vec_pairs:
+        return []
+    dims = {len(v) for v in anchor_vecs} | {len(pv) for _, pv in post_vec_pairs}
     if len(dims) != 1:
-        return None
-    anchor_vecs = all_vecs[:len(anchors)]
-    post_vecs = all_vecs[len(anchors):]
-    for p, pv in zip(posts, post_vecs):
-        p["sim"] = max(cosine_sim(pv, av) for av in anchor_vecs)
-    ranked = sorted(posts, key=lambda p: (-p["sim"], -p["created"]))
-    return ranked[:max_posts]
-
-
-def batch_triage(plan, audience, posts, max_posts, batch_size=20):
-    """Fallback when no embedding model is available: score batches of titles+snippets with the LLM."""
-    brain_name = ACTIVE_GEMINI_MODEL if ACTIVE_BRAIN == "gemini" else MODEL
-    print(f"\nBatch-triaging {len(posts)} posts with {brain_name} ...")
+        return []
     scored = []
-    for i in range(0, len(posts), batch_size):
-        chunk = posts[i:i + batch_size]
-        listing = "\n".join(
-            f"{idx}. [r/{p['subreddit']}] {p['title']} — {p['body'][:160].replace(chr(10), ' ')}"
-            for idx, p in enumerate(chunk)
+    for p, pv in post_vec_pairs:
+        p["sim"] = max(cosine_sim(pv, av) for av in anchor_vecs)
+        scored.append(p)
+    scored.sort(key=lambda p: (-p["sim"], -p["created"]))
+    return scored
+
+
+def rank_semantic(plan, posts, embed_model, max_posts):
+    """
+    Rank posts by semantic similarity without ever mixing incompatible vector spaces:
+    1. Try Gemini embeddings (resuming across keys/short waits on the same model).
+    2. If Gemini stops mid-run, keep Partition A (Gemini-ranked) and embed ONLY the remaining
+       unembedded posts + anchors on Cloudflare (Partition B).
+    3. Merge Partition A and Partition B proportionally to their sizes (percentile-equivalent),
+       preserving Partition A even if Cloudflare fails/hits budget on Partition B!
+    """
+    if not posts:
+        return []
+    anchors = [plan["specific_problem"]] + plan.get("example_posts", [])
+    active_emb_label = (
+        f"{GEMINI_EMBED_MODEL} (fallback: {CF_MODEL_EMBED})"
+        if ACTIVE_BRAIN == "gemini"
+        else CF_MODEL_EMBED
+    )
+    print(f"\nEmbedding {len(posts)} posts + {len(anchors)} intent anchors with {active_emb_label} ...")
+
+    partitions = []  # list of ranked post lists, each ranked inside its own model space
+    remaining_posts = list(posts)
+
+    if ACTIVE_BRAIN == "gemini" and _gemini_keys():
+        gem_model, gem_anchors, gem_pairs, remaining_posts, gem_err = _gemini_embed_partition(
+            anchors, remaining_posts, batch_size=50
         )
-        user = (f"{profile_block(plan, audience)}\n\nPOSTS:\n{listing}\n\n"
-                "Return JSON with key \"keep\": list of 0-based indices of posts where the author "
-                "might be in the SPECIFIC SITUATION or looking for a related solution.")
-        out = llm_json("You triage batches of Reddit posts. JSON only.", user, retries=1, task="screen")
-        keep = set()
-        if out and isinstance(out.get("keep"), list):
-            for k in out["keep"]:
-                try:
-                    keep.add(int(k))
-                except (TypeError, ValueError):
-                    pass
-        scored.extend(chunk[k] for k in sorted(keep) if 0 <= k < len(chunk))
-    return scored[:max_posts]
+        if gem_anchors and gem_pairs:
+            part_a = _score_partition(gem_anchors, gem_pairs)
+            if part_a:
+                partitions.append(part_a)
+                if remaining_posts:
+                    print(
+                        f"  [partial-preserve] Gemini {gem_model} embedded {len(part_a)}/{len(posts)} posts "
+                        f"before {gem_err}. Resuming remaining {len(remaining_posts)} posts on Cloudflare {CF_MODEL_EMBED}..."
+                    )
+        elif remaining_posts:
+            print(f"  [fallback] Gemini embeddings unavailable ({gem_err}) -> switching to Cloudflare {CF_MODEL_EMBED}...")
+
+    if remaining_posts:
+        cf_inputs = anchors + [f"{p['title']}\n{p['body'][:800]}" for p in remaining_posts]
+        cf_vecs = _cloudflare_embed_texts(cf_inputs, batch_size=32, fallback_reason="partition_b_or_primary")
+        if cf_vecs and len(cf_vecs) > len(anchors):
+            cf_anchor_vecs = cf_vecs[:len(anchors)]
+            cf_post_vecs = cf_vecs[len(anchors):]
+            cf_pairs = list(zip(remaining_posts[:len(cf_post_vecs)], cf_post_vecs))
+            part_b = _score_partition(cf_anchor_vecs, cf_pairs)
+            if part_b:
+                partitions.append(part_b)
+
+    if not partitions:
+        print("  [error] Embedding failed across both Gemini and Cloudflare. Stopping embedding-dependent screening.")
+        return None
+
+    if len(partitions) == 1:
+        return partitions[0][:max_posts]
+
+    # Proportional merge across separate embedding-space rankings (never compares raw cross-model sims)
+    total_embedded = sum(len(part) for part in partitions)
+    shortlist = []
+    seen_ids = set()
+    allocations = []
+    remaining_slots = max_posts
+    for idx, part in enumerate(partitions):
+        if idx == len(partitions) - 1:
+            take = remaining_slots
+        else:
+            take = max(1, min(len(part), round(max_posts * len(part) / total_embedded)))
+            remaining_slots -= take
+        allocations.append(take)
+        for p in part[:take]:
+            if p["id"] not in seen_ids:
+                seen_ids.add(p["id"])
+                shortlist.append(p)
+
+    # Top up if one partition had fewer posts than its proportional allocation
+    if len(shortlist) < max_posts:
+        for part in partitions:
+            for p in part:
+                if len(shortlist) >= max_posts:
+                    break
+                if p["id"] not in seen_ids:
+                    seen_ids.add(p["id"])
+                    shortlist.append(p)
+
+    return shortlist[:max_posts]
 
 
-def stage1(plan, audience, post):
-    """Fast strict screen on title + start of body."""
-    user = (f"{profile_block(plan, audience)}\n\nPOST in r/{post['subreddit']}\nTITLE: {post['title']}\n"
-            f"BODY: {post['body'][:600] or '(no body)'}\n\n"
-            "Is the poster themself experiencing the core problem or looking for an alternative/solution "
-            "described in SPECIFIC SITUATION / PRODUCT above? Exclude people in NOT BUYERS. "
-            "Return JSON with the key \"match\" set to true or false.")
-    out = llm_json("You screen Reddit posts. JSON only.", user, retries=1, num_predict=60, task="screen")
-    return bool(out) and truthy(out.get("match"))
+def _parse_pass1_batch_response(out, expected_ids):
+    """Validate batch Pass 1 JSON: requires exact 1:1 mapping for every expected post ID."""
+    if not isinstance(out, dict):
+        return None
+    raw_results = out.get("results")
+    if not isinstance(raw_results, list):
+        return None
+
+    parsed = {}
+    for item in raw_results:
+        if not isinstance(item, dict):
+            return None
+        pid = item.get("id")
+        if pid is None:
+            return None
+        pid_str = str(pid).strip()
+        if pid_str not in expected_ids or pid_str in parsed:
+            return None
+        val = item.get("match")
+        if not isinstance(val, bool) and str(val).strip().lower() not in ("true", "false"):
+            return None
+        parsed[pid_str] = truthy(val)
+
+    if len(parsed) != len(expected_ids):
+        return None
+    return parsed
+
+
+def _call_pass1_batch(plan, audience, batch):
+    """Execute one Pass 1 batch request with inclusive recall rules."""
+    expected_ids = {str(p["id"]) for p in batch}
+    posts_block = "\n\n".join(
+        f"ID: {p['id']}\nSUBREDDIT: r/{p['subreddit']}\nTITLE: {p['title']}\nBODY: {p['body'][:600] or '(no body)'}"
+        for p in batch
+    )
+    system = (
+        "You perform broad Pass 1 relevance screening of Reddit posts. "
+        "Your job is to avoid missing potential buyers—Pass 2 will handle strict verification. "
+        "Evaluate each post completely independently; never let one post influence another post's decision. "
+        "Reply with JSON only."
+    )
+    user = (
+        f"{profile_block(plan, audience)}\n\n"
+        f"POSTS TO EVALUATE ({len(batch)} independent posts):\n\n{posts_block}\n\n"
+        "Rules for each post:\n"
+        "- Return match: true if the post plausibly matches the buyer's problem, asks for recommendations/fitment for PRODUCT, or fits AUDIENCE.\n"
+        "- Return match: false only if clearly unrelated or clearly in NOT BUYERS.\n"
+        "- When uncertain but plausibly relevant, return match: true.\n"
+        "- Return EXACTLY one result per post, preserving the exact original post \"id\".\n\n"
+        'Return JSON: {"results": [{"id": "<post_id>", "match": true}, ...]}'
+    )
+    max_tok = max(120, len(batch) * 45)
+    out = llm_json(system, user, retries=1, num_predict=max_tok, task="pass1")
+    if out is None:
+        return None, "provider_unavailable"
+    parsed = _parse_pass1_batch_response(out, expected_ids)
+    if parsed is None:
+        return None, "malformed_batch"
+    return parsed, None
+
+
+def stage1_batch_with_recovery(plan, audience, batch):
+    """
+    Screen a batch of posts in Pass 1.
+    If malformed, retries once, then splits recursively into smaller batches.
+    Never silently discards missing results.
+    Returns (decisions_dict, failed_bool).
+    """
+    if not batch:
+        return {}, False
+
+    parsed, err = _call_pass1_batch(plan, audience, batch)
+    if parsed is not None:
+        return parsed, False
+
+    if err == "malformed_batch":
+        parsed_retry, err_retry = _call_pass1_batch(plan, audience, batch)
+        if parsed_retry is not None:
+            return parsed_retry, False
+        err = err_retry
+
+    if err == "malformed_batch" and len(batch) > 1:
+        mid = len(batch) // 2
+        left_res, left_fail = stage1_batch_with_recovery(plan, audience, batch[:mid])
+        right_res, right_fail = stage1_batch_with_recovery(plan, audience, batch[mid:])
+        merged = {**left_res, **right_res}
+        return merged, (left_fail or right_fail)
+
+    return {}, True
 
 
 def stage2(plan, audience, post):
@@ -873,7 +1594,7 @@ Judge this post fairly. Return JSON with keys:
 "reason": one sentence,
 "outreach_angle": one sentence on how to reply helpfully without sounding spammy,
 "score": 0-10. 9-10 = states the exact problem AND is actively looking for a tool/alternative. 7-8 = clearly has the problem or frustration with a competitor. 6 = strong indirect fit. 5 or less = weak/unrelated."""
-    out = llm_json("You judge whether a Reddit post shows a real potential buyer. JSON only.", user)
+    out = llm_json("You judge whether a Reddit post shows a real potential buyer. JSON only.", user, num_predict=350, task="pass2")
     if not out:
         return None
     try:
@@ -883,20 +1604,36 @@ Judge this post fairly. Return JSON with keys:
     return out
 
 
+def _normalize_quote_text(s):
+    s = unescape(s or "")
+    s = s.replace("\u2018", "'").replace("\u2019", "'").replace("\u201c", '"').replace("\u201d", '"')
+    s = s.replace("\u2013", "-").replace("\u2014", "-")
+    s = re.sub(r"\s+", " ", s).strip().lower()
+    return s
+
+
 def _tokens(s):
-    return re.sub(r"[^a-z0-9 ]+", " ", s.lower()).split()
+    return re.sub(r"[^a-z0-9 ]+", " ", _normalize_quote_text(s)).split()
 
 
 def evidence_ok(evidence, post):
-    """The quoted evidence must really be in the post (stops the model inventing reasons)."""
-    ev = _tokens(evidence or "")
-    if len(ev) < 3:
+    """Verify the quoted evidence is a genuine >=5-word contiguous phrase in title OR body (never crossing boundary)."""
+    raw_ev = (evidence or "").strip().strip('"').strip("'")
+    if not raw_ev:
         return False
-    text = _tokens(post["title"] + " " + post["body"])
-    if " ".join(ev) in " ".join(text):
-        return True
-    pool = set(text)
-    return sum(t in pool for t in ev) / len(ev) >= 0.70
+
+    norm_ev = _normalize_quote_text(raw_ev)
+    ev_tokens = _tokens(raw_ev)
+    if len(ev_tokens) < 5:
+        return False
+
+    ev_tokens_str = " ".join(ev_tokens)
+    for field in (post.get("title", ""), post.get("body", "")):
+        if norm_ev and norm_ev in _normalize_quote_text(field):
+            return True
+        if ev_tokens_str and ev_tokens_str in " ".join(_tokens(field)):
+            return True
+    return False
 
 
 def screen_candidates(plan, audience, candidates, max_posts, embed_model, label=""):
@@ -905,24 +1642,55 @@ def screen_candidates(plan, audience, candidates, max_posts, embed_model, label=
 
     shortlist = rank_semantic(plan, safe, embed_model, max_posts)
     if shortlist is None:
-        shortlist = batch_triage(plan, audience, safe, max_posts)
+        return [], n_sensitive, 0, 0, 0, True
 
-    brain_name = ACTIVE_GEMINI_MODEL if (ACTIVE_BRAIN == "gemini" and time.time() >= _GEMINI_COOLDOWN_UNTIL) else MODEL
+    batches = [
+        shortlist[i:i + PASS1_BATCH_SIZE]
+        for i in range(0, len(shortlist), PASS1_BATCH_SIZE)
+    ]
     tag = f" ({label})" if label else ""
-    print(f"\nPass 1{tag}: screening top {len(shortlist)} semantic matches with {brain_name} ...")
-    passed = []
-    for i, p in enumerate(shortlist, 1):
-        print(f"\r  {i}/{len(shortlist)}", end="", flush=True)
-        if stage1(plan, audience, p):
-            passed.append(p)
-    print(f"\n  {len(passed)} describe your specific situation")
+    p1_label = "gemini-3.5-flash-lite" if ACTIVE_BRAIN == "gemini" else CF_MODEL_PASS1
+    print(
+        f"\nPass 1{tag}: screening {len(shortlist)} semantic matches in {len(batches)} batch(es) "
+        f"({PASS1_BATCH_SIZE}/batch, concurrency={PASS1_CONCURRENCY}, primary: {p1_label}) ..."
+    )
 
-    print(f"Pass 2{tag}: strict check of {len(passed)} posts ...")
+    decisions = {}
+    screening_failed = False
+    if batches:
+        with ThreadPoolExecutor(max_workers=PASS1_CONCURRENCY) as pool:
+            futures = {
+                pool.submit(stage1_batch_with_recovery, plan, audience, b): idx
+                for idx, b in enumerate(batches)
+            }
+            done_count = 0
+            for fut in as_completed(futures):
+                done_count += 1
+                batch_decisions, batch_failed = fut.result()
+                decisions.update(batch_decisions)
+                if batch_failed:
+                    screening_failed = True
+                print(f"\r  batch {done_count}/{len(batches)}", end="", flush=True)
+
+    if screening_failed:
+        print("\n  [warning] Pass 1 encountered provider/budget errors on one or more batches.")
+
+    passed = [p for p in shortlist if decisions.get(str(p["id"])) is True]
+    print(f"\n  {len(passed)} plausibly match your specific situation")
+
+    p2_label = ACTIVE_GEMINI_MODEL if ACTIVE_BRAIN == "gemini" else CF_MODEL_PASS2
+    print(f"Pass 2{tag}: strict individual check of {len(passed)} posts (primary: {p2_label}) ...")
     leads, n_unverified = [], 0
     for i, p in enumerate(passed, 1):
         print(f"\r  {i}/{len(passed)}", end="", flush=True)
         v = stage2(plan, audience, p)
-        if not v or v.get("intent") not in GOOD_INTENTS or v["score"] < MIN_SCORE:
+        if v is None:
+            if _CF_BUDGET.circuit_open:
+                print("\n  [warning] Pass 2 stopped early due to Cloudflare quota/budget limit; preserving confirmed leads.")
+                screening_failed = True
+                break
+            continue
+        if v.get("intent") not in GOOD_INTENTS or v["score"] < MIN_SCORE:
             continue
         if not (truthy(v.get("matches_specific_problem")) and truthy(v.get("is_buyer"))) or truthy(v.get("sensitive")):
             continue
@@ -931,7 +1699,7 @@ def screen_candidates(plan, audience, candidates, max_posts, embed_model, label=
             continue
         leads.append({**p, **v})
     print()
-    return leads, n_sensitive, len(shortlist), len(passed), n_unverified
+    return leads, n_sensitive, len(shortlist), len(passed), n_unverified, screening_failed
 
 
 # ---------------------------------------------------------- markdown I/O ---
@@ -985,16 +1753,17 @@ def _format_lead_md(lead, rank=None):
 
 
 def save_markdown_outputs(
-    startup_name, url, audience, plan, stats, leads, errors, embed_model, data_dir="data"
+    startup_name, url, audience, plan, stats, leads, errors, embed_model, data_dir="data", telemetry_summary=None
 ):
     out_dir = Path(data_dir) / startup_name
     out_dir.mkdir(parents=True, exist_ok=True)
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     top_two = leads[:2]
-    brain_name = ACTIVE_GEMINI_MODEL if ACTIVE_BRAIN == "gemini" else MODEL
-    emb_used = GEMINI_EMBED_MODEL if ACTIVE_BRAIN == "gemini" else (embed_model or "batch-triage")
+    t_sum = telemetry_summary or _TELEMETRY.summary(_CF_BUDGET)
+    models_label = ", ".join(t_sum["actual_models_used"]) or (
+        ACTIVE_GEMINI_MODEL if ACTIVE_BRAIN == "gemini" else CF_MODEL_PASS2
+    )
 
-    # 1. Append run entry to log.md
     log_path = out_dir / "log.md"
     log_lines = []
     if not log_path.exists():
@@ -1005,7 +1774,10 @@ def save_markdown_outputs(
         f"- **Lead Tier:** `{tier.upper()}` — {tier_reason}",
         f"- **URL:** {url}",
         f"- **Audience Input:** {audience}",
-        f"- **Models:** `{brain_name}` (brain) | `{emb_used}` (retrieval) | **Lookback:** {DAYS} days",
+        f"- **Actual Models Used:** {models_label} | **Lookback:** {DAYS} days",
+        f"- **Telemetry:** Gemini HTTP requests: {t_sum['gemini_requests']} | Cloudflare HTTP requests: {t_sum['cloudflare_requests']} | "
+        f"Estimated CF neurons: {t_sum['estimated_cloudflare_neurons']} | Remaining local CF budget: {t_sum['remaining_local_cf_budget']} | "
+        f"CF fallback: {t_sum['fell_back_to_cloudflare']} | Quota interrupted: {t_sum['interrupted_by_quota']}",
         f"- **Product:** {plan.get('product', '')}",
         f"- **Buyer:** {plan.get('buyer', '')}",
         f"- **Specific Situation:** \"{plan.get('specific_problem', '')}\"",
@@ -1034,7 +1806,6 @@ def save_markdown_outputs(
     with open(log_path, "a", encoding="utf-8") as f:
         f.write("\n".join(log_lines))
 
-    # 2. Write results.md featuring the two highest potential results
     results_path = out_dir / "results.md"
     res_lines = [
         f"# Lead Finder Results — {startup_name}",
@@ -1082,8 +1853,27 @@ def parse_input(text):
     return url, " ".join(rest).strip(" -—:,"), subs
 
 
+def _print_telemetry_summary(t_sum):
+    print("\n" + "-" * 64)
+    print("AI Telemetry Summary (local estimates; check dash.cloudflare.com for account totals):")
+    print(f"  Gemini HTTP requests: {t_sum['gemini_requests']} | Cloudflare HTTP requests: {t_sum['cloudflare_requests']}")
+    print(f"  Requests per stage: {t_sum['requests_per_stage']}")
+    print(f"  Actual models used: {', '.join(t_sum['actual_models_used']) or 'none'}")
+    print(f"  Tokens (in/out): {t_sum['total_input_tokens']} / {t_sum['total_output_tokens']}")
+    print(
+        f"  Estimated Cloudflare neurons: {t_sum['estimated_cloudflare_neurons']} | "
+        f"Remaining local daily budget: {t_sum['remaining_local_cf_budget']}"
+    )
+    print(
+        f"  Fell back to Cloudflare: {t_sum['fell_back_to_cloudflare']} | "
+        f"Interrupted by quota: {t_sum['interrupted_by_quota']}"
+    )
+    print("-" * 64)
+
+
 def run(text, max_posts, extra_subs, embed_model, page_file=None, interactive=True,
         startup_name=None, data_dir="data", pages=2, auto_pivot=True):
+    reset_telemetry()
     url, audience, subs = parse_input(text)
     subs = subs + extra_subs
     if not url:
@@ -1112,20 +1902,21 @@ def run(text, max_posts, extra_subs, embed_model, page_file=None, interactive=Tr
         print("Check https://status.arctic-shift.photon-reddit.com and try again.")
         stats = {"searched": searched, "seen": total_seen, "candidates": len(candidates),
                  "sensitive": 0, "shortlisted": 0, "passed": 0, "unverified": 0, "pivots": []}
+        t_sum = _TELEMETRY.summary(_CF_BUDGET)
         log_path, results_path = save_markdown_outputs(
-            sname, url, audience, plan, stats, [], arc.errors, embed_model, data_dir
+            sname, url, audience, plan, stats, [], arc.errors, embed_model, data_dir, telemetry_summary=t_sum
         )
+        _print_telemetry_summary(t_sum)
         print(f"Saved {log_path} and {results_path}")
         return
 
-    leads, n_sensitive, n_shortlisted, n_passed, n_unverified = screen_candidates(
+    leads, n_sensitive, n_shortlisted, n_passed, n_unverified, screening_failed = screen_candidates(
         plan, audience, candidates, max_posts, embed_model
     )
     total_candidates = len(candidates)
     pivots = []
 
-    # Agentic second pass if < 2 leads were found
-    if auto_pivot and len(leads) < 2:
+    if auto_pivot and len(leads) < 2 and not screening_failed and not _CF_BUDGET.circuit_open:
         pivoted = pivot_plan(page_text, audience, plan, searched, len(leads))
         if pivoted:
             pivots.append(f"Pivoted to \"{pivoted['specific_problem']}\" across r/{', r/'.join(pivoted['subreddits'][:MAX_SUBS])}")
@@ -1135,7 +1926,7 @@ def run(text, max_posts, extra_subs, embed_model, page_file=None, interactive=Tr
             total_seen += pivoted.get("_seen", 0)
             total_candidates += len(p_candidates)
             if p_candidates:
-                p_leads, p_sens, p_short, p_pass, p_unv = screen_candidates(
+                p_leads, p_sens, p_short, p_pass, p_unv, _ = screen_candidates(
                     pivoted, audience, p_candidates, max_posts, embed_model, label="pivot"
                 )
                 n_sensitive += p_sens
@@ -1144,6 +1935,8 @@ def run(text, max_posts, extra_subs, embed_model, page_file=None, interactive=Tr
                 n_unverified += p_unv
                 existing_ids = {l["id"] for l in leads}
                 leads.extend(l for l in p_leads if l["id"] not in existing_ids)
+    elif screening_failed:
+        print("\n  [agent] Skipping automatic pivot because screening failed or hit quota limits.")
 
     leads.sort(key=lambda l: (-l["score"], -l.get("sim", 0.0), -l["created"]))
     print("\n" + "=" * 64)
@@ -1185,8 +1978,9 @@ def run(text, max_posts, extra_subs, embed_model, page_file=None, interactive=Tr
         "unverified": n_unverified,
         "pivots": pivots,
     }
+    t_sum = _TELEMETRY.summary(_CF_BUDGET)
     log_path, results_path = save_markdown_outputs(
-        sname, url, audience, plan, stats, leads, arc.errors, embed_model, data_dir
+        sname, url, audience, plan, stats, leads, arc.errors, embed_model, data_dir, telemetry_summary=t_sum
     )
     csv_path = Path(data_dir) / sname / "results.csv"
     csv_rows = [
@@ -1207,6 +2001,7 @@ def run(text, max_posts, extra_subs, embed_model, page_file=None, interactive=Tr
         )
         w.writeheader()
         w.writerows(csv_rows)
+    _print_telemetry_summary(t_sum)
     print(f"Saved {csv_path}, {results_path}, and {log_path}")
     print("\nThe count only covers the subreddits above, so it's a lower bound. "
           "Open the top links and check them by hand before you send anyone a number.")
@@ -1223,15 +2018,13 @@ def main():
     ap.add_argument("--name", default=None, help="startup folder name under data/ (defaults to domain name)")
     ap.add_argument("--data-dir", default=os.getenv("LEAD_FINDER_DATA_DIR", "data"),
                     help="base directory for log.md and results.md (default: data)")
-    ap.add_argument("--brain", choices=["auto", "gemini", "ollama"], default="auto",
-                    help="LLM brain to use (default: auto = Gemini if GEMINI_API_KEY is set, else Ollama)")
+    ap.add_argument("--brain", choices=["auto", "gemini", "cloudflare"], default="auto",
+                    help="LLM brain to use (default: auto = Gemini if GEMINI_API_KEY is set, else Cloudflare)")
     ap.add_argument("--gemini-model", default=GEMINI_MODEL,
                     help=f"Gemini model when using Gemini brain (default: {GEMINI_MODEL})")
-    ap.add_argument("--embed-model", default=EMBED_MODEL,
-                    help=f"Local Ollama fallback embedding model (default: {EMBED_MODEL})")
     ap.add_argument("--no-auto-pivot", action="store_true", help="disable automatic second-pass pivot when < 2 leads found")
     args = ap.parse_args()
-    active_embed = check_backends(args.brain, args.embed_model, args.gemini_model)
+    active_embed = check_backends(args.brain, args.gemini_model)
     extra = [s.strip().replace("r/", "") for s in args.subs.split(",") if s.strip()]
     if args.text:
         run(" ".join(args.text), args.max, extra, active_embed, args.page, interactive=not args.yes,

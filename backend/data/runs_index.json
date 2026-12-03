@@ -1,5 +1,285 @@
 [
   {
+    "id": "run-1a23c49cda5",
+    "websiteUrl": "https://www.pigenai.art",
+    "targetAudience": "PigenAI targets **content creators, digital artists, social media managers, and small businesses** who need AI-generated images and videos.\\\nThey struggle with expensive creative tools, time-consuming content production, and the complexity of using multiple AI platforms.\\\nThey want affordable, easy-to-use AI tools to generate visuals, create faceless videos, edit photos, and produce marketing content.&#x20;\n\n[image](https://www.google.com/s2/favicons?domain=https://www.pigenai.art\\&sz=32)\n\n50+ Models & Daily Free Tier+2",
+    "pricingTier": "private",
+    "showcaseConsentGranted": false,
+    "status": "completed",
+    "createdAt": "2026-12-03T14:23:19.461072+00:00",
+    "updatedAt": "2026-12-03T14:30:31.674595+00:00",
+    "completedAt": "2026-12-03T14:30:31.674562+00:00",
+    "prospectsCount": 6,
+    "aTierCount": 1,
+    "averageScore": 8.0,
+    "errorMessage": null,
+    "isDemo": false,
+    "currentStageIndex": 6,
+    "stages": [
+      {
+        "id": "understand_website",
+        "label": "Understanding the website",
+        "description": "Analyzing product positioning, features, and value proposition.",
+        "status": "completed"
+      },
+      {
+        "id": "identify_audience",
+        "label": "Identifying the target audience",
+        "description": "Extracting buyer pain points and high-intent search queries.",
+        "status": "completed"
+      },
+      {
+        "id": "discover_conversations",
+        "label": "Discovering relevant Reddit conversations",
+        "description": "Searching relevant subreddits for active problem discussions.",
+        "status": "completed"
+      },
+      {
+        "id": "evaluate_opportunities",
+        "label": "Evaluating candidate opportunities",
+        "description": "Reviewing excerpts, intent signals, and validation flags.",
+        "status": "completed"
+      },
+      {
+        "id": "rank_prospects",
+        "label": "Ranking potential customers",
+        "description": "Applying semantic similarity and buyer scoring.",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_deliverables",
+        "label": "Preparing the final deliverables",
+        "description": "Compiling results.csv, results.md, and log.md.",
+        "status": "completed"
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "run-1a23c48ab80",
+    "websiteUrl": "https://closebyleads.com",
+    "targetAudience": "CloseBy Leads targets **small business owners, freelancers, agencies, and B2B salespeople** looking for new customers.\\\nThey struggle to find relevant companies, identify decision-makers, and obtain reliable contact information.\\\nThey want affordable, ready-to-contact local business leads to grow their client base and generate sales.&#x20;\n\nFind Decision-Makers Fast",
+    "pricingTier": "private",
+    "showcaseConsentGranted": false,
+    "status": "completed",
+    "createdAt": "2026-12-03T14:22:05.184146+00:00",
+    "updatedAt": "2026-12-03T14:26:56.658255+00:00",
+    "completedAt": "2026-12-03T14:26:56.658233+00:00",
+    "prospectsCount": 3,
+    "aTierCount": 0,
+    "averageScore": 7.67,
+    "errorMessage": null,
+    "isDemo": false,
+    "currentStageIndex": 6,
+    "stages": [
+      {
+        "id": "understand_website",
+        "label": "Understanding the website",
+        "description": "Analyzing product positioning, features, and value proposition.",
+        "status": "completed"
+      },
+      {
+        "id": "identify_audience",
+        "label": "Identifying the target audience",
+        "description": "Extracting buyer pain points and high-intent search queries.",
+        "status": "completed"
+      },
+      {
+        "id": "discover_conversations",
+        "label": "Discovering relevant Reddit conversations",
+        "description": "Searching relevant subreddits for active problem discussions.",
+        "status": "completed"
+      },
+      {
+        "id": "evaluate_opportunities",
+        "label": "Evaluating candidate opportunities",
+        "description": "Reviewing excerpts, intent signals, and validation flags.",
+        "status": "completed"
+      },
+      {
+        "id": "rank_prospects",
+        "label": "Ranking potential customers",
+        "description": "Applying semantic similarity and buyer scoring.",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_deliverables",
+        "label": "Preparing the final deliverables",
+        "description": "Compiling results.csv, results.md, and log.md.",
+        "status": "completed"
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "run-1a23c474280",
+    "websiteUrl": "https://tsstboxes.com",
+    "targetAudience": "an ATV cargo box store I'm building solo on Next.js, TypeScript and Stripe, where boxes get matched to your vehicle by make, model and year",
+    "pricingTier": "private",
+    "showcaseConsentGranted": false,
+    "status": "completed",
+    "createdAt": "2026-12-03T14:20:32.768245+00:00",
+    "updatedAt": "2026-12-03T14:23:27.506908+00:00",
+    "completedAt": "2026-12-03T14:23:27.506876+00:00",
+    "prospectsCount": 0,
+    "aTierCount": 0,
+    "averageScore": null,
+    "errorMessage": null,
+    "isDemo": false,
+    "currentStageIndex": 6,
+    "stages": [
+      {
+        "id": "understand_website",
+        "label": "Understanding the website",
+        "description": "Analyzing product positioning, features, and value proposition.",
+        "status": "completed"
+      },
+      {
+        "id": "identify_audience",
+        "label": "Identifying the target audience",
+        "description": "Extracting buyer pain points and high-intent search queries.",
+        "status": "completed"
+      },
+      {
+        "id": "discover_conversations",
+        "label": "Discovering relevant Reddit conversations",
+        "description": "Searching relevant subreddits for active problem discussions.",
+        "status": "completed"
+      },
+      {
+        "id": "evaluate_opportunities",
+        "label": "Evaluating candidate opportunities",
+        "description": "Reviewing excerpts, intent signals, and validation flags.",
+        "status": "completed"
+      },
+      {
+        "id": "rank_prospects",
+        "label": "Ranking potential customers",
+        "description": "Applying semantic similarity and buyer scoring.",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_deliverables",
+        "label": "Preparing the final deliverables",
+        "description": "Compiling results.csv, results.md, and log.md.",
+        "status": "completed"
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "run-1a23c4218dc",
+    "websiteUrl": "https://tubehunts.com/?utm_source=chatgpt.com",
+    "targetAudience": "TubeHunts targets **small and beginner YouTube creators**, especially those with 0\u20135,000 subscribers.\\\nThey struggle with low views, poor discoverability, and slow subscriber growth.\\\nThey're looking for free or affordable ways to promote their channels, gain exposure, and grow their audience.",
+    "pricingTier": "private",
+    "showcaseConsentGranted": false,
+    "status": "completed",
+    "createdAt": "2026-12-03T14:14:54.428777+00:00",
+    "updatedAt": "2026-12-03T14:25:43.394728+00:00",
+    "completedAt": "2026-12-03T14:25:43.394703+00:00",
+    "prospectsCount": 17,
+    "aTierCount": 4,
+    "averageScore": 8.06,
+    "errorMessage": null,
+    "isDemo": false,
+    "currentStageIndex": 6,
+    "stages": [
+      {
+        "id": "understand_website",
+        "label": "Understanding the website",
+        "description": "Analyzing product positioning, features, and value proposition.",
+        "status": "completed"
+      },
+      {
+        "id": "identify_audience",
+        "label": "Identifying the target audience",
+        "description": "Extracting buyer pain points and high-intent search queries.",
+        "status": "completed"
+      },
+      {
+        "id": "discover_conversations",
+        "label": "Discovering relevant Reddit conversations",
+        "description": "Searching relevant subreddits for active problem discussions.",
+        "status": "completed"
+      },
+      {
+        "id": "evaluate_opportunities",
+        "label": "Evaluating candidate opportunities",
+        "description": "Reviewing excerpts, intent signals, and validation flags.",
+        "status": "completed"
+      },
+      {
+        "id": "rank_prospects",
+        "label": "Ranking potential customers",
+        "description": "Applying semantic similarity and buyer scoring.",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_deliverables",
+        "label": "Preparing the final deliverables",
+        "description": "Compiling results.csv, results.md, and log.md.",
+        "status": "completed"
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "run-1a23c2e71fc",
+    "websiteUrl": "https://microlaunch.net",
+    "targetAudience": "Hey guys, I'm building an all-in-one marketing pack for founders who want more than \"just another launch\"\n\nLaunch, reach 30k+ makers, get real users & customers - microlaunch.net/premium\n\nLifetime, auto-distribution, marketplace spots for your app. Over two years: 625k uniques, 1500+ customers.\n \nUpvote\n1\n\nDownvote\n \nReply",
+    "pricingTier": "private",
+    "showcaseConsentGranted": false,
+    "status": "completed",
+    "createdAt": "2026-12-03T13:53:26.524972+00:00",
+    "updatedAt": "2026-12-03T14:10:40.434320+00:00",
+    "completedAt": "2026-12-03T14:10:40.434295+00:00",
+    "prospectsCount": 7,
+    "aTierCount": 1,
+    "averageScore": 8.0,
+    "errorMessage": null,
+    "isDemo": false,
+    "currentStageIndex": 6,
+    "stages": [
+      {
+        "id": "understand_website",
+        "label": "Understanding the website",
+        "description": "Analyzing product positioning, features, and value proposition.",
+        "status": "completed"
+      },
+      {
+        "id": "identify_audience",
+        "label": "Identifying the target audience",
+        "description": "Extracting buyer pain points and high-intent search queries.",
+        "status": "completed"
+      },
+      {
+        "id": "discover_conversations",
+        "label": "Discovering relevant Reddit conversations",
+        "description": "Searching relevant subreddits for active problem discussions.",
+        "status": "completed"
+      },
+      {
+        "id": "evaluate_opportunities",
+        "label": "Evaluating candidate opportunities",
+        "description": "Reviewing excerpts, intent signals, and validation flags.",
+        "status": "completed"
+      },
+      {
+        "id": "rank_prospects",
+        "label": "Ranking potential customers",
+        "description": "Applying semantic similarity and buyer scoring.",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_deliverables",
+        "label": "Preparing the final deliverables",
+        "description": "Compiling results.csv, results.md, and log.md.",
+        "status": "completed"
+      }
+    ],
+    "notes": null
+  },
+  {
     "id": "run-1a23bf9bc2d",
     "websiteUrl": "https://www.saas-scientist.com",
     "targetAudience": "I built SaaS-Scientist - it turns distribution into an interesting crew game.\n\nIt's a daily distribution system that works like a team game. You get one distribution task every day, but the interesting part is that you're doing it alongside 5 other founders. You see each other's progress, keep each other accountable, and there's no quietly disappearing when you skip a day!\n\nBuilt for every indie builders, solo founders, app devs and vibe coders.\n\nWhy is this built?\n\nTo help founders who hides in code bases and avoid distribution.",

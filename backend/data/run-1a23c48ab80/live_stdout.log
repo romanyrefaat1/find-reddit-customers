@@ -1,0 +1,124 @@
+Brain: Gemini (gemini-3.8-flash, fallback: Cloudflare Workers AI) | Retrieval: Gemini (gemini-embedding-001, fallback: @cf/qwen/qwen3-embedding-0.6b)
+
+Reading https://closebyleads.com ...
+
+Building & sharpening search plan...
+
+Product:  CloseBy Leads provides affordable, local B2B lead lists complete with decision-maker contact details and customized outreach messages for any US city.
+Buyer:    A freelance web designer or small agency owner trying to find local clients in their city without paying for expensive monthly B2B database subscriptions.
+Looking for people in this situation: "I need to find local businesses in my city that actually need my services, but I'm wasting hours digging through Google Maps and can never figure out who to actually email."
+Not counted: Enterprise sales teams looking for a global ZoomInfo replacement with thousands of leads; B2C business owners trying to sell directly to individual consumers; People looking for free public directories to scrape on their own; Marketers who want a massive automated cold email blasting tool
+Subreddits to try: r/freelance, r/smallbusiness, r/agency, r/sales, r/consulting, r/Entrepreneur, r/B2B_sales, r/localbusiness, r/digital_marketing, r/webagency, r/startups, r/selfemployed
+Directory discovery terms: agency, freelance, sales, local, prospecting
+
+Checking & discovering active subreddits in the archive...
+  r/freelance (708,277 members): 0 posts collected
+  r/smallbusiness (2,570,808 members): 140 posts collected
+  r/agency (104,541 members): 5 posts collected
+  r/sales (615,374 members): 25 posts collected
+  r/consulting (389,398 members): 31 posts collected
+  r/Entrepreneur (5,313,224 members): 0 posts collected
+  r/B2B_sales: 165 posts collected
+  r/localbusiness: 0 posts collected
+
+Embedding 359 posts + 5 intent anchors with gemini-embedding-001 (fallback: @cf/qwen/qwen3-embedding-0.6b) ...
+  [rate-limit] Gemini gemini-embedding-001 busy at post 95/359 (~16s <= 60s); waiting 17s to resume...
+  [partial-preserve] Gemini gemini-embedding-001 embedded 95/359 posts before rate_limit. Resuming remaining 264 posts on Cloudflare @cf/qwen/qwen3-embedding-0.6b...
+
+Pass 1: screening 100 semantic matches in 10 batch(es) (10/batch, concurrency=2, primary: gemini-3.5-flash-lite) ...
+
+  batch 1/10
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 2/10
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 3/10
+  batch 4/10
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 5/10
+  batch 6/10
+  batch 7/10
+  batch 8/10
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 9/10
+  batch 10/10
+  [warning] Pass 1 encountered provider/budget errors on one or more batches.
+
+  16 plausibly match your specific situation
+Pass 2: strict individual check of 16 posts (primary: gemini-3.8-flash) ...
+
+  1/16
+  [fallback] Gemini exhausted for pass2 -> switching to Cloudflare Workers AI...
+
+  2/16
+  3/16
+  4/16
+  5/16
+  6/16
+  [fallback] Gemini exhausted for pass2 -> switching to Cloudflare Workers AI...
+
+  7/16
+  8/16
+  9/16
+  10/16
+  11/16
+  12/16
+  13/16
+  14/16
+  [fallback] Gemini exhausted for pass2 -> switching to Cloudflare Workers AI...
+
+  15/16
+  16/16
+
+  [agent] Skipping automatic pivot because screening failed or hit quota limits.
+
+================================================================
+Scanned 800 recent posts in 8 subreddits (r/freelance, r/smallbusiness, r/agency, r/sales, r/consulting, r/Entrepreneur, r/B2B_sales, r/localbusiness)
+  -> 366 valid posts  (7 skipped as sensitive)
+  -> 100 semantic shortlist  -> 16 describe your specific situation
+  -> 3 confirmed buyers  (0 dropped: quote not found in the post)
+  -> LEAD TIER: MEDIUM — 3 confirmed buyers (2 scoring 8+/10) — real but moderate Reddit demand.
+================================================================
+
+[8/10 | sim 0.85] r/smallbusiness  2026-12-02  u/neuangel  (asking_for_help)
+  How do you find private-sector RFPs for design and UX work?
+  who: Small design and UX shop owner
+  quote: "finding private-sector RFPs (mid-sized companies looking for a website overhaul"
+  angle: Acknowledge the struggle of sourcing private-sector web design work and mention how targeted local lead lists with decision-maker emails can help bypass the scattered RFP hunt.
+  https://www.reddit.com/comments/1yaxpra/
+
+[8/10 | sim 0.63] r/b2b_sales  2026-11-23  u/deepndarkheart  (asking_for_help)
+  How do I reach out to businesses with below details?
+  who: An SEO content writer targeting local automobile businesses
+  quote: "I need to contact those who have a pain"
+  angle: Acknowledge their struggle with finding direct contact info for local business decision-makers and explain how pre-filtered local leads solve this.
+  https://www.reddit.com/comments/1y3lhhu/
+
+[7/10 | sim 0.53] r/b2b_sales  2026-11-23  u/EmbarrassedTrouble94  (asking_for_help)
+  How would you approach B2B outreach if you were starting from scratch?
+  who: Co-founder of a legal process outsourcing company
+  quote: "I'm currently trying to build a consistent client acquisition process"
+  angle: Acknowledge the overwhelm of prospecting for law firms and suggest testing a targeted list of local or regional firms with verified decision-maker emails to bypass manual searching.
+  https://www.reddit.com/comments/1y3ltgu/
+
+Where they came from: r/b2b_sales (2), r/smallbusiness (1)
+
+----------------------------------------------------------------
+AI Telemetry Summary (local estimates; check dash.cloudflare.com for account totals):
+  Gemini HTTP requests: 75 | Cloudflare HTTP requests: 18
+  Requests per stage: {'plan': 4, 'embeddings': 14, 'pass1': 37, 'pass2': 38}
+  Actual models used: cloudflare:@cf/qwen/qwen3-embedding-0.6b, gemini:gemini-3.5-flash-lite, gemini:gemini-embedding-001
+  Tokens (in/out): 120144 / 3315
+  Estimated Cloudflare neurons: 266.95 | Remaining local daily budget: 3450.09
+  Fell back to Cloudflare: True | Interrupted by quota: False
+----------------------------------------------------------------
+Saved /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23c48ab80/results.csv, /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23c48ab80/results.md, and /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23c48ab80/log.md
+
+The count only covers the subreddits above, so it's a lower bound. Open the top links and check them by hand before you send anyone a number.

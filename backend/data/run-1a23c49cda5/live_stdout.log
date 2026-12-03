@@ -1,0 +1,163 @@
+Brain: Gemini (gemini-3.8-flash, fallback: Cloudflare Workers AI) | Retrieval: Gemini (gemini-embedding-001, fallback: @cf/qwen/qwen3-embedding-0.6b)
+
+Reading https://www.pigenai.art ...
+
+Building & sharpening search plan...
+
+Product:  PigenAI is a unified AI platform that lets users generate studio-grade images, faceless videos, and motion-controlled animations using over 50 flagship models with a daily free tier.
+Buyer:    A budget-conscious social media manager or faceless YouTube channel creator who needs to produce daily video and image content quickly without paying for multiple expensive subscriptions.
+Looking for people in this situation: "I'm trying to pump out faceless YouTube Shorts and daily Instagram posts, but juggling multiple AI subscriptions for text-to-image, video generation, and voiceovers is bleeding my budget dry."
+Not counted: A hobbyist who only wants to generate static images once a month offline on a local GPU.; A Hollywood film studio looking for proprietary, custom-trained enterprise VFX pipelines.; A software developer who exclusively wants open-weights code to self-host models on their own servers.; Someone who refuses to use any cloud-based web tools and strictly requires desktop software.
+Subreddits to try: r/NewTubers, r/ContentCreators, r/SocialMedia, r/FacelessYoutube, r/InstagramMarketing, r/VideoEditing, r/AIArt, r/StableDiffusion, r/Midjourney, r/Entrepreneur, r/SmallBusiness, r/DigitalMarketing
+Directory discovery terms: faceless, youtubers, content, shorts, automation
+
+Checking & discovering active subreddits in the archive...
+  skip r/FacelessYoutube (not found)
+  r/NewTubers (742,899 members): 116 posts collected
+  r/ContentCreators (94,216 members): 110 posts collected
+  r/SocialMedia: 135 posts collected
+  r/InstagramMarketing (397,567 members): 157 posts collected
+  r/VideoEditing: 34 posts collected
+  r/AIArt (693,863 members): 0 posts collected
+  r/StableDiffusion (1,046,659 members): 0 posts collected
+  r/Midjourney (1,789,399 members): 0 posts collected
+
+Embedding 549 posts + 5 intent anchors with gemini-embedding-001 (fallback: @cf/qwen/qwen3-embedding-0.6b) ...
+  [rate-limit] Gemini gemini-embedding-2 busy at post 195/549 (~48s <= 60s); waiting 49s to resume...
+  [partial-preserve] Gemini gemini-embedding-2 embedded 195/549 posts before rate_limit. Resuming remaining 354 posts on Cloudflare @cf/qwen/qwen3-embedding-0.6b...
+
+Pass 1: screening 100 semantic matches in 10 batch(es) (10/batch, concurrency=2, primary: gemini-3.5-flash-lite) ...
+
+  batch 1/10
+  batch 2/10
+  batch 3/10
+  batch 4/10
+  batch 5/10
+  [rate-limit] All Gemini models/keys busy (~33s <= 60s); waiting 34s for gemini-3.5-flash-lite...
+
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 6/10
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 7/10
+  batch 8/10
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 9/10
+  batch 10/10
+  [warning] Pass 1 encountered provider/budget errors on one or more batches.
+
+  29 plausibly match your specific situation
+Pass 2: strict individual check of 29 posts (primary: gemini-3.8-flash) ...
+
+  1/29
+  2/29
+  [fallback] Gemini exhausted for pass2 -> switching to Cloudflare Workers AI...
+
+  3/29
+  4/29
+  5/29
+  6/29
+  7/29
+  8/29
+  [fallback] Gemini exhausted for pass2 -> switching to Cloudflare Workers AI...
+
+  9/29
+  10/29
+  11/29
+  12/29
+  13/29
+  14/29
+  15/29
+  [fallback] Gemini exhausted for pass2 -> switching to Cloudflare Workers AI...
+
+  16/29
+  [fallback] Gemini exhausted for pass2 -> switching to Cloudflare Workers AI...
+
+  17/29
+  18/29
+  [fallback] Gemini exhausted for pass2 -> switching to Cloudflare Workers AI...
+
+  19/29
+  20/29
+  21/29
+  22/29
+  23/29
+  [fallback] Gemini exhausted for pass2 -> switching to Cloudflare Workers AI...
+
+  24/29
+  [fallback] Gemini exhausted for pass2 -> switching to Cloudflare Workers AI...
+
+  25/29
+  26/29
+  27/29
+  28/29
+  29/29
+
+  [agent] Skipping automatic pivot because screening failed or hit quota limits.
+
+================================================================
+Scanned 1000 recent posts in 8 subreddits (r/NewTubers, r/ContentCreators, r/SocialMedia, r/InstagramMarketing, r/VideoEditing, r/AIArt, r/StableDiffusion, r/Midjourney)
+  -> 552 valid posts  (3 skipped as sensitive)
+  -> 100 semantic shortlist  -> 29 describe your specific situation
+  -> 6 confirmed buyers  (0 dropped: quote not found in the post)
+  -> LEAD TIER: HIGH — 6 confirmed buyers (5 scoring 8+/10) — strong active Reddit demand.
+================================================================
+
+[9/10 | sim 0.76] r/NewTubers  2026-12-02  u/Bulky-Ad909  (comparing_tools)
+  İs Claude&flashloop combo effective?
+  who: A creator looking for affordable AI video generation tools.
+  quote: "almost every good method requires payment or subscribtion.I want to purchase"
+  angle: Acknowledge their tool combination and gently suggest a unified platform that offers multiple models under one affordable subscription with a free tier.
+  https://www.reddit.com/comments/1yayql0/
+
+[8/10 | sim 0.76] r/NewTubers  2026-12-01  u/Desperate-Joke9119  (asking_for_help)
+  How do you use AI for a tech/PC news channel without it feeling like AI slop?
+  who: A creator starting a tech and PC news YouTube channel.
+  quote: "What tools or tricks do you use for visuals and pacing so the video feels alive and polished?"
+  angle: Suggest integrating a unified multi-model platform to speed up visual generation while maintaining high-quality pacing without relying on generic stock elements.
+  https://www.reddit.com/comments/1ya9jpq/
+
+[8/10 | sim 0.72] r/ContentCreators  2026-12-02  u/janibrouski420  (comparing_tools)
+  Clideo vs Kapwing vs VEED vs Canva: what you use for video edits?
+  who: Content creator looking for video editing tools
+  quote: "I've been looking at different online video editors lately"
+  angle: Suggest evaluating PigenAI as an alternative that combines video generation, subtitles, and image creation under one roof to avoid juggling separate subscriptions.
+  https://www.reddit.com/comments/1ybe7m3/
+
+[8/10 | sim 0.70] r/NewTubers  2026-12-02  u/hakujojo  (asking_for_help)
+  Finding material for my videos
+  who: A struggling YouTube creator looking for video material
+  quote: "I have no idea how to find material for my videos."
+  angle: Acknowledge the struggle of sourcing licensed or free B-roll and suggest generating custom visuals using a unified AI platform to avoid copyright issues entirely.
+  https://www.reddit.com/comments/1yavdui/
+
+[8/10 | sim 0.59] r/InstagramMarketing  2026-12-02  u/Beneficial-Parsnip52  (asking_for_help)
+  My current IG reels workflow: AI video (Higgsfield)+ an early engagement boost. What would you improve?
+  who: Instagram Reels creator using AI video generation tools
+  quote: "What are your best prompts or style for AI videos that don't look like AI?"
+  angle: Acknowledge their current Higgsfield workflow and suggest trying a platform that combines video generation with other models to streamline content creation.
+  https://www.reddit.com/comments/1ybbj6d/
+
+[7/10 | sim 0.57] r/InstagramMarketing  2026-11-29  u/Less-Entrepreneur792  (asking_for_help)
+  Seriously how to gain followers like i don't wanna show my face and I am starting from zero atleast 10k
+  who: A beginner starting a faceless Instagram page from zero.
+  quote: "how to gain followers like i don't wanna show my face"
+  angle: Suggest tools that simplify faceless video generation to help them quickly produce content for their new page.
+  https://www.reddit.com/comments/1y8n4ra/
+
+Where they came from: r/NewTubers (3), r/InstagramMarketing (2), r/ContentCreators (1)
+
+----------------------------------------------------------------
+AI Telemetry Summary (local estimates; check dash.cloudflare.com for account totals):
+  Gemini HTTP requests: 108 | Cloudflare HTTP requests: 22
+  Requests per stage: {'plan': 4, 'embeddings': 21, 'pass1': 33, 'pass2': 72}
+  Actual models used: cloudflare:@cf/qwen/qwen3-embedding-0.6b, gemini:gemini-3.5-flash-lite, gemini:gemini-embedding-2
+  Tokens (in/out): 144590 / 5336
+  Estimated Cloudflare neurons: 248.24 | Remaining local daily budget: 3446.56
+  Fell back to Cloudflare: True | Interrupted by quota: False
+----------------------------------------------------------------
+Saved /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23c49cda5/results.csv, /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23c49cda5/results.md, and /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23c49cda5/log.md
+
+The count only covers the subreddits above, so it's a lower bound. Open the top links and check them by hand before you send anyone a number.

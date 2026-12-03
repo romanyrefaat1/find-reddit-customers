@@ -1,4 +1,4 @@
--- Run this in your Supabase SQL Editor to create the table and enable Realtime.
+-- Run this in your Supabase SQL Editor to create the tables and enable Realtime.
 
 create table if not exists public.research_runs (
   id text primary key,
@@ -24,13 +24,20 @@ create table if not exists public.research_runs (
 
 alter table public.research_runs enable row level security;
 
--- Allow the frontend (publishable key) to read & subscribe to Realtime updates.
--- Writes are performed exclusively by the backend using SUPABASE_SERVICE_ROLE_KEY.
 drop policy if exists "Allow public read for research_runs" on public.research_runs;
 create policy "Allow public read for research_runs"
   on public.research_runs
   for select
   using (true);
 
--- Enable Supabase Realtime for this table
 alter publication supabase_realtime add table public.research_runs;
+
+-- Beta waitlist emails from /beta
+create table if not exists public.beta_waitlist (
+  id bigint generated always as identity primary key,
+  email text not null unique,
+  website text,
+  created_at timestamptz not null default now()
+);
+
+alter table public.beta_waitlist enable row level security;

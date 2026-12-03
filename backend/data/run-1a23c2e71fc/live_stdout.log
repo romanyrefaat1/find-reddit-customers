@@ -1,0 +1,189 @@
+Brain: Gemini (gemini-3.8-flash, fallback: Cloudflare Workers AI) | Retrieval: Gemini (gemini-embedding-001, fallback: @cf/qwen/qwen3-embedding-0.6b)
+
+Reading https://microlaunch.net ...
+
+Building & sharpening search plan...
+
+Product:  A platform for startups and makers to launch their tech products, get feedback, secure first sales, and distribute to thousands of makers.
+Buyer:    Indie hacker or solo founder who just built a new software product and needs to launch it to get their first users and sales.
+Looking for people in this situation: "I just finished building my SaaS app and I'm terrified nobody will notice it when I post on Product Hunt."
+Not counted: Enterprise software procurement managers; Local service business owners like plumbers and restaurants; People looking for open source code libraries to build their own apps; Consumer shoppers looking for discounts on everyday household goods
+Subreddits to try: r/SaaS, r/IndieHackers, r/entrepreneur, r/startups, r/SideProject, r/webdev, r/micropreneur, r/marketing, r/buildinpublic, r/EntrepreneurRideAlong, r/smallbusiness, r/GrowthHacking
+Directory discovery terms: launch, startup, indie, saas, product
+
+Checking & discovering active subreddits in the archive...
+  skip r/micropreneur (only 66 members)
+  r/SaaS (851,575 members): 115 posts collected
+  r/IndieHackers (202,972 members): 1 posts collected
+  r/entrepreneur (5,313,224 members): 63 posts collected
+  r/startups (2,154,906 members): 139 posts collected
+  r/SideProject (913,956 members): 62 posts collected
+  r/webdev (3,334,175 members): 59 posts collected
+  r/marketing (1,985,156 members): 25 posts collected
+  r/buildinpublic (133,648 members): 0 posts collected
+
+Embedding 449 posts + 5 intent anchors with gemini-embedding-001 (fallback: @cf/qwen/qwen3-embedding-0.6b) ...
+  [rate-limit] Gemini embeddings busy (~35s <= 60s); waiting 36s for gemini-embedding-2...
+  [fallback] Gemini embeddings exhausted -> switching to Cloudflare @cf/qwen/qwen3-embedding-0.6b...
+  [error] Embedding failed across both Gemini and Cloudflare. Stopping embedding-dependent screening.
+
+  [agent] Only 0 confirmed lead(s) found. Pivoting to fresh subreddits and a sharper angle...
+
+Checking & discovering active subreddits in the archive...
+  skip r/Solo_Founders (not found)
+  skip r/SaaS_Growth (not found)
+  skip r/Product_Management (only 2,795 members)
+  skip r/freelance_forbeginners (not found)
+  r/microsaas (226,365 members): 104 posts collected
+  r/Bootstrapped: 0 posts collected
+  r/smallbusiness (2,570,808 members): 140 posts collected
+  r/digital_marketing (383,923 members): 78 posts collected
+  r/GrowthHacking (163,028 members): 172 posts collected
+  r/programmaticSEO: 0 posts collected
+  r/AppBusiness: 166 posts collected
+  r/indiebiz (43,696 members): 157 posts collected
+
+Embedding 807 posts + 5 intent anchors with gemini-embedding-001 (fallback: @cf/qwen/qwen3-embedding-0.6b) ...
+  [rate-limit] Gemini embeddings busy (~45s <= 60s); waiting 46s for gemini-embedding-2...
+  [fallback] Gemini embeddings exhausted -> switching to Cloudflare @cf/qwen/qwen3-embedding-0.6b...
+
+Pass 1 (pivot): screening top 100 semantic matches (primary: gemini-3.5-flash-lite) ...
+
+  1/100
+  2/100
+  3/100
+  4/100
+  5/100
+  6/100
+  7/100
+  8/100
+  9/100
+  10/100
+  11/100
+  12/100
+  13/100
+  14/100
+  15/100
+  16/100
+  17/100
+  18/100
+  19/100
+  20/100
+  21/100
+  22/100
+  23/100
+  24/100
+  25/100
+  26/100
+  27/100
+  28/100
+  29/100
+  30/100
+  31/100
+  32/100
+  33/100
+  34/100
+  35/100
+  36/100
+  37/100
+  38/100
+  39/100
+  40/100
+  41/100
+  42/100
+  43/100
+  44/100
+  45/100
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  [warning] Pass 1 stopped early because AI providers/budget were unavailable.
+
+  14 describe your specific situation
+Pass 2 (pivot): strict check of 14 posts (primary: gemini-3.8-flash) ...
+
+  1/14
+  2/14
+  3/14
+  4/14
+  5/14
+  6/14
+  7/14
+  8/14
+  9/14
+  10/14
+  11/14
+  12/14
+  13/14
+  14/14
+
+================================================================
+Scanned 2300 recent posts in 16 subreddits (r/SaaS, r/IndieHackers, r/entrepreneur, r/startups, r/SideProject, r/webdev, r/marketing, r/buildinpublic, r/microsaas, r/Bootstrapped, r/smallbusiness, r/digital_marketing, r/GrowthHacking, r/programmaticSEO, r/AppBusiness, r/indiebiz)
+  -> 1281 valid posts  (25 skipped as sensitive)
+  -> 100 semantic shortlist  -> 14 describe your specific situation
+  -> 7 confirmed buyers  (0 dropped: quote not found in the post)
+  -> LEAD TIER: HIGH — 7 confirmed buyers (6 scoring 8+/10) — strong active Reddit demand.
+================================================================
+
+[9/10 | sim 0.64] r/AppBusiness  2026-11-30  u/MiserableGap9476  (asking_for_help)
+  I can build an app. I have no idea how to get users.
+  who: A developer who cannot find users.
+  quote: "I can build an app. I have no idea how to get users."
+  angle: Acknowledge the common developer struggle of building versus marketing, and suggest a structured, automated distribution approach to save time.
+  https://www.reddit.com/comments/1y9ad6g/
+
+[8/10 | sim 0.67] r/AppBusiness  2026-11-30  u/RhythmSeekr  (asking_for_help)
+  Ideas
+  who: App developer looking for promotion strategies
+  quote: "What are you guys using to promote your app?"
+  angle: Share a few genuine, actionable promotion channels first, then gently mention how automated directories can save time on the tedious manual submission grind.
+  https://www.reddit.com/comments/1y9c51w/
+
+[8/10 | sim 0.66] r/AppBusiness  2026-12-01  u/SheepherderOwn6409  (asking_for_help)
+  Launched my first iOS app 2 weeks ago, stuck at 12 users. How do you actually get users? (I will not promote, genuinely looking for advice)
+  who: First-time iOS app developer stuck with low user acquisition
+  quote: "Launched my first iOS app 2 weeks ago, stuck at 12 users"
+  angle: Acknowledge the struggle of early traction on iOS and suggest automating the directory/community submission process to save time.
+  https://www.reddit.com/comments/1ya0nnb/
+
+[8/10 | sim 0.62] r/AppBusiness  2026-11-30  u/VankisBuilds  (asking_for_help)
+  How did you get your first paying customers for your app?
+  who: Software engineer who launched an iPhone app
+  quote: "getting people to discover the app and pay for it has been the part I’ve struggled with most"
+  angle: Share practical organic distribution channels and directories that helped you get early traction, then softly mention how automation can save time.
+  https://www.reddit.com/comments/1y90cem/
+
+[8/10 | sim 0.62] r/AppBusiness  2026-12-01  u/No_News_4342  (asking_for_help)
+  Fellow developers in the kids education space — a genuine question.
+  who: Developer in the kids education space
+  quote: "my own apps are barely getting discovered"
+  angle: Acknowledge how brutal discovery is in crowded niches like kids ed, and casually mention that automating initial distribution to dozens of directories can save weeks of manual grinding.
+  https://www.reddit.com/comments/1ya6nyf/
+
+[8/10 | sim 0.60] r/AppBusiness  2026-11-30  u/Interesting_Duck_881  (asking_for_help)
+  Trial conversion is great (5 for 5 so far) but only getting ~10 downloads a day. Where do I go from here with $0 ad budget?
+  who: First-time iOS app developer with zero ad budget
+  quote: "My problem is just getting eyeballs on it without spending money on ads."
+  angle: Suggest focusing on niche photography and watch collector communities online, and mention how automated directory submissions can help jumpstart visibility.
+  https://www.reddit.com/comments/1y9h4k8/
+
+[7/10 | sim 0.59] r/AppBusiness  2026-12-03  u/National_Subject_165  (asking_for_help)
+  What's actually working for app marketing these days?
+  who: App developer looking for marketing strategies
+  quote: "What's actually working for app marketing these days?"
+  angle: Share a brief breakdown of automated directory submission as an effective, time-saving strategy for early traction.
+  https://www.reddit.com/comments/1ybubky/
+
+Where they came from: r/AppBusiness (7)
+
+----------------------------------------------------------------
+AI Telemetry Summary (local estimates; check dash.cloudflare.com for account totals):
+  Gemini requests: 63 | Cloudflare requests: 34
+  Requests per stage: {'plan': 1, 'embeddings': 35, 'pivot': 1, 'pass1': 46, 'pass2': 14}
+  Actual models used: cloudflare:@cf/qwen/qwen3-embedding-0.6b, gemini:gemini-3.1-flash-lite, gemini:gemini-3.5-flash-lite
+  Tokens (in/out): 204431 / 3491
+  Estimated Cloudflare neurons: 178.59 | Remaining local daily budget: 3821.41
+  Fell back to Cloudflare: True | Interrupted by quota: False
+----------------------------------------------------------------
+Saved /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23c2e71fc/results.csv, /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23c2e71fc/results.md, and /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23c2e71fc/log.md
+
+The count only covers the subreddits above, so it's a lower bound. Open the top links and check them by hand before you send anyone a number.

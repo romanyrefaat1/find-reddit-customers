@@ -1,0 +1,85 @@
+Brain: Gemini (gemini-3.8-flash, fallback: Cloudflare Workers AI) | Retrieval: Gemini (gemini-embedding-001, fallback: @cf/qwen/qwen3-embedding-0.6b)
+
+Reading https://tsstboxes.com ...
+
+Building & sharpening search plan...
+
+Product:  Model-specific rigid cargo storage boxes for ATVs and UTVs that mount into factory rack holes without tools.
+Buyer:    An off-road enthusiast who rides rough trails and is frustrated with universal cargo boxes shifting, rattling, or sticking out past their machine's fenders.
+Looking for people in this situation: "My universal ATV cargo box keeps sliding around and rattling loose on rough trails no matter how many U-bolts and straps I use."
+Not counted: Someone looking for soft saddlebags or fabric gear bags; People who want cheap universal plastic bins from a local hardware store; Riders who do not use racks on their machines; Someone searching for engine parts or performance upgrades
+Subreddits to try: r/ATV, r/UTV, r/PolarisRZR, r/CanAm, r/CFMOTO, r/RZR, r/Offroad, r/AWD, r/Dirtbikes, r/SideBySide, r/PowerSports, r/Overland
+Directory discovery terms: atv, utv, polaris, canam, offroad
+
+Checking & discovering active subreddits in the archive...
+  skip r/PolarisRZR (not found)
+  skip r/CanAm (not found)
+  skip r/AWD (only 76 members)
+  r/ATV: 0 posts collected
+  r/UTV (17,768 members): 0 posts collected
+  r/CFMOTO (22,023 members): 184 posts collected
+  r/RZR (9,567 members): 0 posts collected
+  r/Offroad (78,405 members): 123 posts collected
+  r/Dirtbikes (160,592 members): 176 posts collected
+  r/SideBySide: 0 posts collected
+  r/PowerSports: 0 posts collected
+
+Embedding 476 posts + 5 intent anchors with gemini-embedding-001 (fallback: @cf/qwen/qwen3-embedding-0.6b) ...
+  [rate-limit] Gemini gemini-embedding-001 busy at post 195/476 (~35s <= 60s); waiting 36s to resume...
+  [partial-preserve] Gemini gemini-embedding-001 embedded 195/476 posts before rate_limit. Resuming remaining 281 posts on Cloudflare @cf/qwen/qwen3-embedding-0.6b...
+
+Pass 1: screening 100 semantic matches in 10 batch(es) (10/batch, concurrency=2, primary: gemini-3.5-flash-lite) ...
+
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 1/10
+  batch 2/10
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 3/10
+  batch 4/10
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 5/10
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 6/10
+  batch 7/10
+  batch 8/10
+  batch 9/10
+  batch 10/10
+  [warning] Pass 1 encountered provider/budget errors on one or more batches.
+
+  0 plausibly match your specific situation
+Pass 2: strict individual check of 0 posts (primary: gemini-3.8-flash) ...
+
+
+  [agent] Skipping automatic pivot because screening failed or hit quota limits.
+
+================================================================
+Scanned 600 recent posts in 8 subreddits (r/ATV, r/UTV, r/CFMOTO, r/RZR, r/Offroad, r/Dirtbikes, r/SideBySide, r/PowerSports)
+  -> 483 valid posts  (7 skipped as sensitive)
+  -> 100 semantic shortlist  -> 0 describe your specific situation
+  -> 0 confirmed buyers  (0 dropped: quote not found in the post)
+  -> LEAD TIER: NONE — 0 confirmed buyers found in the scanned subreddits.
+================================================================
+
+VERDICT: no explicit demand found in the last 30 days in these subreddits.
+Try other subreddits (--subs a,b or r/name in the line) or sharpen the audience description.
+
+----------------------------------------------------------------
+AI Telemetry Summary (local estimates; check dash.cloudflare.com for account totals):
+  Gemini HTTP requests: 49 | Cloudflare HTTP requests: 15
+  Requests per stage: {'plan': 10, 'embeddings': 16, 'pass1': 38}
+  Actual models used: cloudflare:@cf/qwen/qwen3-embedding-0.6b, gemini:gemini-3.5-flash-lite, gemini:gemini-embedding-001
+  Tokens (in/out): 57529 / 1543
+  Estimated Cloudflare neurons: 157.04 | Remaining local daily budget: 3553.86
+  Fell back to Cloudflare: True | Interrupted by quota: False
+----------------------------------------------------------------
+Saved /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23c474280/results.csv, /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23c474280/results.md, and /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23c474280/log.md
+
+The count only covers the subreddits above, so it's a lower bound. Open the top links and check them by hand before you send anyone a number.
