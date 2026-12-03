@@ -121,7 +121,7 @@ DEFAULT_CF_DAILY_NEURON_BUDGET = 4000
 CF_USAGE_FILE = Path(__file__).resolve().parent / ".cloudflare_usage.json"
 
 # Pass 1 permanent batching & concurrency configuration
-PASS1_BATCH_SIZE = 5
+PASS1_BATCH_SIZE = 10
 PASS1_CONCURRENCY = 2
 
 ARCTIC = "https://arctic-shift.photon-reddit.com/api"

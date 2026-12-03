@@ -1,0 +1,135 @@
+Brain: Gemini (gemini-3.8-flash, fallback: Cloudflare Workers AI) | Retrieval: Gemini (gemini-embedding-001, fallback: @cf/qwen/qwen3-embedding-0.6b)
+
+Reading https://expandi.io ...
+
+Building & sharpening search plan...
+
+Product:  An all-in-one sales automation platform that combines LinkedIn outreach and cold email into a single, unified workflow to help teams book more meetings.
+Buyer:    Sales Development Representative (SDR) or Agency Founder struggling to manage fragmented outreach channels and manual lead follow-ups.
+Looking for people in this situation: "My team is wasting hours manually switching between LinkedIn and email tools, and we keep double-messaging the same prospects because our data isn't synced in one place."
+Not counted: B2C e-commerce store owners; Local brick-and-mortar business owners; Freelance graphic designers; Software engineers building internal tools
+Subreddits to try: r/sales, r/salesdevelopment, r/coldemail, r/leadgeneration, r/marketing, r/startups, r/entrepreneur, r/saas, r/growthhacking, r/b2bmarketing, r/agency, r/outbound
+Directory discovery terms: outreach, prospecting, automation, leadgen, coldemail
+
+Checking & discovering active subreddits in the archive...
+  skip r/coldemail (not found)
+  r/sales (615,374 members): 41 posts collected
+  r/salesdevelopment (27,033 members): 0 posts collected
+  r/leadgeneration (72,735 members): 47 posts collected
+  r/marketing (1,985,156 members): 69 posts collected
+  r/startups (2,154,906 members): 139 posts collected
+  r/entrepreneur (5,313,224 members): 61 posts collected
+  r/saas (851,575 members): 116 posts collected
+  r/growthhacking (163,028 members): 172 posts collected
+
+Embedding 633 posts + 5 intent anchors with gemini-embedding-001 (fallback: @cf/qwen/qwen3-embedding-0.6b) ...
+  [fallback] Gemini embeddings unavailable (rate_limit) -> switching to Cloudflare @cf/qwen/qwen3-embedding-0.6b...
+
+Pass 1: screening 100 semantic matches in 10 batch(es) (10/batch, concurrency=2, primary: gemini-3.5-flash-lite) ...
+
+  batch 1/10
+  batch 2/10
+  batch 3/10
+  batch 4/10
+  batch 5/10
+  batch 6/10
+  batch 7/10
+  batch 8/10
+  batch 9/10
+  batch 10/10
+  49 plausibly match your specific situation
+Pass 2: strict individual check of 49 posts (primary: gemini-3.8-flash) ...
+
+  1/49
+  2/49
+  3/49
+  4/49
+  5/49
+  6/49
+  7/49
+  8/49
+  9/49
+  10/49
+  11/49
+  12/49
+  13/49
+  14/49
+  15/49
+  16/49
+  17/49
+  18/49
+  19/49
+  20/49
+  21/49
+  22/49
+  23/49
+  24/49
+  25/49
+  26/49
+  27/49
+  28/49
+  29/49
+  30/49
+  31/49
+  32/49
+  33/49
+  34/49
+  35/49
+  36/49
+  37/49
+  38/49
+  39/49
+  40/49
+  41/49
+  42/49
+  43/49
+  44/49
+  45/49
+  46/49
+  47/49
+  48/49
+  49/49
+
+================================================================
+Scanned 1312 recent posts in 8 subreddits (r/sales, r/salesdevelopment, r/leadgeneration, r/marketing, r/startups, r/entrepreneur, r/saas, r/growthhacking)
+  -> 645 valid posts  (12 skipped as sensitive)
+  -> 100 semantic shortlist  -> 49 describe your specific situation
+  -> 3 confirmed buyers  (0 dropped: quote not found in the post)
+  -> LEAD TIER: MEDIUM — 3 confirmed buyers (2 scoring 8+/10) — real but moderate Reddit demand.
+================================================================
+
+[9/10 | sim 0.58] r/GrowthHacking  2026-11-19  u/RochestieRouzet22  (comparing_tools)
+  What’s the cheapest stack that runs LinkedIn and cold email together right now?
+  who: Founder of a 2-person B2B company doing outbound sales
+  quote: "Missed a warm LinkedIn reply for 4 days because I only checked Gmail"
+  angle: Acknowledge the pain of inflated tool stacks for tiny teams and offer your unified LinkedIn and cold email platform as a cost-effective, all-in-one alternative.
+  https://www.reddit.com/comments/1y0fhpq/
+
+[8/10 | sim 0.53] r/SaaS  2026-12-03  u/kind_sir_007  (complaining)
+  Botdog: Generating reach is not the same as generating business
+  who: A user who previously used a LinkedIn outreach automation tool.
+  quote: "generating reach is not the same as generating business"
+  angle: Acknowledge their frustration with vanity metrics and offer a trial focused on your platform's ability to sync data and drive actual meetings rather than just activity.
+  https://www.reddit.com/comments/1ybtnpt/
+
+[7/10 | sim 0.51] r/GrowthHacking  2026-11-17  u/Recent-Notice9304  (complaining)
+  Update: I offered to help founders with marketing. 125 DMs and 6 months later, we picked 2 startups. There were side quests.
+  who: Agency founder managing multiple startups
+  quote: "I tracked products, founder feedback, emails, LinkedIn profiles, and follow-ups in Excel."
+  angle: Acknowledge the pain of managing outreach data in Excel and casually suggest streamlining LinkedIn and email workflows into one place.
+  https://www.reddit.com/comments/1xydtq1/
+
+Where they came from: r/GrowthHacking (2), r/SaaS (1)
+
+----------------------------------------------------------------
+AI Telemetry Summary (local estimates; check dash.cloudflare.com for account totals):
+  Gemini HTTP requests: 82 | Cloudflare HTTP requests: 20
+  Requests per stage: {'plan': 5, 'embeddings': 24, 'pass1': 10, 'pass2': 63}
+  Actual models used: cloudflare:@cf/qwen/qwen3-embedding-0.6b, gemini:gemini-3.1-flash-lite, gemini:gemini-3.5-flash-lite
+  Tokens (in/out): 191432 / 9626
+  Estimated Cloudflare neurons: 116.49 | Remaining local daily budget: 2507.2
+  Fell back to Cloudflare: True | Interrupted by quota: False
+----------------------------------------------------------------
+Saved /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23df5610a/results.csv, /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23df5610a/results.md, and /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23df5610a/log.md
+
+The count only covers the subreddits above, so it's a lower bound. Open the top links and check them by hand before you send anyone a number.

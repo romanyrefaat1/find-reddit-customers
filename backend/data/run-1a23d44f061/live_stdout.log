@@ -1,0 +1,109 @@
+Brain: Gemini (gemini-3.8-flash, fallback: Cloudflare Workers AI) | Retrieval: Gemini (gemini-embedding-001, fallback: @cf/qwen/qwen3-embedding-0.6b)
+
+Reading https://themooncards.com ...
+
+Building & sharpening search plan...
+
+Product:  THE MOON is an AI-powered interactive tarot reading platform that offers personalized reflections and guidance for personal growth, relationships, and career decisions.
+Buyer:    A spiritually curious adult going through a major career or relationship transition who wants a modern, affordable daily tarot tool for self-reflection.
+Looking for people in this situation: "I'm going through a really stressful career transition right now and feel totally stuck at a crossroads, but traditional tarot readers are too expensive and I don't always understand how to interpret complicated card spreads like the Celtic Cross myself. Can anyone recommend an intuitive digital tarot app that gives thoughtful, personalized interpretations rather than just generic canned horoscopes?"
+Not counted: Skeptics who believe tarot is entirely fraudulent and refuse to engage with divination tools; Professional tarot readers who prefer physical cards and their own intuition over AI interpretations; People looking for absolute, definitive predictions about future lottery numbers or stock prices; Users who only want free unlimited readings and are unwilling to create an account or subscribe
+Subreddits to try: r/tarot, r/TarotPractices, r/SecularTarot, r/divination, r/Mediums, r/SpiritualAwakening, r/witchcraft, r/pagan, r/Buddhism, r/Meditation, r/SelfHelp, r/DecidingToBeBetter
+Directory discovery terms: tarot, divination, spirituality, witchcraft, reflection
+
+Checking & discovering active subreddits in the archive...
+  r/tarot (648,980 members): 62 posts collected
+  r/TarotPractices (131,713 members): 135 posts collected
+  r/SecularTarot (40,639 members): 70 posts collected
+  r/divination (49,103 members): 100 posts collected
+  r/Mediums (145,580 members): 74 posts collected
+  r/SpiritualAwakening (98,925 members): 150 posts collected
+  r/witchcraft (725,534 members): 122 posts collected
+  r/pagan (266,621 members): 150 posts collected
+
+Embedding 790 posts + 5 intent anchors with gemini-embedding-001 (fallback: @cf/qwen/qwen3-embedding-0.6b) ...
+  [fallback] Gemini embeddings unavailable (rate_limit) -> switching to Cloudflare @cf/qwen/qwen3-embedding-0.6b...
+
+Pass 1: screening 100 semantic matches in 10 batch(es) (10/batch, concurrency=2, primary: gemini-3.5-flash-lite) ...
+
+  batch 1/10
+  batch 2/10
+  batch 3/10
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 4/10
+  batch 5/10
+  batch 6/10
+  batch 7/10
+  batch 8/10
+  batch 9/10
+  batch 10/10
+  [warning] Pass 1 encountered provider/budget errors on one or more batches.
+
+  18 plausibly match your specific situation
+Pass 2: strict individual check of 18 posts (primary: gemini-3.8-flash) ...
+
+  1/18
+  2/18
+  3/18
+  4/18
+  5/18
+  6/18
+  7/18
+  8/18
+  9/18
+  10/18
+  11/18
+  12/18
+  13/18
+  14/18
+  15/18
+  16/18
+  17/18
+  18/18
+
+  [agent] Skipping automatic pivot because screening failed or hit quota limits.
+
+================================================================
+Scanned 1468 recent posts in 8 subreddits (r/tarot, r/TarotPractices, r/SecularTarot, r/divination, r/Mediums, r/SpiritualAwakening, r/witchcraft, r/pagan)
+  -> 863 valid posts  (73 skipped as sensitive)
+  -> 100 semantic shortlist  -> 18 describe your specific situation
+  -> 3 confirmed buyers  (0 dropped: quote not found in the post)
+  -> LEAD TIER: MEDIUM — 3 confirmed buyers (1 scoring 8+/10) — real but moderate Reddit demand.
+================================================================
+
+[8/10 | sim 0.56] r/tarot  2026-12-01  u/daxofdeath  (asking_for_help)
+  question about daily readings
+  who: Tarot practitioner experiencing a plateau with daily readings
+  quote: "starting to feel like a fortune cookie. like a little...trite? just like too general"
+  angle: Acknowledge the plateau of daily single or three-card pulls, and suggest how an AI-powered platform can help synthesize multiple contexts to deliver more nuanced, actionable insights.
+  https://www.reddit.com/comments/1ya06uj/
+
+[7/10 | sim 0.65] r/Tarotpractices  2026-11-30  u/EducationalCase8595  (asking_for_help)
+  Need help with my relationship
+  who: An adult experiencing relationship trouble and unsatisfied with astrology apps
+  quote: "astrology apps but I was not satisfied with their answers"
+  angle: Acknowledge the frustration with generic astrology apps and suggest trying an intuitive AI tarot tool that provides personalized interpretations for relationship questions.
+  https://www.reddit.com/comments/1y9gebh/
+
+[7/10 | sim 0.60] r/SecularTarot  2026-11-04  u/Jellyfish-961  (asking_for_help)
+  October Scorpio and I feel driven to connect with my spiritual depth and seeking advice~
+  who: A spiritually curious Scorpio seeking to deepen their intuition.
+  quote: "seek advice to tap into my intuition and understand it"
+  angle: Acknowledge their Scorpio birthday transition and suggest exploring AI-powered reflective tarot as a low-pressure tool to help unpack intuition without relying on complex traditional spreads.
+  https://www.reddit.com/comments/1xnwe8s/
+
+Where they came from: r/tarot (1), r/Tarotpractices (1), r/SecularTarot (1)
+
+----------------------------------------------------------------
+AI Telemetry Summary (local estimates; check dash.cloudflare.com for account totals):
+  Gemini HTTP requests: 71 | Cloudflare HTTP requests: 26
+  Requests per stage: {'plan': 10, 'embeddings': 29, 'pass1': 22, 'pass2': 36}
+  Actual models used: cloudflare:@cf/qwen/qwen3-embedding-0.6b, gemini:gemini-3.5-flash-lite
+  Tokens (in/out): 158125 / 4871
+  Estimated Cloudflare neurons: 131.18 | Remaining local daily budget: 2819.26
+  Fell back to Cloudflare: True | Interrupted by quota: False
+----------------------------------------------------------------
+Saved /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23d44f061/results.csv, /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23d44f061/results.md, and /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23d44f061/log.md
+
+The count only covers the subreddits above, so it's a lower bound. Open the top links and check them by hand before you send anyone a number.

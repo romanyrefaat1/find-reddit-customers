@@ -1,0 +1,96 @@
+Brain: Gemini (gemini-3.8-flash, fallback: Cloudflare Workers AI) | Retrieval: Gemini (gemini-embedding-001, fallback: @cf/qwen/qwen3-embedding-0.6b)
+
+Reading https://romani.vercel.app ...
+
+Building & sharpening search plan...
+
+Product:  Full-stack development services specializing in building web applications, SaaS products, dashboards, and MVPs using React, Next.js, and Supabase.
+Buyer:    A non-technical startup founder or business owner who has a validated product idea and needs a reliable full-stack developer to build and launch their web application or MVP.
+Looking for people in this situation: "I have wireframes and user flows ready for my SaaS app, but I'm non-technical and struggling to find a reliable freelance full-stack developer who can actually build the frontend, backend, and database without disappearing mid-project."
+Not counted: Enterprise companies looking for a large dedicated engineering agency with dozens of developers; Junior programmers looking for someone to mentor them in React and Next.js; Open-source contributors looking for unpaid collaboration partners; Students looking for someone to code their computer science homework assignments
+Subreddits to try: r/SaaS, r/startups, r/Entrepreneur, r/indiehackers, r/webdev, r/freelance, r/reactjs, r/nextjs, r/smallbusiness, r/cofounder, r/AppIdeas, r/buildinpublic
+Directory discovery terms: saas, startups, freelance, webdev, entrepreneur
+
+Checking & discovering active subreddits in the archive...
+  r/SaaS (851,575 members): 119 posts collected
+  r/startups (2,154,906 members): 137 posts collected
+  r/Entrepreneur (5,313,224 members): 61 posts collected
+  r/indiehackers (202,972 members): 3 posts collected
+  r/webdev (3,334,175 members): 59 posts collected
+  r/freelance (708,277 members): 5 posts collected
+  r/reactjs (517,184 members): 150 posts collected
+  r/nextjs (177,659 members): 90 posts collected
+
+Embedding 609 posts + 5 intent anchors with gemini-embedding-001 (fallback: @cf/qwen/qwen3-embedding-0.6b) ...
+  [fallback] Gemini embeddings unavailable (rate_limit) -> switching to Cloudflare @cf/qwen/qwen3-embedding-0.6b...
+
+Pass 1: screening 100 semantic matches in 10 batch(es) (10/batch, concurrency=2, primary: gemini-3.5-flash-lite) ...
+
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 1/10
+  batch 2/10
+  batch 3/10
+  batch 4/10
+  batch 5/10
+  batch 6/10
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 7/10
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 8/10
+  batch 9/10
+  batch 10/10
+  [warning] Pass 1 encountered provider/budget errors on one or more batches.
+
+  8 plausibly match your specific situation
+Pass 2: strict individual check of 8 posts (primary: gemini-3.8-flash) ...
+
+  1/8
+  2/8
+  3/8
+  4/8
+  5/8
+  6/8
+  7/8
+  8/8
+
+  [agent] Skipping automatic pivot because screening failed or hit quota limits.
+
+================================================================
+Scanned 1524 recent posts in 8 subreddits (r/SaaS, r/startups, r/Entrepreneur, r/indiehackers, r/webdev, r/freelance, r/reactjs, r/nextjs)
+  -> 624 valid posts  (15 skipped as sensitive)
+  -> 100 semantic shortlist  -> 8 describe your specific situation
+  -> 2 confirmed buyers  (0 dropped: quote not found in the post)
+  -> LEAD TIER: MEDIUM — 2 confirmed buyers (2 scoring 8+/10) — real but moderate Reddit demand.
+================================================================
+
+[9/10 | sim 0.63] r/startups  2026-11-28  u/Hsrah1  (asking_for_help)
+  How difficult was it to find your technical co-founder? "I will not promote"
+  who: Non-technical founder struggling with freelance developers
+  quote: "freelancer route on Upwork, Fiverr (linkedin too) and honestly, it stalled out before launch"
+  angle: Acknowledge the nightmare of developers rewriting previous code and offer a transparent, fixed-scope approach using React/Next.js to get v1 across the finish line without starting from scratch.
+  https://www.reddit.com/comments/1y7h98y/
+
+[8/10 | sim 0.56] r/Entrepreneur  2026-11-19  u/vezaynk  (asking_for_help)
+  Where do you hire technical people? SWE/DS/ML
+  who: Non-technical founder looking to hire custom software developers.
+  quote: "So ultimately, if I want to hire pre-vetted devs, where do I go?"
+  angle: Acknowledge the frustration with Upwork and Toptal, and briefly offer a direct, reliability-focused freelance dev option.
+  https://www.reddit.com/comments/1y00txb/
+
+Where they came from: r/startups (1), r/Entrepreneur (1)
+
+----------------------------------------------------------------
+AI Telemetry Summary (local estimates; check dash.cloudflare.com for account totals):
+  Gemini HTTP requests: 50 | Cloudflare HTTP requests: 23
+  Requests per stage: {'plan': 10, 'embeddings': 24, 'pass1': 25, 'pass2': 14}
+  Actual models used: cloudflare:@cf/qwen/qwen3-embedding-0.6b, gemini:gemini-3.1-flash-lite, gemini:gemini-3.5-flash-lite
+  Tokens (in/out): 163787 / 3615
+  Estimated Cloudflare neurons: 194.07 | Remaining local daily budget: 2448.03
+  Fell back to Cloudflare: True | Interrupted by quota: False
+----------------------------------------------------------------
+Saved /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23d4b8d76/results.csv, /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23d4b8d76/results.md, and /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23d4b8d76/log.md
+
+The count only covers the subreddits above, so it's a lower bound. Open the top links and check them by hand before you send anyone a number.

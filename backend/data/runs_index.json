@@ -1,20 +1,20 @@
 [
   {
-    "id": "run-1a23d0ac5a0",
-    "websiteUrl": "https://closebyleads.com",
-    "targetAudience": "CloseBy Leads is a B2B lead-generation service that finds potential customers for businesses in their target US city.\\\nFor $9.99, customers receive 10+ qualified leads with company details, decision-makers, contact information, and reasons they're a good fit.\\\nIt also provides personalized outreach messages so customers know who to contact, why, and what to say.",
+    "id": "run-1a23e01f90d",
+    "websiteUrl": "https://expandi.io",
+    "targetAudience": "Expandi is designed for sales teams, lead generation agencies, and founders who rely on LinkedIn and cold email to generate leads and book meetings.\n\nIt's particularly suited for teams managing multiple sales reps or client accounts that need to automate outreach, coordinate campaigns, track buyer signals, and manage conversations across both channels.\n\nIdeal for B2B businesses, sales agencies, SDR teams, and GTM teams looking to scale outbound without losing visibility or control.",
     "pricingTier": "private",
     "showcaseConsentGranted": false,
-    "status": "running",
-    "createdAt": "2026-12-03T17:54:05.856146+00:00",
-    "updatedAt": "2026-12-03T17:56:59.635762+00:00",
-    "completedAt": null,
-    "prospectsCount": null,
-    "aTierCount": null,
-    "averageScore": null,
+    "status": "completed",
+    "createdAt": "2026-12-03T22:24:06.413211+00:00",
+    "updatedAt": "2026-12-03T22:29:05.836668+00:00",
+    "completedAt": "2026-12-03T22:29:05.836654+00:00",
+    "prospectsCount": 3,
+    "aTierCount": 1,
+    "averageScore": 8.33,
     "errorMessage": null,
     "isDemo": false,
-    "currentStageIndex": 3,
+    "currentStageIndex": 6,
     "stages": [
       {
         "id": "understand_website",
@@ -38,39 +38,39 @@
         "id": "evaluate_opportunities",
         "label": "Evaluating candidate opportunities",
         "description": "Reviewing excerpts, intent signals, and validation flags.",
-        "status": "active"
+        "status": "completed"
       },
       {
         "id": "rank_prospects",
         "label": "Ranking potential customers",
         "description": "Applying semantic similarity and buyer scoring.",
-        "status": "pending"
+        "status": "completed"
       },
       {
         "id": "prepare_deliverables",
         "label": "Preparing the final deliverables",
         "description": "Compiling results.csv, results.md, and log.md.",
-        "status": "pending"
+        "status": "completed"
       }
     ],
     "notes": null
   },
   {
-    "id": "run-1a23cfc8bb0",
-    "websiteUrl": "https://kri.rocks",
-    "targetAudience": "**Who it's for:** Independent beauty and appointment-based professionals (barbers, nail and brow artists, lash studios, massage therapists, small salons, tattoo and piercing studios) who currently take bookings through DMs.\n\n**Their pain:** They lose time answering repeated \"is Friday free?\" and \"how much is\u2026?\" messages, and want their own branded booking website instead of a marketplace listing that takes a cut or controls the client relationship.\n\n**Profile:** Solo operators and small teams (1+ specialists) who want something simple and phone-friendly, set up in about 10 minutes, at a flat monthly price (from \u20ac15) with no commission, including people switching from another booking service.",
+    "id": "run-1a23df5610a",
+    "websiteUrl": "https://expandi.io",
+    "targetAudience": "a sales automation tool for agencies, founders and sales teams who need to do LinkedIn outreach and cold email outreach at scale",
     "pricingTier": "private",
     "showcaseConsentGranted": false,
-    "status": "running",
-    "createdAt": "2026-12-03T17:38:33.520435+00:00",
-    "updatedAt": "2026-12-03T17:39:54.008259+00:00",
-    "completedAt": null,
-    "prospectsCount": null,
-    "aTierCount": null,
-    "averageScore": null,
+    "status": "completed",
+    "createdAt": "2026-12-03T22:10:21.066024+00:00",
+    "updatedAt": "2026-12-03T22:15:05.490919+00:00",
+    "completedAt": "2026-12-03T22:15:05.490890+00:00",
+    "prospectsCount": 3,
+    "aTierCount": 1,
+    "averageScore": 8.0,
     "errorMessage": null,
     "isDemo": false,
-    "currentStageIndex": 2,
+    "currentStageIndex": 6,
     "stages": [
       {
         "id": "understand_website",
@@ -88,38 +88,150 @@
         "id": "discover_conversations",
         "label": "Discovering relevant Reddit conversations",
         "description": "Searching relevant subreddits for active problem discussions.",
-        "status": "active"
+        "status": "completed"
       },
       {
         "id": "evaluate_opportunities",
         "label": "Evaluating candidate opportunities",
         "description": "Reviewing excerpts, intent signals, and validation flags.",
-        "status": "pending"
+        "status": "completed"
       },
       {
         "id": "rank_prospects",
         "label": "Ranking potential customers",
         "description": "Applying semantic similarity and buyer scoring.",
-        "status": "pending"
+        "status": "completed"
       },
       {
         "id": "prepare_deliverables",
         "label": "Preparing the final deliverables",
         "description": "Compiling results.csv, results.md, and log.md.",
-        "status": "pending"
+        "status": "completed"
       }
     ],
     "notes": null
   },
   {
-    "id": "run-1a23cfaf903",
-    "websiteUrl": "https://kri.rocks",
-    "targetAudience": "a website plus online booking for barbers, nail techs and small beauty studios. Clients can only book slots when someone on the team is free, and there is no commission.",
+    "id": "run-1a23d4b8d76",
+    "websiteUrl": "https://romani.vercel.app",
+    "targetAudience": "Romani is a full-stack web developer focused on turning ideas into functional, polished digital products.\\\nHe builds web applications, SaaS platforms, dashboards, and landing pages using React, Next.js, TypeScript, and Supabase.\\\nHis projects include Missiono, a mission and expense management platform, and Floopr, an AI-powered feedback tool.\\\nHe combines product thinking, engineering, and UI/UX to take ideas from concept to deployment.",
+    "pricingTier": "private",
+    "showcaseConsentGranted": false,
+    "status": "completed",
+    "createdAt": "2026-12-03T19:04:51.318977+00:00",
+    "updatedAt": "2026-12-03T19:15:05.582946+00:00",
+    "completedAt": "2026-12-03T19:15:05.582927+00:00",
+    "prospectsCount": 2,
+    "aTierCount": 1,
+    "averageScore": 8.5,
+    "errorMessage": null,
+    "isDemo": false,
+    "currentStageIndex": 6,
+    "stages": [
+      {
+        "id": "understand_website",
+        "label": "Understanding the website",
+        "description": "Analyzing product positioning, features, and value proposition.",
+        "status": "completed"
+      },
+      {
+        "id": "identify_audience",
+        "label": "Identifying the target audience",
+        "description": "Extracting buyer pain points and high-intent search queries.",
+        "status": "completed"
+      },
+      {
+        "id": "discover_conversations",
+        "label": "Discovering relevant Reddit conversations",
+        "description": "Searching relevant subreddits for active problem discussions.",
+        "status": "completed"
+      },
+      {
+        "id": "evaluate_opportunities",
+        "label": "Evaluating candidate opportunities",
+        "description": "Reviewing excerpts, intent signals, and validation flags.",
+        "status": "completed"
+      },
+      {
+        "id": "rank_prospects",
+        "label": "Ranking potential customers",
+        "description": "Applying semantic similarity and buyer scoring.",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_deliverables",
+        "label": "Preparing the final deliverables",
+        "description": "Compiling results.csv, results.md, and log.md.",
+        "status": "completed"
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "run-1a23d4a0137",
+    "websiteUrl": "https://findredditcustomers.vercel.app",
+    "targetAudience": "FindRedditCustomers helps businesses find potential customers by discovering Reddit discussions where people express problems their products solve.\n\nIt researches recent conversations, analyzes their relevance, and ranks potential leads.\n\nEach lead comes with supporting evidence, context, and suggested outreach.\n\nWe're building it to help businesses turn Reddit conversations into real customer opportunities.",
+    "pricingTier": "private",
+    "showcaseConsentGranted": false,
+    "status": "completed",
+    "createdAt": "2026-12-03T19:03:09.879546+00:00",
+    "updatedAt": "2026-12-03T19:17:48.038579+00:00",
+    "completedAt": "2026-12-03T19:17:48.038545+00:00",
+    "prospectsCount": 19,
+    "aTierCount": 2,
+    "averageScore": 8.05,
+    "errorMessage": null,
+    "isDemo": false,
+    "currentStageIndex": 6,
+    "stages": [
+      {
+        "id": "understand_website",
+        "label": "Understanding the website",
+        "description": "Analyzing product positioning, features, and value proposition.",
+        "status": "completed"
+      },
+      {
+        "id": "identify_audience",
+        "label": "Identifying the target audience",
+        "description": "Extracting buyer pain points and high-intent search queries.",
+        "status": "completed"
+      },
+      {
+        "id": "discover_conversations",
+        "label": "Discovering relevant Reddit conversations",
+        "description": "Searching relevant subreddits for active problem discussions.",
+        "status": "completed"
+      },
+      {
+        "id": "evaluate_opportunities",
+        "label": "Evaluating candidate opportunities",
+        "description": "Reviewing excerpts, intent signals, and validation flags.",
+        "status": "completed"
+      },
+      {
+        "id": "rank_prospects",
+        "label": "Ranking potential customers",
+        "description": "Applying semantic similarity and buyer scoring.",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_deliverables",
+        "label": "Preparing the final deliverables",
+        "description": "Compiling results.csv, results.md, and log.md.",
+        "status": "completed"
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "run-1a23d47fc85",
+    "websiteUrl": "https://findredditcustomers.vercel.app",
+    "targetAudience": "FindRedditCustomers helps businesses find potential customers by discovering Reddit discussions where people express problems their products solve.\n\nUsers enter their website URL, and our AI analyzes their product, identifies its target audience, and searches Reddit for relevant conversations.\n\nIt provides real discussions, evidence of customer pain points, lead relevance scores, and suggested personalized outreach messages.\n\n**Target audience:** SaaS founders, indie hackers, startups, agencies, freelancers, and small businesses looking for potential customers without spending heavily on lead generation.",
     "pricingTier": "private",
     "showcaseConsentGranted": false,
     "status": "failed",
-    "createdAt": "2026-12-03T17:36:50.435167+00:00",
-    "updatedAt": "2026-12-03T17:37:29.600848+00:00",
+    "createdAt": "2026-12-03T19:00:57.605854+00:00",
+    "updatedAt": "2026-12-03T19:01:26.442286+00:00",
     "completedAt": null,
     "prospectsCount": null,
     "aTierCount": null,
@@ -168,169 +280,113 @@
     "notes": null
   },
   {
-    "id": "run-1a23cf80a88",
-    "websiteUrl": "https://kri.rocks",
-    "targetAudience": "a website plus online booking for barbers, nail techs and small beauty studios. Clients can only book slots when someone on the team is free, and there is no commission.",
+    "id": "run-1a23d46ed99",
+    "websiteUrl": "https://findredditcustomers.vercel.app",
+    "targetAudience": "FindRedditCustomers helps businesses discover people on Reddit who are experiencing problems their products solve.\nIt analyzes your website, understands your target audience, and searches relevant discussions from the past 30 days.\nIt identifies and ranks potential customers, providing evidence, context, and personalized outreach suggestions.\nTurn Reddit conversations into actionable customer acquisition opportunities without spending hours searching manually.",
     "pricingTier": "private",
     "showcaseConsentGranted": false,
-    "status": "failed",
-    "createdAt": "2026-12-03T17:33:38.312574+00:00",
-    "updatedAt": "2026-12-03T17:33:40.661712+00:00",
-    "completedAt": null,
-    "prospectsCount": null,
-    "aTierCount": null,
-    "averageScore": null,
-    "errorMessage": "Neither GEMINI_API_KEY nor Cloudflare credentials (CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID) are configured.",
+    "status": "completed",
+    "createdAt": "2026-12-03T18:59:48.249855+00:00",
+    "updatedAt": "2026-12-03T19:21:27.526810+00:00",
+    "completedAt": "2026-12-03T19:21:27.526791+00:00",
+    "prospectsCount": 10,
+    "aTierCount": 0,
+    "averageScore": 7.8,
+    "errorMessage": null,
     "isDemo": false,
-    "currentStageIndex": 0,
+    "currentStageIndex": 6,
     "stages": [
       {
         "id": "understand_website",
         "label": "Understanding the website",
         "description": "Analyzing product positioning, features, and value proposition.",
-        "status": "failed"
+        "status": "completed"
       },
       {
         "id": "identify_audience",
         "label": "Identifying the target audience",
         "description": "Extracting buyer pain points and high-intent search queries.",
-        "status": "pending"
+        "status": "completed"
       },
       {
         "id": "discover_conversations",
         "label": "Discovering relevant Reddit conversations",
         "description": "Searching relevant subreddits for active problem discussions.",
-        "status": "pending"
+        "status": "completed"
       },
       {
         "id": "evaluate_opportunities",
         "label": "Evaluating candidate opportunities",
         "description": "Reviewing excerpts, intent signals, and validation flags.",
-        "status": "pending"
+        "status": "completed"
       },
       {
         "id": "rank_prospects",
         "label": "Ranking potential customers",
         "description": "Applying semantic similarity and buyer scoring.",
-        "status": "pending"
+        "status": "completed"
       },
       {
         "id": "prepare_deliverables",
         "label": "Preparing the final deliverables",
         "description": "Compiling results.csv, results.md, and log.md.",
-        "status": "pending"
+        "status": "completed"
       }
     ],
     "notes": null
   },
   {
-    "id": "run-1a23cef6b16",
-    "websiteUrl": "https://kri.rocks",
-    "targetAudience": "a website plus online booking for barbers, nail techs and small beauty studios. Clients can only book slots when someone on the team is free, and there is no commission.",
+    "id": "run-1a23d44f061",
+    "websiteUrl": "https://themooncards.com",
+    "targetAudience": "THE MOON is an AI-powered tarot reading platform that combines traditional tarot symbolism with personalized AI interpretations.\\\nUsers can explore readings about love, career, daily guidance, and personal decisions.\\\nIt helps people gain new perspectives through accessible, reflective tarot readings.",
     "pricingTier": "private",
     "showcaseConsentGranted": false,
-    "status": "failed",
-    "createdAt": "2026-12-03T17:24:13.206350+00:00",
-    "updatedAt": "2026-12-03T17:24:13.400335+00:00",
-    "completedAt": null,
-    "prospectsCount": null,
-    "aTierCount": null,
-    "averageScore": null,
-    "errorMessage": "Neither GEMINI_API_KEY nor Cloudflare credentials (CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID) are configured.",
+    "status": "completed",
+    "createdAt": "2026-12-03T18:57:37.889270+00:00",
+    "updatedAt": "2026-12-03T19:05:58.255197+00:00",
+    "completedAt": "2026-12-03T19:05:58.255147+00:00",
+    "prospectsCount": 3,
+    "aTierCount": 0,
+    "averageScore": 7.33,
+    "errorMessage": null,
     "isDemo": false,
-    "currentStageIndex": 0,
+    "currentStageIndex": 6,
     "stages": [
       {
         "id": "understand_website",
         "label": "Understanding the website",
         "description": "Analyzing product positioning, features, and value proposition.",
-        "status": "failed"
+        "status": "completed"
       },
       {
         "id": "identify_audience",
         "label": "Identifying the target audience",
         "description": "Extracting buyer pain points and high-intent search queries.",
-        "status": "pending"
+        "status": "completed"
       },
       {
         "id": "discover_conversations",
         "label": "Discovering relevant Reddit conversations",
         "description": "Searching relevant subreddits for active problem discussions.",
-        "status": "pending"
+        "status": "completed"
       },
       {
         "id": "evaluate_opportunities",
         "label": "Evaluating candidate opportunities",
         "description": "Reviewing excerpts, intent signals, and validation flags.",
-        "status": "pending"
+        "status": "completed"
       },
       {
         "id": "rank_prospects",
         "label": "Ranking potential customers",
         "description": "Applying semantic similarity and buyer scoring.",
-        "status": "pending"
+        "status": "completed"
       },
       {
         "id": "prepare_deliverables",
         "label": "Preparing the final deliverables",
         "description": "Compiling results.csv, results.md, and log.md.",
-        "status": "pending"
-      }
-    ],
-    "notes": null
-  },
-  {
-    "id": "run-1a23cef04c5",
-    "websiteUrl": "https://kri.rocks",
-    "targetAudience": "a website plus online booking for barbers, nail techs and small beauty studios. Clients can only book slots when someone on the team is free, and there is no commission.",
-    "pricingTier": "private",
-    "showcaseConsentGranted": false,
-    "status": "failed",
-    "createdAt": "2026-12-03T17:23:47.013276+00:00",
-    "updatedAt": "2026-12-03T17:23:47.170662+00:00",
-    "completedAt": null,
-    "prospectsCount": null,
-    "aTierCount": null,
-    "averageScore": null,
-    "errorMessage": "Neither GEMINI_API_KEY nor Cloudflare credentials (CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID) are configured.",
-    "isDemo": false,
-    "currentStageIndex": 0,
-    "stages": [
-      {
-        "id": "understand_website",
-        "label": "Understanding the website",
-        "description": "Analyzing product positioning, features, and value proposition.",
-        "status": "failed"
-      },
-      {
-        "id": "identify_audience",
-        "label": "Identifying the target audience",
-        "description": "Extracting buyer pain points and high-intent search queries.",
-        "status": "pending"
-      },
-      {
-        "id": "discover_conversations",
-        "label": "Discovering relevant Reddit conversations",
-        "description": "Searching relevant subreddits for active problem discussions.",
-        "status": "pending"
-      },
-      {
-        "id": "evaluate_opportunities",
-        "label": "Evaluating candidate opportunities",
-        "description": "Reviewing excerpts, intent signals, and validation flags.",
-        "status": "pending"
-      },
-      {
-        "id": "rank_prospects",
-        "label": "Ranking potential customers",
-        "description": "Applying semantic similarity and buyer scoring.",
-        "status": "pending"
-      },
-      {
-        "id": "prepare_deliverables",
-        "label": "Preparing the final deliverables",
-        "description": "Compiling results.csv, results.md, and log.md.",
-        "status": "pending"
+        "status": "completed"
       }
     ],
     "notes": null

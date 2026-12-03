@@ -1,0 +1,123 @@
+Brain: Gemini (gemini-3.8-flash, fallback: Cloudflare Workers AI) | Retrieval: Gemini (gemini-embedding-001, fallback: @cf/qwen/qwen3-embedding-0.6b)
+
+Reading https://expandi.io ...
+
+Building & sharpening search plan...
+
+Product:  Expandi is an all-in-one sales automation platform that synchronizes LinkedIn and email outreach into a single, unified workflow to help teams scale lead generation and book more meetings.
+Buyer:    B2B Sales Manager or Agency Owner struggling to manage fragmented outreach across multiple LinkedIn accounts and email inboxes for their team or clients.
+Looking for people in this situation: "My team is manually tracking LinkedIn connection requests and cold emails in separate spreadsheets, and we keep double-messaging the same prospects or losing track of who replied where."
+Not counted: B2C e-commerce store owners focusing on paid social ads; Solo freelancers who only use inbound marketing or referrals; Enterprise companies with massive, custom-built proprietary CRM systems; Content creators looking for social media scheduling tools
+Subreddits to try: r/sales, r/salesforce, r/hubspot, r/marketing, r/startups, r/leadgeneration, r/b2bmarketing, r/growthhacking, r/saas, r/smallbusiness, r/entrepreneur, r/coldemail
+Directory discovery terms: outreach, prospecting, sdr, leadgen, automation
+
+Checking & discovering active subreddits in the archive...
+  r/sales (615,374 members): 40 posts collected
+  r/salesforce (118,855 members): 156 posts collected
+  r/hubspot (25,028 members): 140 posts collected
+  r/marketing (1,985,156 members): 69 posts collected
+  r/startups (2,154,906 members): 139 posts collected
+  r/leadgeneration (72,735 members): 47 posts collected
+  r/b2bmarketing (105,026 members): 96 posts collected
+  r/growthhacking (163,028 members): 172 posts collected
+
+Embedding 848 posts + 5 intent anchors with gemini-embedding-001 (fallback: @cf/qwen/qwen3-embedding-0.6b) ...
+  [fallback] Gemini embeddings unavailable (rate_limit) -> switching to Cloudflare @cf/qwen/qwen3-embedding-0.6b...
+
+Pass 1: screening 100 semantic matches in 10 batch(es) (10/batch, concurrency=2, primary: gemini-3.5-flash-lite) ...
+
+  batch 1/10
+  batch 2/10
+  batch 3/10
+  batch 4/10
+  batch 5/10
+  batch 6/10
+  batch 7/10
+  batch 8/10
+  batch 9/10
+  batch 10/10
+  36 plausibly match your specific situation
+Pass 2: strict individual check of 36 posts (primary: gemini-3.8-flash) ...
+
+  1/36
+  2/36
+  3/36
+  4/36
+  5/36
+  6/36
+  7/36
+  8/36
+  9/36
+  10/36
+  11/36
+  12/36
+  13/36
+  14/36
+  [rate-limit] All Gemini models/keys busy (~23s <= 60s); waiting 24s for gemini-3.1-flash-lite...
+
+  15/36
+  16/36
+  17/36
+  18/36
+  19/36
+  20/36
+  21/36
+  22/36
+  23/36
+  24/36
+  25/36
+  26/36
+  27/36
+  28/36
+  29/36
+  30/36
+  31/36
+  32/36
+  33/36
+  34/36
+  35/36
+  36/36
+
+================================================================
+Scanned 1480 recent posts in 8 subreddits (r/sales, r/salesforce, r/hubspot, r/marketing, r/startups, r/leadgeneration, r/b2bmarketing, r/growthhacking)
+  -> 859 valid posts  (11 skipped as sensitive)
+  -> 100 semantic shortlist  -> 36 describe your specific situation
+  -> 3 confirmed buyers  (0 dropped: quote not found in the post)
+  -> LEAD TIER: MEDIUM — 3 confirmed buyers (3 scoring 8+/10) — real but moderate Reddit demand.
+================================================================
+
+[9/10 | sim 0.58] r/GrowthHacking  2026-11-19  u/RochestieRouzet22  (comparing_tools)
+  What’s the cheapest stack that runs LinkedIn and cold email together right now?
+  who: Co-founder of a 2-person B2B company
+  quote: "Missed a warm LinkedIn reply for 4 days because I only checked Gmail"
+  angle: Acknowledge the pain of tool bloat for tiny teams and share cost-effective alternative setups that combine LinkedIn and email without breaking the bank.
+  https://www.reddit.com/comments/1y0fhpq/
+
+[8/10 | sim 0.66] r/b2bmarketing  2026-11-27  u/Pumass  (complaining)
+  Sales nav keeps handing me heads of sales at 3 person agencies
+  who: Mid-market B2B marketer struggling with Sales Navigator lead quality.
+  quote: "wasting a ton of time messaging people who were never gonna buy"
+  angle: Acknowledge the frustration with Sales Nav's fuzzy filtering for mid-market ICPs, and mention how multi-channel sequencing with advanced filtering and safety controls can prevent wasted outreach.
+  https://www.reddit.com/comments/1y6jimt/
+
+[8/10 | sim 0.56] r/hubspot  2026-11-25  u/Green-WoodPGH  (asking_for_help)
+  Hubspot with Salesforce
+  who: Marketing or sales operations professional
+  quote: "Our BDR/SDR team does not have a tool for outbounding"
+  angle: Acknowledge the complexity of syncing HubSpot and Salesforce, then suggest a specialized multi-channel outbound platform for the BDRs.
+  https://www.reddit.com/comments/1y4wcqo/
+
+Where they came from: r/GrowthHacking (1), r/b2bmarketing (1), r/hubspot (1)
+
+----------------------------------------------------------------
+AI Telemetry Summary (local estimates; check dash.cloudflare.com for account totals):
+  Gemini HTTP requests: 74 | Cloudflare HTTP requests: 27
+  Requests per stage: {'plan': 5, 'embeddings': 31, 'pass1': 17, 'pass2': 48}
+  Actual models used: cloudflare:@cf/qwen/qwen3-embedding-0.6b, gemini:gemini-3.1-flash-lite, gemini:gemini-3.5-flash-lite, gemini:gemini-3.8-flash
+  Tokens (in/out): 215138 / 8204
+  Estimated Cloudflare neurons: 148.18 | Remaining local daily budget: 2359.02
+  Fell back to Cloudflare: True | Interrupted by quota: False
+----------------------------------------------------------------
+Saved /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23e01f90d/results.csv, /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23e01f90d/results.md, and /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23e01f90d/log.md
+
+The count only covers the subreddits above, so it's a lower bound. Open the top links and check them by hand before you send anyone a number.

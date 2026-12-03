@@ -1,0 +1,263 @@
+Brain: Gemini (gemini-3.8-flash, fallback: Cloudflare Workers AI) | Retrieval: Gemini (gemini-embedding-001, fallback: @cf/qwen/qwen3-embedding-0.6b)
+
+Reading https://findredditcustomers.vercel.app ...
+
+Building & sharpening search plan...
+
+Product:  An AI research agent that discovers, qualifies, and ranks Reddit conversations where potential customers are actively discussing problems your product solves.
+Buyer:    A B2B SaaS founder or marketing lead who is struggling to acquire early users through traditional outbound and needs to find people complaining about competitors on Reddit.
+Looking for people in this situation: "Spending hours manually searching Reddit for relevant threads and looking for people asking for software alternatives because current tools are too clunky or expensive."
+Not counted: B2C retail store owners who sell physical clothing locally; Enterprise account executives looking for Fortune 500 phone numbers; Hobbyist bloggers who write about gardening on weekends; Freelance graphic designers seeking logo clients on Instagram
+Subreddits to try: r/saas, r/startups, r/smallbusiness, r/Entrepreneur, r/marketing, r/microsaas, r/indiehackers, r/GrowthHacking, r/sales, r/digitalmarketing, r/freelance, r/business
+Directory discovery terms: saas, startups, marketing, founder, business
+
+Checking & discovering active subreddits in the archive...
+  r/saas (851,575 members): 118 posts collected
+  r/startups (2,154,906 members): 137 posts collected
+  r/smallbusiness (2,570,808 members): 139 posts collected
+  r/Entrepreneur (5,313,224 members): 61 posts collected
+  r/marketing (1,985,156 members): 68 posts collected
+  r/microsaas (226,365 members): 102 posts collected
+  r/indiehackers (202,972 members): 3 posts collected
+  r/GrowthHacking (163,028 members): 172 posts collected
+
+Embedding 785 posts + 5 intent anchors with gemini-embedding-001 (fallback: @cf/qwen/qwen3-embedding-0.6b) ...
+  [fallback] Gemini embeddings unavailable (rate_limit) -> switching to Cloudflare @cf/qwen/qwen3-embedding-0.6b...
+
+Pass 1: screening 100 semantic matches in 10 batch(es) (10/batch, concurrency=2, primary: gemini-3.5-flash-lite) ...
+
+  batch 1/10
+  batch 2/10
+  batch 3/10
+  batch 4/10
+  batch 5/10
+  batch 6/10
+  batch 7/10
+  batch 8/10
+  batch 9/10
+  batch 10/10
+  56 plausibly match your specific situation
+Pass 2: strict individual check of 56 posts (primary: gemini-3.8-flash) ...
+
+  1/56
+  2/56
+  3/56
+  4/56
+  5/56
+  6/56
+  7/56
+  8/56
+  9/56
+  [fallback] Gemini exhausted for pass2 -> switching to Cloudflare Workers AI...
+
+  10/56
+  11/56
+  [fallback] Gemini exhausted for pass2 -> switching to Cloudflare Workers AI...
+
+  12/56
+  13/56
+  14/56
+  15/56
+  16/56
+  17/56
+  18/56
+  [fallback] Gemini exhausted for pass2 -> switching to Cloudflare Workers AI...
+
+  19/56
+  20/56
+  21/56
+  22/56
+  23/56
+  24/56
+  25/56
+  26/56
+  27/56
+  28/56
+  29/56
+  [rate-limit] All Gemini models/keys busy (~15s <= 60s); waiting 16s for gemini-3.5-flash-lite...
+
+  30/56
+  31/56
+  32/56
+  33/56
+  34/56
+  35/56
+  36/56
+  37/56
+  38/56
+  39/56
+  40/56
+  41/56
+  42/56
+  43/56
+  44/56
+  45/56
+  46/56
+  47/56
+  48/56
+  49/56
+  [rate-limit] All Gemini models/keys busy (~15s <= 60s); waiting 16s for gemini-3.5-flash-lite...
+
+  50/56
+  51/56
+  52/56
+  53/56
+  54/56
+  55/56
+  56/56
+
+================================================================
+Scanned 1598 recent posts in 8 subreddits (r/saas, r/startups, r/smallbusiness, r/Entrepreneur, r/marketing, r/microsaas, r/indiehackers, r/GrowthHacking)
+  -> 800 valid posts  (15 skipped as sensitive)
+  -> 100 semantic shortlist  -> 56 describe your specific situation
+  -> 19 confirmed buyers  (1 dropped: quote not found in the post)
+  -> LEAD TIER: HIGH — 19 confirmed buyers (18 scoring 8+/10) — strong active Reddit demand.
+================================================================
+
+[9/10 | sim 0.66] r/GrowthHacking  2026-11-26  u/javimbuilds  (asking_for_help)
+  which niche communities actually got you your first users without getting you banned?
+  who: Builder seeking early users in niche communities
+  quote: "how did you find the communities where your actual buyers were"
+  angle: Acknowledge the frustration of finding real communities, explain how monitoring keyword mentions instead of direct pitching works better, and mention your tool as a way to surface those exact conversations.
+  https://www.reddit.com/comments/1y62xq7/
+
+[9/10 | sim 0.58] r/GrowthHacking  2026-11-21  u/acfot  (complaining)
+  my little Telegram bot gets almost all its users from one random mention and I have no idea how to do that on purpose
+  who: A Telegram bot developer struggling with user acquisition.
+  quote: "do you just hang around in small groups and wait for someone to complain"
+  angle: Acknowledge that manual community stalking doesn't scale, then show how automated research agents can surface those exact threads instantly.
+  https://www.reddit.com/comments/1y1xs38/
+
+[8/10 | sim 0.64] r/SaaS  2026-12-03  u/NioBull  (asking_for_help)
+  I created my SAAS product now what?
+  who: A SaaS founder struggling to market their product
+  quote: "What other ways are you using to obtain clients?"
+  angle: Acknowledge the struggle with ads for SaaS and suggest monitoring niche Reddit threads where people discuss stock portfolio tracking tools as an organic acquisition channel.
+  https://www.reddit.com/comments/1ybzg8n/
+
+[8/10 | sim 0.61] r/GrowthHacking  2026-11-30  u/Careful-Key-1958  (comparing_tools)
+  Redreach Review - Pros & Cons after 60 days
+  who: B2B SaaS founder testing Reddit marketing tools
+  quote: "biggest issue is that you have to use your own account and risk getting banned"
+  angle: Acknowledge the frustration with account bans on Reddit tools and mention how your agent helps qualify leads safely without relying on risky auto-reply features.
+  https://www.reddit.com/comments/1y97xam/
+
+[8/10 | sim 0.61] r/startups  2026-12-03  u/Bills_08  (asking_for_help)
+  What are some relevant subreddits for Tech related B2B SaaS  - I will not promote
+  who: A B2B SaaS founder
+  quote: "wasting my time finding which ones are more suitable and where my targeted crowd is"
+  angle: Provide a curated list of relevant tech and SaaS subreddits, and mention how automating the discovery of active discussions can save hours of manual searching.
+  https://www.reddit.com/comments/1ybpc4j/
+
+[8/10 | sim 0.59] r/GrowthHacking  2026-11-28  u/Careful-Key-1958  (comparing_tools)
+  Rankhog Review - Pros & Cons after 60 days
+  who: Growth hacker reviewing a Reddit marketing tool
+  quote: "detection risk is high and karma builds slowly. Not the most efficient option"
+  angle: Acknowledge the pain of slow karma building and high ban risks with standard Reddit tools, and share how your AI agent focuses purely on research and qualification rather than risky auto-posting.
+  https://www.reddit.com/comments/1y7s22d/
+
+[8/10 | sim 0.58] r/GrowthHacking  2026-11-30  u/the_darkest_horse  (complaining)
+  We did the arithmetic on our own go-to-market plan. It gets us 1 of the 35 customers we wanted.
+  who: B2B SaaS founder struggling to acquire early users
+  quote: "Every task in it looks sensible when you read it alone, which is why this is easy to miss"
+  angle: Acknowledge the painful math of early funnel math and suggest that automating discovery on platforms like Reddit can scale up top-of-funnel volume without linear outbound effort.
+  https://www.reddit.com/comments/1y9hgpz/
+
+[8/10 | sim 0.57] r/SaaS  2026-12-03  u/Chemical-Monitor-279  (asking_for_help)
+  Does reddit really help's to grow startups? I have heard a lot stories about it!
+  who: SaaS founder seeking growth advice
+  quote: "Does anyone have any advice how can I scale that."
+  angle: Acknowledge their hard work on the auto-SEO tool and suggest how automating Reddit lead discovery can help them find early users complaining about manual marketing.
+  https://www.reddit.com/comments/1yblxwv/
+
+[8/10 | sim 0.57] r/GrowthHacking  2026-12-03  u/Careful-Key-1958  (complaining)
+  Try Holo Review - Pros & Cons after 60 days
+  who: A B2B SaaS founder testing marketing tools
+  quote: "Content quality is low quality"
+  angle: Acknowledge the frustration with low-quality output and difficult cancellations from all-in-one AI tools, then suggest testing an agent focused purely on finding targeted discussions instead of low-tier content generation.
+  https://www.reddit.com/comments/1ybsaqt/
+
+[8/10 | sim 0.56] r/SaaS  2026-12-03  u/kind_sir_007  (complaining)
+  Botdog: Generating reach is not the same as generating business
+  who: B2B SaaS founder or marketer
+  quote: "commercial results fell short of expectations, with limited conversion into meaningful business opportunities"
+  angle: Acknowledge the pain of paying for outbound activity metrics that don't convert, and suggest that finding warm, intent-driven conversations on platforms like Reddit might yield better commercial outcomes than cold LinkedIn automation.
+  https://www.reddit.com/comments/1ybtnpt/
+
+[8/10 | sim 0.56] r/smallbusiness  2026-12-03  u/kind_sir_007  (complaining)
+  Botdog: Generating reach is not the same as generating business
+  who: A B2B SaaS founder disappointed with outbound lead generation tools
+  quote: "limited conversion into meaningful business opportunities"
+  angle: Acknowledge the pain of paying for activity metrics rather than actual pipeline, and gently suggest how targeting high-intent conversations on Reddit yields better commercial outcomes than automated LinkedIn scraping.
+  https://www.reddit.com/comments/1ybtugl/
+
+[8/10 | sim 0.56] r/GrowthHacking  2026-11-24  u/Substantial_Milk3455  (asking_for_help)
+  How do you find and convert your first B2B customers? Looking for practical advice.
+  who: Early-stage B2B software founder
+  quote: "I'm exploring customer acquisition for an early-stage B2B software product targeting SMEs in India."
+  angle: Suggest leveraging targeted Reddit conversations to find early B2B users organically instead of relying solely on traditional outbound.
+  https://www.reddit.com/comments/1y4bbhs/
+
+[8/10 | sim 0.55] r/microsaas  2026-12-02  u/Apart_Cookie9891  (asking_for_help)
+  Busco colaborador (marketing) para un SaaS
+  who: A bootstrapping SaaS founder looking for marketing help.
+  quote: "si tengo un SaaS y si, la idea tiene mucho potencial"
+  angle: Acknowledge the difficulty of early-stage SaaS marketing and suggest using an automated Reddit lead finder to validate traction before giving away equity to a marketer.
+  https://www.reddit.com/comments/1yamui8/
+
+[8/10 | sim 0.55] r/microsaas  2026-12-03  u/Weird_Middle_8241  (asking_for_help)
+  Preparing to launch a B2B SaaS in the Gulf with ~$800 for ads. How would you spend it to get the first paying customers fast?
+  who: B2B SaaS founder launching in the Gulf
+  quote: "With $800, would you put it all into ads, or split it with something else"
+  angle: Acknowledge the budget constraints in the GCC region and share how organic discovery on communities like Reddit can yield early users without burning the $800 on ads.
+  https://www.reddit.com/comments/1ybf8w9/
+
+[8/10 | sim 0.55] r/SaaS  2026-12-03  u/Weird_Middle_8241  (asking_for_help)
+  Preparing to launch a B2B SaaS in the Gulf with ~$800 for ads. How would you spend it to get the first paying customers fast?
+  who: B2B SaaS founder launching a new product
+  quote: "How would you spend it to get the first paying customers fast?"
+  angle: Acknowledge the challenge of launching with a small budget in a specific region, and suggest using targeted Reddit discussions as a cost-effective, organic alternative to paid ads for finding early users.
+  https://www.reddit.com/comments/1ybf2y5/
+
+[8/10 | sim 0.54] r/smallbusiness  2026-12-03  u/IllustriousPudding36  (asking_for_help)
+  Building a small tool for event businesses and I'm trying to learn from people who've done B2B sales
+  who: Solo founder building a B2B SaaS tool
+  quote: "I have a working product but no paying customers yet"
+  angle: Acknowledge the difficulty of early B2B sales for a solo founder, and mention how finding hyper-targeted niche discussions online can jumpstart initial customer acquisition without heavy cold outbound.
+  https://www.reddit.com/comments/1ybzrpb/
+
+[8/10 | sim 0.54] r/SaaS  2026-12-03  u/vince_naked  (asking_for_help)
+  Technical founders with zero audience: how did you get your first 10 users?
+  who: Technical founder with zero audience
+  quote: "how did you get your first 10 users?"
+  angle: Share how monitoring and engaging in specific Reddit conversations helped secure early users without an existing audience.
+  https://www.reddit.com/comments/1ybwdlh/
+
+[8/10 | sim 0.54] r/microsaas  2026-12-03  u/SadAd4761  (complaining)
+  No sales team, no agency budget. What I learned trying to find our own first customers.
+  who: Small B2B SaaS founder
+  quote: "Getting the "who" right was much harder than I thought"
+  angle: Acknowledge how frustrating manual list building is, and share how your AI agent automates finding active conversations where target users complain about problems.
+  https://www.reddit.com/comments/1ybyxnx/
+
+[7/10 | sim 0.55] r/startups  2026-12-02  u/Apart_Cookie9891  (asking_for_help)
+  Busco colaborador (marketing) para un SaaS, i will not promote
+  who: A B2B SaaS founder seeking a marketing collaborator.
+  quote: "si tengo un SaaS y si, la idea tiene mucho potencial"
+  angle: Reach out by offering a way to automate finding paying users on Reddit without needing a dedicated marketing hire.
+  https://www.reddit.com/comments/1ybb6le/
+
+Where they came from: r/GrowthHacking (7), r/SaaS (5), r/microsaas (3), r/startups (2), r/smallbusiness (2)
+
+----------------------------------------------------------------
+AI Telemetry Summary (local estimates; check dash.cloudflare.com for account totals):
+  Gemini HTTP requests: 148 | Cloudflare HTTP requests: 28
+  Requests per stage: {'plan': 10, 'embeddings': 29, 'pass1': 20, 'pass2': 117}
+  Actual models used: cloudflare:@cf/qwen/qwen3-embedding-0.6b, gemini:gemini-3.1-flash-lite, gemini:gemini-3.5-flash-lite
+  Tokens (in/out): 236279 / 10322
+  Estimated Cloudflare neurons: 197.04 | Remaining local daily budget: 2480.33
+  Fell back to Cloudflare: True | Interrupted by quota: False
+----------------------------------------------------------------
+Saved /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23d4a0137/results.csv, /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23d4a0137/results.md, and /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23d4a0137/log.md
+
+The count only covers the subreddits above, so it's a lower bound. Open the top links and check them by hand before you send anyone a number.
