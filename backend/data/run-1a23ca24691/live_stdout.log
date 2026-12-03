@@ -1,0 +1,149 @@
+Brain: Gemini (gemini-3.8-flash, fallback: Cloudflare Workers AI) | Retrieval: Gemini (gemini-embedding-001, fallback: @cf/qwen/qwen3-embedding-0.6b)
+
+Reading https://whoownsnumber.com ...
+
+Building & sharpening search plan...
+  [agent] Plan is too broad ('I just launched my side project and I'm struggling to get any ini...'). Auto-sharpening (round 1)...
+
+Product:  Who Owns Number: A digital billboard platform where users claim specific numbers (1-1,000,000) to host a permanent backlink and brand presence.
+Buyer:    SEO-focused indie hackers and 'link-builders' who are obsessed with vanity metrics, unique digital real estate, and low-cost, high-novelty backlink acquisition.
+Looking for people in this situation: "The user is looking for 'link building' opportunities that aren't just spammy guest posts or expensive PR services, specifically seeking 'digital collectibles' or 'unique web assets' to add to their portfolio or link profile."
+Not counted: Enterprise marketing managers looking for high-volume traffic, people looking for traditional PPC advertising, or users who don't understand the value of a backlink.
+Subreddits to try: r/SEO, r/linkbuilding, r/sideproject, r/digitalmarketing, r/indiehackers
+Directory discovery terms: creative link building ideas, cheap backlink sources, unique digital assets for seo, how to get backlinks for new site, link building experiments
+Auto-refined 1x to sharpen targeting.
+
+Checking & discovering active subreddits in the archive...
+  [agent] Discovering real active subreddits from Arctic Shift directory...
+  r/SEO (523,147 members): 48 posts collected
+  r/linkbuilding (28,781 members): 130 posts collected
+  r/sideproject (913,956 members): 71 posts collected
+  r/digitalmarketing (480,277 members): 83 posts collected
+  r/indiehackers (202,972 members): 3 posts collected
+
+Embedding 332 posts + 5 intent anchors with gemini-embedding-001 (fallback: @cf/qwen/qwen3-embedding-0.6b) ...
+  [rate-limit] Gemini gemini-embedding-2 busy at post 195/332 (~40s <= 60s); waiting 41s to resume...
+  [partial-preserve] Gemini gemini-embedding-2 embedded 195/332 posts before rate_limit. Resuming remaining 137 posts on Cloudflare @cf/qwen/qwen3-embedding-0.6b...
+
+Pass 1: screening 100 semantic matches in 10 batch(es) (10/batch, concurrency=2, primary: gemini-3.5-flash-lite) ...
+
+  batch 1/10
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 2/10
+  batch 3/10
+  batch 4/10
+  batch 5/10
+  batch 6/10
+  batch 7/10
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 8/10
+  batch 9/10
+  batch 10/10
+  [warning] Pass 1 encountered provider/budget errors on one or more batches.
+
+  23 plausibly match your specific situation
+Pass 2: strict individual check of 23 posts (primary: gemini-3.8-flash) ...
+
+  1/23
+  2/23
+  3/23
+  4/23
+  5/23
+  6/23
+  7/23
+  8/23
+  9/23
+  10/23
+  11/23
+  12/23
+  13/23
+  14/23
+  15/23
+  [fallback] Gemini exhausted for pass2 -> switching to Cloudflare Workers AI...
+
+  16/23
+  17/23
+  18/23
+  19/23
+  20/23
+  21/23
+  22/23
+  23/23
+
+  [agent] Skipping automatic pivot because screening failed or hit quota limits.
+
+================================================================
+Scanned 1000 recent posts in 5 subreddits (r/SEO, r/linkbuilding, r/sideproject, r/digitalmarketing, r/indiehackers)
+  -> 335 valid posts  (3 skipped as sensitive)
+  -> 100 semantic shortlist  -> 23 describe your specific situation
+  -> 7 confirmed buyers  (0 dropped: quote not found in the post)
+  -> LEAD TIER: HIGH — 7 confirmed buyers (7 scoring 8+/10) — strong active Reddit demand.
+================================================================
+
+[8/10 | sim 0.82] r/linkbuilding  2026-11-18  u/WarLord192  (asking_for_help)
+  Where Are You Building Backlinks for Your SaaS Website in 2026?
+  who: SaaS website owner looking for link building strategies
+  quote: "Where Are You Building Backlinks for Your SaaS Website in 2026?"
+  angle: Suggest exploring permanent digital real estate assets like numbered billboards that offer unique, low-cost backlink acquisition for SaaS sites.
+  https://www.reddit.com/comments/1xzmory/
+
+[8/10 | sim 0.79] r/linkbuilding  2026-11-13  u/BridalBreak  (asking_for_help)
+  Struggling with backlinks for my app. Is cold emailing newspapers a waste of time?
+  who: Student founder launching a productivity web app
+  quote: "Right now, my biggest bottleneck is SEO and building a solid backlink strategy"
+  angle: Acknowledge the brutality of student press outreach and suggest creative, low-cost digital assets or novelty directories as a way to bootstrap early link equity without traditional PR grind.
+  https://www.reddit.com/comments/1xv4fm3/
+
+[8/10 | sim 0.79] r/linkbuilding  2026-11-13  u/TheBuciyo  (asking_for_help)
+  What are some good or easy backlins for an esim brand?
+  who: An eSim brand founder or SEO specialist.
+  quote: "how do you go about getting backlinks for esims?"
+  angle: Suggest claiming a permanent number on the billboard platform as a unique, novelty digital asset to kickstart their eSIM brand's backlink profile.
+  https://www.reddit.com/comments/1xvn5g7/
+
+[8/10 | sim 0.78] r/SEO  2026-12-02  u/Remote_Cake_332  (asking_for_help)
+  How do you get external links?
+  who: An SEO looking for link building methods.
+  quote: "How do you get external links? Do you personally scout and reach out"
+  angle: Suggest exploring creative, permanent digital assets like a digital billboard platform to secure an unconventional, one-time backlink without tedious outreach.
+  https://www.reddit.com/comments/1yawc38/
+
+[8/10 | sim 0.78] r/linkbuilding  2026-11-26  u/Guilty_Chef5219  (asking_for_help)
+  Link exchange for marketing/SaaS/tech?
+  who: An indie creator seeking SaaS link exchange opportunities
+  quote: "Link exchange for marketing/SaaS/tech?"
+  angle: Reach out by suggesting an unconventional, low-cost permanent backlink asset like a claimed digital number.
+  https://www.reddit.com/comments/1y5v9hx/
+
+[8/10 | sim 0.77] r/linkbuilding  2026-11-21  u/Much_Discipline_6009  (asking_for_help)
+  Hey all,
+  who: An indie developer with an adult web game seeking low-cost links.
+  quote: "i am on a low budget (side project) so i am not really looking for expensive services"
+  angle: Acknowledge the struggle of niche adult SEO on a budget, and pitch claiming a specific number on the digital billboard as a low-cost, creative way to get a permanent backlink without expensive outreach.
+  https://www.reddit.com/comments/1y277sf/
+
+[8/10 | sim 0.77] r/linkbuilding  2026-11-27  u/ObjectiveProduct1440  (asking_for_help)
+  Has anyone used Gigalinks to acquire backlinks?
+  who: An SEO-focused individual looking for new backlink acquisition channels.
+  quote: "I heard about Gigalinks for backlink acquisition and am interested in getting backlinks there"
+  angle: Acknowledge their interest in Gigalinks and suggest that your platform offers a more permanent, unique digital asset approach to link building compared to standard link farms.
+  https://www.reddit.com/comments/1y6qbnz/
+
+Where they came from: r/linkbuilding (6), r/SEO (1)
+
+----------------------------------------------------------------
+AI Telemetry Summary (local estimates; check dash.cloudflare.com for account totals):
+  Gemini HTTP requests: 94 | Cloudflare HTTP requests: 9
+  Requests per stage: {'plan': 4, 'critique': 2, 'embeddings': 14, 'pass1': 34, 'pass2': 49}
+  Actual models used: cloudflare:@cf/qwen/qwen3-embedding-0.6b, gemini:gemini-3.1-flash-lite, gemini:gemini-3.5-flash-lite, gemini:gemini-embedding-2
+  Tokens (in/out): 122616 / 5726
+  Estimated Cloudflare neurons: 117.16 | Remaining local daily budget: 3331.53
+  Fell back to Cloudflare: True | Interrupted by quota: False
+----------------------------------------------------------------
+Saved /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23ca24691/results.csv, /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23ca24691/results.md, and /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23ca24691/log.md
+
+The count only covers the subreddits above, so it's a lower bound. Open the top links and check them by hand before you send anyone a number.

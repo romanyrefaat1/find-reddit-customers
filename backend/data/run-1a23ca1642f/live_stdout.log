@@ -1,0 +1,98 @@
+Brain: Gemini (gemini-3.8-flash, fallback: Cloudflare Workers AI) | Retrieval: Gemini (gemini-embedding-001, fallback: @cf/qwen/qwen3-embedding-0.6b)
+
+Reading https://inthejungle.net ...
+
+Building & sharpening search plan...
+
+Product:  Jungle Security is an automated app security platform that helps independent builders find and fix vulnerabilities, leaked keys, and package risks in their applications.
+Buyer:    An indie developer or solo SaaS founder launching a new web application who lacks cybersecurity expertise and is worried about getting hacked or leaking API keys.
+Looking for people in this situation: "I am finishing up my indie SaaS and realized I have zero idea if my code is secure or if I accidentally leaked API keys, but I don't have the budget for a real penetration test or the time to learn advanced cybersecurity."
+Not counted: Enterprise chief information security officers managing large compliance teams; Non-technical business founders who don't write or deploy code; Hobbyist game developers working completely offline; Professional cybersecurity consultants selling manual penetration testing services
+Subreddits to try: r/SaaS, r/indiehackers, r/webdev, r/startups, r/SideProject, r/programming, r/softwaredevelopment, r/Entrepreneur, r/AppBusiness, r/soloentrepreneur, r/coding, r/FullStack
+Directory discovery terms: security, saas, indiehacking, vulnerability, launching
+
+Checking & discovering active subreddits in the archive...
+  r/SaaS (851,575 members): 119 posts collected
+  r/indiehackers (202,972 members): 3 posts collected
+  r/webdev (3,334,175 members): 61 posts collected
+  r/startups (2,154,906 members): 141 posts collected
+  r/SideProject (913,956 members): 69 posts collected
+  r/programming (6,936,496 members): 111 posts collected
+  r/softwaredevelopment (168,313 members): 45 posts collected
+  r/Entrepreneur (5,313,224 members): 63 posts collected
+
+Embedding 596 posts + 5 intent anchors with gemini-embedding-001 (fallback: @cf/qwen/qwen3-embedding-0.6b) ...
+  [rate-limit] Gemini gemini-embedding-2 busy at post 195/596 (~30s <= 60s); waiting 31s to resume...
+  [partial-preserve] Gemini gemini-embedding-2 embedded 195/596 posts before rate_limit. Resuming remaining 401 posts on Cloudflare @cf/qwen/qwen3-embedding-0.6b...
+
+Pass 1: screening 100 semantic matches in 10 batch(es) (10/batch, concurrency=2, primary: gemini-3.5-flash-lite) ...
+
+  batch 1/10
+  batch 2/10
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 3/10
+  batch 4/10
+  batch 5/10
+  batch 6/10
+  batch 7/10
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 8/10
+  batch 9/10
+  batch 10/10
+  [warning] Pass 1 encountered provider/budget errors on one or more batches.
+
+  7 plausibly match your specific situation
+Pass 2: strict individual check of 7 posts (primary: gemini-3.8-flash) ...
+
+  1/7
+  2/7
+  3/7
+  4/7
+  5/7
+  [fallback] Gemini exhausted for pass2 -> switching to Cloudflare Workers AI...
+
+  6/7
+  7/7
+
+  [agent] Skipping automatic pivot because screening failed or hit quota limits.
+
+================================================================
+Scanned 1600 recent posts in 8 subreddits (r/SaaS, r/indiehackers, r/webdev, r/startups, r/SideProject, r/programming, r/softwaredevelopment, r/Entrepreneur)
+  -> 612 valid posts  (16 skipped as sensitive)
+  -> 100 semantic shortlist  -> 7 describe your specific situation
+  -> 2 confirmed buyers  (0 dropped: quote not found in the post)
+  -> LEAD TIER: MEDIUM — 2 confirmed buyers (2 scoring 8+/10) — real but moderate Reddit demand.
+================================================================
+
+[8/10 | sim 0.81] r/SaaS  2026-12-02  u/Figurationss  (comparing_tools)
+  Ran an AI pentest on staging after rebuilding our permissions
+  who: Small multi-tenant SaaS engineering team member
+  quote: "I've been paranoid about it ever since. Our vulnerability scanner said everything was fine"
+  angle: Acknowledge their smart catch on permissions and mention that Jungle Security automates continuous vulnerability and secret scanning specifically for small SaaS teams.
+  https://www.reddit.com/comments/1yaw2s6/
+
+[8/10 | sim 0.70] r/webdev  2026-12-02  u/sillymoah  (asking_for_help)
+  Is it safe to host my backend on a raspberry pi?
+  who: An indie developer self-hosting a personal web app
+  quote: "And I want to be sure Im aware of any security flaws or gaps in my knowledge."
+  angle: Acknowledge their self-hosting architecture, warn about public exposure risks, and suggest an automated scanner to check for vulnerabilities and leaked keys.
+  https://www.reddit.com/comments/1yasncu/
+
+Where they came from: r/SaaS (1), r/webdev (1)
+
+----------------------------------------------------------------
+AI Telemetry Summary (local estimates; check dash.cloudflare.com for account totals):
+  Gemini HTTP requests: 60 | Cloudflare HTTP requests: 17
+  Requests per stage: {'plan': 4, 'embeddings': 22, 'pass1': 35, 'pass2': 16}
+  Actual models used: cloudflare:@cf/qwen/qwen3-embedding-0.6b, gemini:gemini-3.5-flash-lite, gemini:gemini-embedding-2
+  Tokens (in/out): 162039 / 3061
+  Estimated Cloudflare neurons: 162.16 | Remaining local daily budget: 3286.78
+  Fell back to Cloudflare: True | Interrupted by quota: False
+----------------------------------------------------------------
+Saved /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23ca1642f/results.csv, /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23ca1642f/results.md, and /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23ca1642f/log.md
+
+The count only covers the subreddits above, so it's a lower bound. Open the top links and check them by hand before you send anyone a number.

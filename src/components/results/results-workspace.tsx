@@ -21,6 +21,7 @@ import { DownloadMenu, triggerTextDownload } from "./download-menu";
 import { ExecutionLog } from "./execution-log";
 import { ProspectsTable } from "./prospects-table";
 import { ResearchReport } from "./research-report";
+import { BetaWaitlistForm } from "../beta/beta-waitlist-form";
 
 interface ResultsWorkspaceProps {
   run: ResearchRun;
@@ -134,7 +135,18 @@ export function ResultsWorkspace({
           </div>
         </div>
       )}
+<div className="mb-3 space-y-1">
+  <h3 className="text-lg font-semibold text-foreground">
+    Want this for your own product? Save your spot.
+  </h3>
+  <p className="text-sm text-muted-foreground">
+    You just saw real Reddit posts from people asking for exactly what you
+    sell. Leave your email and we'll let you run unlimited research on your
+    own site, with new prospects found as they post.
+  </p>
+</div>
 
+<BetaWaitlistForm />
       {/* Three-tab deliverables workspace */}
       <Tabs defaultValue="prospects" className="w-full">
         <TabsList className="w-full justify-start overflow-x-auto sm:w-auto">

@@ -15,16 +15,17 @@ export function middleware(request: NextRequest) {
 
   // Allow /beta, the /api/beta signup endpoint, Next.js internals, and static files
   if (
-    pathname === "/beta" ||
-    pathname.startsWith("/beta/") ||
-    pathname === "/api/beta" ||
-    pathname.startsWith("/_next/") ||
-    pathname === "/favicon.ico" ||
-    pathname === "/robots.txt" ||
-    pathname === "/sitemap.xml"
-  ) {
-    return NextResponse.next();
-  }
+  pathname === "/beta" ||
+  pathname.startsWith("/beta/") ||
+  pathname === "/api/beta" ||
+  pathname.startsWith("/_next/") ||
+  pathname === "/favicon.ico" ||
+  pathname === "/robots.txt" ||
+  pathname === "/sitemap.xml" ||
+  pathname.startsWith("/app/runs/")
+) {
+  return NextResponse.next();
+}
 
   const url = request.nextUrl.clone();
   url.pathname = "/beta";
