@@ -35,7 +35,7 @@ export function middleware(request: NextRequest) {
     pathname === "/favicon.ico" ||
     pathname === "/robots.txt" ||
     pathname === "/sitemap.xml" ||
-    // pathname.startsWith("/app/runs/") ||
+    pathname.startsWith("/app/runs/") ||
     pathname === "/api/research"
   ) {
     return NextResponse.next();
