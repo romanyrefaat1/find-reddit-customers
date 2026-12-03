@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f7f8f7;
+  --foreground: #171b1a;
+  --surface: #ffffff;
+  --surface-subtle: #f1f4f2;
+  --card: #ffffff;
+  --card-foreground: #171b1a;
+  --popover: #ffffff;
+  --popover-foreground: #171b1a;
+  --primary: #17785e;
+  --primary-foreground: #ffffff;
+  --primary-soft: #eaf5ef;
+  --secondary: #eef1ef;
+  --secondary-foreground: #171b1a;
+  --muted: #f0f2f0;
+  --muted-foreground: #747c78;
+  --accent: #eaf5ef;
+  --accent-foreground: #125c48;
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --destructive-soft: #fef2f2;
+  --warning: #b45309;
+  --warning-foreground: #78350f;
+  --warning-soft: #fffbeb;
+  --border: #e7eae7;
+  --input: #dce1dd;
+  --ring: #17785e;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+/* Custom restrained scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d3d9d5;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b7c0ba;
+}
+
+/* Print-friendly styling for Research Report */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #171b1a !important;
+  }
+
+  header,
+  nav,
+  aside,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-prose {
+    max-width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+}

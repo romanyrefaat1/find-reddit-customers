@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ThreadScout Frontend
+
+Complete Next.js App Router frontend for **ThreadScout**, a customer discovery SaaS that finds potential buyers on Reddit from your website URL and target audience description.
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Configure environment variables (already seeded in `.env.local` for Demo Mode):
+   ```bash
+   cp .env.example .env.local
+   ```
+3. Run the development server:
+   ```bash
+   npm run dev
+   ```
+4. Run type-checking and linting:
+   ```bash
+   npm run typecheck
+   npm run lint
+   npm run build
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Architecture Overview
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Brand Configuration (`src/config/brand.ts`)**: Centralizes brand name (`ThreadScout`), pricing ($2.99 private / $2.49 anonymized showcase), and 4-factor scoring weights.
+- **Public Marketing Site (`/`, `/privacy`, `/terms`)**: Editorial light-theme landing page with interactive hero preview, 3-step workflow, expandable sample results, transparent pricing with explicit unchecked consent, and FAQ.
+- **Workspace (`/app`, `/app/new`, `/app/runs/[runId]`)**:
+  - **Dashboard (`/app`)**: Welcome screen, demo run list, and empty state preview.
+  - **New Research (`/app/new`)**: Website URL validation/normalization, auto-expanding audience textarea with character counter, optional context, and explicit-consent pricing selector.
+  - **Execution & Results (`/app/runs/[runId]`)**: Simulated checkout (when in demo mode), 6-stage progress tracker, `log.md` viewer, and 3-tab Results Workspace (`results.csv` via Papa Parse with search/tier/intent/date filters + detail drawer + 4-factor breakdown + review warnings; `results.md` sanitized Markdown report with TOC & print styles; `log.md` readable/raw log + ZIP download).
+- **Integrations**:
+  - **Backend Adapter (`src/lib/api/research.ts`, `src/lib/api/client.ts`)**: Proxied via `/api/research`. Update endpoint paths once the backend contract is finalized.
+  - **Dodo Payments (`src/lib/api/payments.ts`, `/api/checkout`)**: Uses official `dodopayments` SDK server-side when credentials are set; falls back to a clearly labelled mock checkout in demo mode.
+  - **Supabase (`src/lib/supabase/client.ts`, `src/lib/supabase/server.ts`)**: SSR-ready browser, server, and service-role clients with graceful null fallback when credentials are unconfigured.
