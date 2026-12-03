@@ -1,4 +1,4 @@
-# findredditcustomers Python Backend
+# ThreadScout Python Backend
 
 FastAPI service wrapping `backend/agent.py` (untouched) with background job execution, run persistence, deliverable serving (`results.csv`, `results.md`, `log.md`), Supabase Realtime sync, and Dodo Payments webhook verification.
 

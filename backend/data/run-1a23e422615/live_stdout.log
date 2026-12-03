@@ -1,0 +1,301 @@
+Brain: Gemini (gemini-3.8-flash, fallback: Cloudflare Workers AI) | Retrieval: Gemini (gemini-embedding-001, fallback: @cf/qwen/qwen3-embedding-0.6b)
+
+Reading https://expandi.io ...
+
+Building & sharpening search plan...
+
+Product:  Expandi is a multi-channel sales automation platform that synchronizes LinkedIn outreach and cold email sequences into a single, unified workflow for B2B teams.
+Buyer:    Sales Managers or Agency Founders struggling to scale outbound lead generation across multiple LinkedIn accounts without manual effort or fragmented communication.
+Looking for people in this situation: "My team is manually tracking LinkedIn connection requests and cold emails in separate spreadsheets, and we keep double-messaging prospects or losing track of warm leads in the noise."
+Capabilities: Unified Global Inbox for LinkedIn and email; Multi-channel sequence builder for LinkedIn and email; Shared workspace for team-wide campaign management; AI-driven message personalization and prompt-based drafting
+Does not solve: Creating high-quality creative content or video assets for ads; Providing full-service lead generation or appointment setting services; Managing complex CRM integrations for non-standard enterprise databases
+Not counted: Retail store managers; Software developers building internal tools; Content creators focused on organic social growth; HR professionals not involved in recruiting or sales
+Subreddits to try: r/sales, r/salesengineers, r/marketing, r/leadgeneration, r/startups, r/entrepreneur, r/saas, r/growthhacking, r/coldemail, r/linkedin, r/b2bmarketing, r/smallbusiness
+Keywords: linkedin automation, cold email sequence, outbound sales stack, multi-channel outreach, sales engagement platform, lead generation software
+Competitors/workarounds: lemlist, waaxy, dripify, apollo.io, salesloft
+
+Checking & discovering active subreddits in the archive...
+  r/sales (615,374 members): 40 posts collected
+  r/salesengineers (32,829 members): 101 posts collected
+  r/marketing (1,985,156 members): 69 posts collected
+  r/leadgeneration (72,735 members): 47 posts collected
+  r/startups (2,154,906 members): 140 posts collected
+  r/entrepreneur (5,313,224 members): 61 posts collected
+  r/saas (851,575 members): 121 posts collected
+  r/growthhacking (163,028 members): 172 posts collected
+
+Embedding 739 posts + 5 intent anchors with gemini-embedding-001 (fallback: @cf/qwen/qwen3-embedding-0.6b) ...
+  [fallback] Gemini embeddings unavailable (rate_limit) -> switching to Cloudflare @cf/qwen/qwen3-embedding-0.6b...
+  [discovery] Pool size: 250/739 candidates (strategies: {'semantic': 212, 'intent': 74, 'competitor': 1})
+
+Pass 1: screening 250 pool candidates in 25 batch(es) (10/batch, concurrency=2, primary: gemini-3.5-flash-lite) ...
+
+  batch 1/25
+  batch 2/25
+  batch 3/25
+  batch 4/25
+  batch 5/25
+  batch 6/25
+  batch 7/25
+  batch 8/25
+  batch 9/25
+  batch 10/25
+  batch 11/25
+  batch 12/25
+  batch 13/25
+  batch 14/25
+  batch 15/25
+  batch 16/25
+  batch 17/25
+  batch 18/25
+  batch 19/25
+  batch 20/25
+  batch 21/25
+  batch 22/25
+  batch 23/25
+  batch 24/25
+  [rate-limit] All Gemini models/keys busy (~7s <= 60s); waiting 8s for gemini-3.1-flash-lite...
+
+  batch 25/25
+  92 passed Pass 1 broad recall
+Pass 2: strict qualification gates + independent audit on 92 candidates (primary: gemini-3.8-flash) ...
+
+  1/92
+  [rate-limit] All Gemini models/keys busy (~53s <= 60s); waiting 54s for gemini-3.1-flash-lite...
+
+  2/92
+  3/92
+  4/92
+  5/92
+  6/92
+  7/92
+  8/92
+  9/92
+  10/92
+  11/92
+  12/92
+  13/92
+  14/92
+  [rate-limit] All Gemini models/keys busy (~36s <= 60s); waiting 37s for gemini-3.1-flash-lite...
+
+  15/92
+  16/92
+  17/92
+  18/92
+  19/92
+  20/92
+  21/92
+  22/92
+  23/92
+  24/92
+  25/92
+  26/92
+  27/92
+  [rate-limit] All Gemini models/keys busy (~34s <= 60s); waiting 35s for gemini-3.1-flash-lite...
+
+  28/92
+  29/92
+  30/92
+  31/92
+  32/92
+  33/92
+  34/92
+  35/92
+  36/92
+  37/92
+  38/92
+  39/92
+  40/92
+  41/92
+  42/92
+  43/92
+  [rate-limit] All Gemini models/keys busy (~29s <= 60s); waiting 30s for gemini-3.1-flash-lite...
+
+  44/92
+  45/92
+  46/92
+  47/92
+  48/92
+  49/92
+  50/92
+  51/92
+  52/92
+  53/92
+  54/92
+  55/92
+  56/92
+  57/92
+  [rate-limit] All Gemini models/keys busy (~33s <= 60s); waiting 34s for gemini-3.1-flash-lite...
+
+  58/92
+  59/92
+  60/92
+  61/92
+  62/92
+  63/92
+  64/92
+  65/92
+  66/92
+  67/92
+  68/92
+  69/92
+  70/92
+  71/92
+  [rate-limit] All Gemini models/keys busy (~31s <= 60s); waiting 32s for gemini-3.1-flash-lite...
+
+  72/92
+  73/92
+  74/92
+  75/92
+  76/92
+  77/92
+  78/92
+  79/92
+  80/92
+  81/92
+  82/92
+  83/92
+  84/92
+  [rate-limit] All Gemini models/keys busy (~35s <= 60s); waiting 36s for gemini-3.1-flash-lite...
+
+  85/92
+  86/92
+  87/92
+  88/92
+  89/92
+  90/92
+  91/92
+  92/92
+
+  [adaptive] 1 unique qualified prospect(s) so far. Analyzing coverage gaps for targeted expansion...
+
+Checking & discovering active subreddits in the archive...
+  skip r/SalesOps (only 1,495 members)
+  skip r/AgencyOwners (not found)
+  skip r/Outbound (only 2,892 members)
+  skip r/Operations (only 8 members)
+  skip r/Staffing (not found)
+  [agent] Discovering real active subreddits from Arctic Shift directory...
+  r/RevOps (7,818 members): 35 posts collected
+  r/Recruiting (223,205 members): 173 posts collected
+  r/SaaSMarketing (41,324 members): 141 posts collected
+  r/SalesDevelopment (27,033 members): 153 posts collected
+  r/B2BMarketing (105,026 members): 97 posts collected
+  r/GrowthMarketing (12,710 members): 110 posts collected
+  r/SmallBusiness (2,570,808 members): 142 posts collected
+
+Embedding 841 posts + 4 intent anchors with gemini-embedding-001 (fallback: @cf/qwen/qwen3-embedding-0.6b) ...
+  [fallback] Gemini embeddings unavailable (gemini_embeddings_exhausted) -> switching to Cloudflare @cf/qwen/qwen3-embedding-0.6b...
+  [discovery] Pool size: 250/841 candidates (strategies: {'semantic': 210, 'intent': 73, 'competitor': 2})
+
+Pass 1 (adaptive-1): screening 250 pool candidates in 25 batch(es) (10/batch, concurrency=2, primary: gemini-3.5-flash-lite) ...
+
+  batch 1/25
+  batch 2/25
+  batch 3/25
+  batch 4/25
+  batch 5/25
+  batch 6/25
+  batch 7/25
+  batch 8/25
+  batch 9/25
+  batch 10/25
+  batch 11/25
+  batch 12/25
+  batch 13/25
+  batch 14/25
+  batch 15/25
+  batch 16/25
+  batch 17/25
+  batch 18/25
+  batch 19/25
+  batch 20/25
+  [rate-limit] All Gemini models/keys busy (~42s <= 60s); waiting 43s for gemini-3.1-flash-lite...
+
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+  batch 21/25
+
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 22/25
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 23/25
+  batch 24/25
+  batch 25/25
+  100 passed Pass 1 broad recall
+Pass 2 (adaptive-1): strict qualification gates + independent audit on 100 candidates (primary: gemini-3.8-flash) ...
+
+  1/100
+  2/100
+  3/100
+  4/100
+  5/100
+  6/100
+  7/100
+  8/100
+  9/100
+  10/100
+  11/100
+  12/100
+  13/100
+  14/100
+  15/100
+  16/100
+  17/100
+  18/100
+  19/100
+  20/100
+  21/100
+  22/100
+  23/100
+  24/100
+  25/100
+  26/100
+  27/100
+  28/100
+  29/100
+  30/100
+  31/100
+  32/100
+  33/100
+  34/100
+  35/100
+  36/100
+  37/100
+  38/100
+  39/100
+  40/100
+  41/100
+  42/100
+  43/100
+  44/100
+  45/100
+  46/100
+  47/100
+  48/100
+  49/100
+  50/100
+  51/100
+  52/100
+  53/100
+  54/100
+  55/100
+  56/100
+  57/100
+  58/100
+  59/100
+  60/100
+  61/100
+  62/100
+  63/100
+  64/100
+  65/100
+  66/100
+  67/100
+  68/100
+  69/100
+  70/100
+  71/100
+  72/100
+  73/100

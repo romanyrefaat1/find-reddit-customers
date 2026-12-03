@@ -1,0 +1,239 @@
+Brain: Gemini (gemini-3.8-flash, fallback: Cloudflare Workers AI) | Retrieval: Gemini (gemini-embedding-001, fallback: @cf/qwen/qwen3-embedding-0.6b)
+
+Reading https://expandi.io ...
+
+Building & sharpening search plan...
+
+Product:  Expandi is an all-in-one sales automation platform that combines LinkedIn automation and email outreach into a single motion with shared inboxes and buying signals.
+Buyer:    B2B Sales Development Manager or Agency Founder trying to scale multi-channel cold outreach across LinkedIn and email without getting accounts banned.
+Looking for people in this situation: "Our outbound team is struggling to keep LinkedIn and email outreach coordinated, and we keep stepping on each other's toes or missing warm replies because we don't have a shared inbox across multiple sender accounts."
+Not counted: B2C e-commerce store owners doing Facebook ads; Solo freelancers looking for inbound clients through SEO and blogging; Enterprise account executives doing purely warm inbound closing; Software engineers building internal customer communication tools
+Subreddits to try: r/sales, r/coldemail, r/leadgeneration, r/startups, r/Entrepreneur, r/saas, r/marketing, r/GrowthHacking, r/smallbusiness, r/B2B_sales, r/digitalmarketing, r/agency
+Keywords: linkedin automation, cold email software, sales engagement platform, outbound automation, multi-channel outreach, shared inbox sales
+Competitors/workarounds: dux-soup, waalaxy, apollo.io, smartlead, lemlist
+
+Checking & discovering active subreddits in the archive...
+  skip r/coldemail (not found)
+  r/sales (615,374 members): 39 posts collected
+  r/leadgeneration (72,735 members): 47 posts collected
+  r/startups (2,154,906 members): 140 posts collected
+  r/Entrepreneur (5,313,224 members): 61 posts collected
+  r/saas (851,575 members): 119 posts collected
+  r/marketing (1,985,156 members): 69 posts collected
+  r/GrowthHacking (163,028 members): 172 posts collected
+  r/smallbusiness (2,570,808 members): 143 posts collected
+
+Embedding 776 posts + 5 intent anchors with gemini-embedding-001 (fallback: @cf/qwen/qwen3-embedding-0.6b) ...
+  [fallback] Gemini embeddings unavailable (rate_limit) -> switching to Cloudflare @cf/qwen/qwen3-embedding-0.6b...
+  [discovery] Pool size: 250/776 candidates (strategies: {'semantic': 250, 'competitor': 2, 'intent': 37})
+
+Pass 1: screening 250 pool candidates in 25 batch(es) (10/batch, concurrency=2, primary: gemini-3.5-flash-lite) ...
+
+  batch 1/25
+  batch 2/25
+  batch 3/25
+  batch 4/25
+  batch 5/25
+  batch 6/25
+  batch 7/25
+  batch 8/25
+  batch 9/25
+  batch 10/25
+  batch 11/25
+  batch 12/25
+  batch 13/25
+  batch 14/25
+  batch 15/25
+  batch 16/25
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  [rate-limit] All Gemini models/keys busy (~59s <= 60s); waiting 60s for gemini-3.1-flash-lite...
+
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 17/25
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 18/25
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+  batch 19/25
+
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+  batch 20/25
+
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 21/25
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 22/25
+  [fallback] Gemini exhausted for pass1 -> switching to Cloudflare Workers AI...
+
+  batch 23/25
+  batch 24/25
+  batch 25/25
+  77 passed Pass 1 broad recall
+Pass 2: strict qualification gates on 77 candidates (primary: gemini-3.8-flash) ...
+
+  1/77
+  2/77
+  3/77
+  4/77
+  5/77
+  6/77
+  7/77
+  8/77
+  9/77
+  10/77
+  11/77
+  12/77
+  13/77
+  14/77
+  15/77
+  16/77
+  17/77
+  18/77
+  19/77
+  20/77
+  21/77
+  22/77
+  23/77
+  24/77
+  25/77
+  26/77
+  27/77
+  28/77
+  29/77
+  30/77
+  31/77
+  32/77
+  33/77
+  [rate-limit] All Gemini models/keys busy (~40s <= 60s); waiting 41s for gemini-3.1-flash-lite...
+
+  34/77
+  35/77
+  36/77
+  37/77
+  38/77
+  39/77
+  40/77
+  41/77
+  42/77
+  43/77
+  44/77
+  45/77
+  [rate-limit] All Gemini models/keys busy (~38s <= 60s); waiting 39s for gemini-3.1-flash-lite...
+
+  46/77
+  47/77
+  48/77
+  49/77
+  50/77
+  51/77
+  52/77
+  53/77
+  54/77
+  55/77
+  56/77
+  57/77
+  58/77
+  59/77
+  60/77
+  [rate-limit] All Gemini models/keys busy (~34s <= 60s); waiting 35s for gemini-3.1-flash-lite...
+
+  61/77
+  62/77
+  63/77
+  64/77
+  65/77
+  66/77
+  67/77
+  68/77
+  69/77
+  70/77
+  71/77
+  72/77
+  73/77
+  74/77
+  [rate-limit] All Gemini models/keys busy (~32s <= 60s); waiting 33s for gemini-3.1-flash-lite...
+
+  75/77
+  76/77
+  77/77
+
+  [agent] Stopping adaptive discovery because screening failed or hit quota limits.
+
+================================================================
+Scanned 1512 recent posts in 8 subreddits (r/sales, r/leadgeneration, r/startups, r/Entrepreneur, r/saas, r/marketing, r/GrowthHacking, r/smallbusiness)
+  -> 790 valid posts  (14 skipped as sensitive)
+  -> 250 multi-strategy candidates  -> 77 pass-1 matches
+  -> 8 qualified discussions across 8 unique potential customers (7 high-intent; 0 dropped for unverified quotes)
+  -> OPPORTUNITY TIER: HIGH-INTENT — 8 qualified discussions across 8 unique potential customers (8 high-scoring) — relevant opportunities discovered.
+================================================================
+
+[8.80/10 | conf:high] r/LeadGeneration  2026-11-18  u/ElletteBarbedor-21  (asking_for_help)
+  Looking for an appointment setting service for b2b outbound after burning out doing it myself
+  why: The user is a B2B founder struggling with the exact multi-channel outreach coordination and domain safety issues that Expandi solves.
+  quote: "I need a setup where they build the prospect lists and handle the daily outreach across email and LinkedIn"
+  angle: Acknowledge the burnout from manual prospecting and domain issues, then suggest that instead of a full agency, a tool like Expandi can provide the control and safety they lacked with their previous rep.
+  https://www.reddit.com/comments/1xzixdp/
+
+[8.55/10 | conf:high] r/GrowthHacking  2026-11-19  u/RochestieRouzet22  (comparing_tools)
+  What’s the cheapest stack that runs LinkedIn and cold email together right now?
+  why: The user is a B2B founder struggling with the exact multi-channel coordination and inbox visibility issues that Expandi solves.
+  quote: "Missed a warm LinkedIn reply for 4 days because I only checked Gmail"
+  angle: Acknowledge the frustration of missing warm replies across channels and mention how a unified inbox specifically prevents that 'missed lead' scenario.
+  https://www.reddit.com/comments/1y0fhpq/
+
+[8.45/10 | conf:high] r/GrowthHacking  2026-11-30  u/TerrenceClub  (asking_for_help)
+  Alternatives to Cold Calling
+  why: The poster is a startup owner seeking modern, effective lead generation alternatives, which aligns with the product's value proposition.
+  quote: "I’m currently looking for more effective ways to reach potential customers and generate new leads"
+  angle: Acknowledge the difficulty of cold calling and suggest how multi-channel automation can provide a more scalable, personal approach than manual outreach.
+  https://www.reddit.com/comments/1y9d9h8/
+
+[8.40/10 | conf:high] r/smallbusiness  2026-12-03  u/kind_sir_007  (complaining)
+  Botdog: Generating reach is not the same as generating business
+  why: The user is a business owner who relies on LinkedIn for lead generation and is currently frustrated by a tool that fails to deliver actual business outcomes.
+  quote: "The platform generated activity, invitations and connections. However, the commercial results fell short of expectations"
+  angle: Acknowledge the frustration of vanity metrics vs. real ROI and offer a perspective on how to track actual buying signals instead of just activity.
+  https://www.reddit.com/comments/1ybtugl/
+
+[8.20/10 | conf:high] r/LeadGeneration  2026-11-20  u/casualboyexplores12  (asking_for_help)
+  What’s the best way to get clients for my agency?
+  why: The user is a B2B agency founder struggling with cold outreach conversion, which is the core problem Expandi solves.
+  quote: "it’s difficult itself to get a meeting with them because they rarely ever reply"
+  angle: Acknowledge the difficulty of getting B2B replies in the current market and suggest focusing on multi-channel sequencing to increase touchpoints.
+  https://www.reddit.com/comments/1y10h64/
+
+[8.10/10 | conf:high] r/GrowthHacking  2026-11-22  u/scorpio369  (asking_for_help)
+  How do you avoid contacting the wrong person when pitching event sponsorships?
+  why: The poster is struggling with the exact coordination and team-visibility issues that Expandi's shared inbox and multi-channel features solve.
+  quote: "I don't want to send the same pitch to different people and make our team look unorganized."
+  angle: Acknowledge the difficulty of multi-stakeholder outreach and suggest how a shared inbox prevents the 'unorganized' perception they are worried about.
+  https://www.reddit.com/comments/1y2rj4e/
+
+[8.05/10 | conf:high] r/GrowthHacking  2026-11-28  u/Careful-Key-1958  (comparing_tools)
+  Bazzly AI Review - Pros & Cons after 30 days
+  why: The user is a SaaS/product team member actively using and critiquing outreach automation tools, and they are currently suffering from the exact 'account ban' pain point Expandi solves.
+  quote: "Account quality is poor, many get banned, which is why they limit open slots"
+  angle: Acknowledge the frustration with account bans in Bazzly and share how Expandi prioritizes account safety and unified inbox management for multi-channel outreach.
+  https://www.reddit.com/comments/1y7rh00/
+
+[7.85/10 | conf:high] r/LeadGeneration  2026-11-18  u/LatterExercise7281  (asking_for_help)
+  Cold emailing isn't working for me. What am I missing?
+  why: The user is a B2B lead generator struggling with outreach performance, which is the core problem Expandi solves.
+  quote: "I've sent hundreds of cold emails over time, and my average result is around 1 reply"
+  angle: Acknowledge the frustration of low reply rates despite manual personalization, and suggest that shifting to a multi-channel approach (LinkedIn + Email) often yields higher engagement than email alone.
+  https://www.reddit.com/comments/1xzqux0/
+
+----------------------------------------------------------------
+AI Telemetry Summary (local estimates; check dash.cloudflare.com for account totals):
+  Gemini HTTP requests: 117 | Cloudflare HTTP requests: 33
+  Requests per stage: {'plan': 4, 'embeddings': 29, 'pass1': 36, 'pass2': 81}
+  Actual models used: cloudflare:@cf/qwen/qwen3-embedding-0.6b, gemini:gemini-3.1-flash-lite, gemini:gemini-3.5-flash-lite
+  Tokens (in/out): 292952 / 34564
+  Estimated Cloudflare neurons: 357.93 | Remaining local daily budget: 2008.05
+  Fell back to Cloudflare: True | Interrupted by quota: False
+----------------------------------------------------------------
+Saved /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23e25d4d5/results.csv, /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23e25d4d5/results.md, and /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a23e25d4d5/log.md

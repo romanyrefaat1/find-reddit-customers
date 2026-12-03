@@ -21,7 +21,6 @@ import { DownloadMenu, triggerTextDownload } from "./download-menu";
 import { ExecutionLog } from "./execution-log";
 import { ProspectsTable } from "./prospects-table";
 import { ResearchReport } from "./research-report";
-import { BetaWaitlistForm } from "../beta/beta-waitlist-form";
 
 interface ResultsWorkspaceProps {
   run: ResearchRun;
@@ -41,6 +40,11 @@ export function ResultsWorkspace({
   const summary = useMemo(() => {
     const rows = parsedCsv.prospects;
     const total = rows.length;
+    const uniqueAuthors = new Set(
+      rows
+        .map((r) => r.author.trim().toLowerCase())
+        .filter((a) => a && a !== "unknown author")
+    ).size;
     const aTier = rows.filter((r) => r.tier === "A").length;
     const scores = rows
       .map((r) => r.score)
@@ -53,7 +57,7 @@ export function ResultsWorkspace({
       (r) => r.ageDays !== null && r.ageDays <= 14
     ).length;
 
-    return { total, aTier, avgScore, recent };
+    return { total, uniqueAuthors, aTier, avgScore, recent };
   }, [parsedCsv.prospects]);
 
   return (
@@ -72,7 +76,7 @@ export function ResultsWorkspace({
       {/* Results header */}
       <Card>
         <CardContent className="flex flex-col justify-between gap-5 p-5 sm:p-6 lg:flex-row lg:items-start">
-          <div className="space-y-2.5 min-w-0 flex-1">
+          <div className="min-w-0 flex-1 space-y-2.5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 text-base font-semibold text-foreground">
                 <Globe className="h-4 w-4 text-primary" />
@@ -82,7 +86,7 @@ export function ResultsWorkspace({
               {run.isDemo && <Badge variant="outline">Demo</Badge>}
             </div>
 
-            <p className="text-sm leading-relaxed text-muted-foreground max-w-3xl">
+            <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
               {run.targetAudience}
             </p>
 
@@ -93,7 +97,10 @@ export function ResultsWorkspace({
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Activity className="h-3.5 w-3.5 text-primary" />
-                {summary.total} prospects found
+                {summary.total} qualified discussions
+                {summary.uniqueAuthors > 0
+                  ? ` (${summary.uniqueAuthors} unique prospects)`
+                  : ""}
               </span>
             </div>
           </div>
@@ -108,9 +115,9 @@ export function ResultsWorkspace({
       {deliverables.resultsCsv && summary.total > 0 && (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div className="rounded-lg border border-border bg-surface p-4">
-            <p className="text-xs text-muted-foreground">Total prospects</p>
+            <p className="text-xs text-muted-foreground">Unique prospects</p>
             <p className="mt-1 font-mono text-xl font-semibold text-foreground">
-              {summary.total}
+              {summary.uniqueAuthors || summary.total}
             </p>
           </div>
           <div className="rounded-lg border border-border bg-surface p-4">
@@ -135,18 +142,7 @@ export function ResultsWorkspace({
           </div>
         </div>
       )}
-<div className="mb-3 space-y-1">
-  <h3 className="text-lg font-semibold text-foreground">
-    Want this for your own product? Save your spot.
-  </h3>
-  <p className="text-sm text-muted-foreground">
-    You just saw real Reddit posts from people asking for exactly what you
-    sell. Leave your email and we'll let you run unlimited research on your
-    own site, with new prospects found as they post.
-  </p>
-</div>
 
-<BetaWaitlistForm />
       {/* Three-tab deliverables workspace */}
       <Tabs defaultValue="prospects" className="w-full">
         <TabsList className="w-full justify-start overflow-x-auto sm:w-auto">

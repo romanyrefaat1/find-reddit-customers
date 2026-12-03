@@ -43,7 +43,7 @@ def _summarize_csv(csv_text: str) -> tuple[int, int, Optional[float]]:
     for row in reader:
         total += 1
         tier = (row.get("tier") or "").strip().upper()
-        lead_tier = (row.get("lead_tier") or "").strip().lower()
+        lead_tier = (row.get("priority_tier") or row.get("lead_tier") or "").strip().lower()
         raw_score = (row.get("score") or "").strip()
         score_val: Optional[float] = None
         if raw_score:

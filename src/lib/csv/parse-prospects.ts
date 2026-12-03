@@ -12,7 +12,8 @@ function parseOptionalNumber(val: string | undefined): number | null {
 function parseReviewFlags(
   rawFlags: string | undefined,
   duplicateFlag: string | null,
-  validationStatus: string | null
+  validationStatus: string | null,
+  authorPostCount: number | null
 ): string[] {
   const flags: string[] = [];
   if (
@@ -24,9 +25,11 @@ function parseReviewFlags(
   ) {
     flags.push(
       duplicateFlag.trim().toLowerCase() === "true"
-        ? "Possible duplicate conversation"
+        ? "Same author has another overlapping discussion"
         : duplicateFlag.trim()
     );
+  } else if (authorPostCount !== null && authorPostCount > 1) {
+    flags.push(`Author appears in ${authorPostCount} qualified discussions`);
   }
 
   if (rawFlags && rawFlags.trim()) {
@@ -87,9 +90,17 @@ function normalizeIntent(rawIntent: string | undefined): string {
   return trimmed;
 }
 
+function parseListField(val: string | undefined): string[] {
+  if (!val || !val.trim()) return [];
+  return val
+    .split(/[;,]/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
 /**
  * Parses results.csv using Papa Parse.
- * Tolerates missing optional columns, additional future columns, and agent.py's lead_tier format.
+ * Supports both v8.0 5-dimension scoring columns and legacy 4-factor columns.
  */
 export function parseProspectsCsv(
   csvText: string | null | undefined
@@ -147,6 +158,12 @@ export function parseProspectsCsv(
     const eqWeight = parseOptionalNumber(row.evidence_quality_weight);
     const eqContrib = parseOptionalNumber(row.evidence_quality_contribution);
 
+    // v8.0 5-dimension fields
+    const buyerFit = parseOptionalNumber(row.buyer_fit);
+    const problemRelevance = parseOptionalNumber(row.problem_relevance);
+    const buyingIntentScore = parseOptionalNumber(row.buying_intent);
+    const solutionFit = parseOptionalNumber(row.solution_fit);
+
     const contribs = [ppfContrib, spiContrib, recContrib, eqContrib].filter(
       (c): c is number => c !== null
     );
@@ -162,10 +179,12 @@ export function parseProspectsCsv(
 
     const duplicateFlag = row.duplicate_flag?.trim() || null;
     const sourceValidationStatus = row.source_validation_status?.trim() || null;
+    const authorPostCount = parseOptionalNumber(row.author_post_count);
     const reviewFlags = parseReviewFlags(
       row.review_flags,
       duplicateFlag,
-      sourceValidationStatus
+      sourceValidationStatus,
+      authorPostCount
     );
 
     const subredditRaw = row.subreddit?.trim() || "";
@@ -189,7 +208,7 @@ export function parseProspectsCsv(
       id: `prospect-${i + 1}-${row.rank?.trim() || i + 1}`,
       rank: parsedRank ?? i + 1,
       score,
-      tier: normalizeTier(row.tier, row.lead_tier),
+      tier: normalizeTier(row.tier, row.priority_tier ?? row.lead_tier),
       originalScore: parseOptionalNumber(row.original_score),
       sim: parseOptionalNumber(row.sim),
       date: dateVal,
@@ -215,6 +234,22 @@ export function parseProspectsCsv(
       evidenceQualityScore: eqScore,
       evidenceQualityWeight: eqWeight,
       evidenceQualityContribution: eqContrib,
+      buyerFit,
+      problemRelevance,
+      buyingIntentScore,
+      solutionFit,
+      confidence: row.confidence?.trim() || null,
+      intentClassification: row.intent_classification?.trim() || null,
+      opportunityTiming: row.opportunity_timing?.trim() || null,
+      outreachRecommendation: row.outreach_recommendation?.trim() || null,
+      problemExperienced: row.problem_experienced?.trim() || null,
+      whyQualifies: row.why_qualifies?.trim() || null,
+      productConnection: row.product_connection?.trim() || null,
+      connectionType: row.connection_type?.trim() || null,
+      evidenceEstablishes: row.evidence_establishes?.trim() || null,
+      evidenceDoesNotEstablish: row.evidence_does_not_establish?.trim() || null,
+      retrievalStrategies: parseListField(row.retrieval_strategies),
+      authorPostCount,
       duplicateFlag,
       reviewFlags,
       rankingRationale: row.ranking_rationale?.trim() || null,

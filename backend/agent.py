@@ -1,30 +1,20 @@
 #!/usr/bin/env python3
 """
-lead_finder.py  (v7.3 - Real Subreddit Discovery + Gemini + Cloudflare Workers AI Fallback)
+lead_finder.py  (v8.1 - Qualification Accuracy, Independent Audit & Discovery Reliability)
 Paste a product link + who it's for. The agent:
 1. loads GEMINI_API_KEY and CLOUDFLARE_* credentials from .env (if present) and reads the product site,
-2. works out the SPECIFIC situation a buyer is in, generates realistic "dream buyer posts",
-   and automatically critiques & sharpens its own plan if the problem is too broad,
-3. validates LLM-suggested subreddits AND discovers real, high-member subreddits via
-   Arctic Shift /subreddits/search so dead/hallucinated subreddits never waste a run,
+2. builds Product Intelligence & Search Strategy (keywords, competitors, intent phrases, subreddits),
+3. validates LLM-suggested subreddits AND discovers real, high-member subreddits via Arctic Shift,
 4. pulls recent posts from the last 30 days (paginated without brittle keyword filters),
-5. ranks posts by semantic similarity using Gemini (gemini-embedding-001) by default,
-   resuming from the exact unembedded posts on fallback without re-embedding or mixing vector spaces,
-6. judges top candidates in two passes:
-   - Pass 1: batched (10 posts/request, 2 concurrent batches) with inclusive recall
-     (gemini-3.5-flash-lite -> @cf/zai-org/glm-4.7-flash),
-   - Pass 2: individual strict buyer verification (gemini-3.8-flash -> @cf/google/gemma-4-26b-a4b-it),
-7. if fewer than 2 confirmed buyers are found (and screening did not fail), automatically pivots to fresh real subreddits,
-8. saves a run log to data/<startup-name>/log.md and top results to data/<startup-name>/results.md.
-
-Setup:
-    python3 -m venv .venv && source .venv/bin/activate
-    pip install requests
-    # Put GEMINI_API_KEY=... and CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID in .env
-    python agent.py
-    python agent.py "https://x.com freelance designers who can't find clients r/freelance"
-Flags: --brain auto|gemini|cloudflare   --gemini-model gemini-3.8-flash
-       --subs a,b   --max 100   --pages 2   --page page.txt   --yes   --name startup   --data-dir data
+5. runs Level A Multi-Strategy Candidate Discovery (semantic + keyword + intent + competitor),
+   preserving partial Gemini embeddings on fallback without mixing vector spaces,
+6. runs Pass 1 inclusive batch screening (10 posts/request, 2 concurrent batches),
+7. runs Level B Strict Qualification Gates (buyer, problem, solution, evidence, intent) +
+   independent 5-dimension weighted scoring (25/30/25/15/5) + evidence consistency checks,
+8. deduplicates posts and groups opportunities by Reddit author to distinguish qualified discussions
+   from unique potential customers,
+9. runs an adaptive discovery loop when coverage gaps exist and stops when new rounds stop yielding,
+10. saves log.md, results.md, and results.csv with full qualification reasoning and telemetry.
 """
 import argparse
 import csv
@@ -36,7 +26,7 @@ import sys
 import threading
 import time
 import uuid
-from collections import Counter
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from html import unescape
@@ -120,24 +110,42 @@ CLOUDFLARE_NEURON_RATES = {
 DEFAULT_CF_DAILY_NEURON_BUDGET = 4000
 CF_USAGE_FILE = Path(__file__).resolve().parent / ".cloudflare_usage.json"
 
-# Pass 1 permanent batching & concurrency configuration
+# Retrieval, batching, and adaptive search configuration
+DEFAULT_CANDIDATE_POOL = 250
+SEMANTIC_POOL_RATIO = 0.70
 PASS1_BATCH_SIZE = 10
 PASS1_CONCURRENCY = 2
+MAX_ADAPTIVE_ROUNDS = 2
+VALID_INTENT_CLASSIFICATIONS = {"explicit", "strong_inferred", "weak_inferred"}
+
+# Scoring weights (must sum to 1.00)
+SCORING_WEIGHTS = {
+    "buyer_fit": 0.25,
+    "problem_relevance": 0.30,
+    "buying_intent": 0.25,
+    "solution_fit": 0.15,
+    "recency": 0.05,
+}
 
 ARCTIC = "https://arctic-shift.photon-reddit.com/api"
 BROWSER_UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 DAYS = 30
-MIN_SCORE = 6
-MIN_MEMBERS = 3000       # ignore tiny subreddits the model hallucinated
+MIN_SCORE = 6.0
+MIN_MEMBERS = 3000
 MAX_SUBS = 8
-THIN_PAGE = 400          # fewer readable characters than this = ask the user to paste the page
+THIN_PAGE = 400
 GOOD_INTENTS = {"asking_for_help", "complaining", "comparing_tools"}
 FIELDS = "id,title,selftext,subreddit,author,created_utc,score,num_comments,url"
 SENSITIVE = re.compile(
     r"\b(cancer|chemo\w*|heart failure|diagnos\w+|terminal(ly)?|hospice|suicid\w+|self[- ]harm|"
     r"depress(ed|ion)|funeral|passed away|died|bereave\w*|grie(f|ving)|divorc\w+|bankrupt\w*|"
     r"evict\w+|homeless|abus(e|ed|ive)|assault\w*|rehab|addict\w*|overdose|miscarriage)\b", re.I)
+
+INTENT_SIGNAL_RE = re.compile(
+    r"\b(looking for|alternative to|alternatives to|recommend|recommendation|anyone use|"
+    r"what do you use|what fits|which tool|switched from|frustrated with|tired of|"
+    r"hate using|struggling with|help me find|suggestions for)\b", re.I)
 
 ACTIVE_BRAIN = "gemini"
 ACTIVE_GEMINI_MODEL = GEMINI_MODEL
@@ -401,12 +409,11 @@ def _gemini_keys():
     return keys
 
 
-_PAIR_COOLDOWN = {}   # (key_name, model_name) -> unix timestamp when usable again
-_DEAD_MODELS = set()  # model names returning 404/unsupported
+_PAIR_COOLDOWN = {}
+_DEAD_MODELS = set()
 
 
 def _parse_retry_after(resp):
-    """Extract wait seconds from a 429 response (Retry-After header, retryDelay, or message)."""
     ra = resp.headers.get("Retry-After")
     if ra:
         try:
@@ -492,7 +499,7 @@ def _cloudflare_json(system, user, task="pass2", max_tokens=None, fallback_reaso
         return None
 
     est_in = _estimate_tokens_from_texts([system, user])
-    est_out = max_tokens or (450 if task == "pass1" else 350)
+    est_out = max_tokens or (450 if task == "pass1" else 550)
     reserved_neurons = estimate_cf_neurons(model_name, est_in, est_out)
 
     url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1/chat/completions"
@@ -686,10 +693,6 @@ def llm_json(system, user, retries=2, num_predict=None, task="plan"):
 
 # ----------------------------------------------------------- Embeddings ----
 def _gemini_embed_partial(texts, model_name, api_key, batch_size=50):
-    """
-    Embeds `texts` batch by batch, returning (partial_vecs, err, wait_s).
-    If batch N fails mid-run, `partial_vecs` preserves all vectors from batches 0..N-1!
-    """
     if not api_key or not texts:
         return [], "missing_key", 0.0
     url = f"{GEMINI_API_BASE}/{model_name}:batchEmbedContents?key={api_key}"
@@ -864,11 +867,6 @@ def _cloudflare_embed_texts(texts, batch_size=32, fallback_reason=None):
 
 
 def _gemini_embed_partition(anchors, posts, batch_size=50):
-    """
-    Attempts to embed `anchors + posts` on a single Gemini embedding model,
-    resuming from the exact unembedded index across multiple Gemini keys or short cooldowns!
-    Returns (model_used, anchor_vecs, embedded_posts_with_vecs, remaining_posts, last_err).
-    """
     keys = _gemini_keys()
     if ACTIVE_BRAIN != "gemini" or not keys:
         return None, None, [], list(posts), "gemini_disabled"
@@ -879,10 +877,9 @@ def _gemini_embed_partition(anchors, posts, batch_size=50):
     last_err = None
 
     for mname in models:
-        # Track partial progress within THIS specific Gemini model's vector space
         anchor_vecs = None
         embedded_post_vecs = []
-        cursor = 0  # number of posts already embedded in `mname`
+        cursor = 0
         short_waits = []
         now = time.time()
 
@@ -919,7 +916,6 @@ def _gemini_embed_partition(anchors, posts, batch_size=50):
                     _PAIR_COOLDOWN[(key_name, mname)] = time.time() + max(wait_s, 15.0)
                 short_waits.append((wait_s, key_name, api_key))
 
-        # If we have a short wait <= 60s on this model, wait once and resume from `cursor`
         if short_waits and cursor < len(posts):
             wait_s, key_name, api_key = min(short_waits, key=lambda x: x[0])
             if wait_s <= 60:
@@ -947,7 +943,6 @@ def _gemini_embed_partition(anchors, posts, batch_size=50):
                 if cursor >= len(posts) and anchor_vecs is not None:
                     return mname, anchor_vecs, list(zip(posts, embedded_post_vecs)), [], None
 
-        # If this model embedded at least some posts (with anchors), preserve that partial partition!
         if anchor_vecs is not None and embedded_post_vecs:
             return (
                 mname,
@@ -961,7 +956,6 @@ def _gemini_embed_partition(anchors, posts, batch_size=50):
 
 
 def embed_texts(texts, embed_model=None, batch_size=32):
-    """Backward-compatible helper for flat text lists."""
     if not texts:
         return None
     keys = _gemini_keys()
@@ -969,7 +963,7 @@ def embed_texts(texts, embed_model=None, batch_size=32):
         with _LLM_STATE_LOCK:
             dead = set(_DEAD_MODELS)
         for mname in [m for m in GEMINI_EMBED_MODELS if m not in dead]:
-            for key_name, api_key in keys:
+            for _, api_key in keys:
                 vecs, err, _ = _gemini_embed_partial(texts, mname, api_key)
                 if err is None and len(vecs) == len(texts):
                     return vecs
@@ -989,7 +983,6 @@ def truthy(v):
 
 # ------------------------------------------------------------ website ------
 def fetch_site(url):
-    """Returns (text, problem). problem is None when the page was read properly."""
     try:
         r = requests.get(url, headers={"User-Agent": BROWSER_UA}, timeout=15)
     except requests.RequestException as e:
@@ -1064,15 +1057,31 @@ def _normalize_plan(plan):
     examples = [e for e in raw_ex if len(e) >= 20]
     raw_sq = _as_list(plan.get("subreddit_queries", []), r"[,;\n]+")
     sub_queries = [re.sub(r"[^a-z0-9 ]", "", q.lower()).strip() for q in raw_sq]
+    keywords = [k.lower() for k in _as_list(plan.get("keywords", []), r"[,;\n]+") if len(k.strip()) >= 3][:8]
+    competitors = [c.lower() for c in _as_list(plan.get("competitors", []), r"[,;\n]+") if len(c.strip()) >= 2][:6]
+    intent_phrases = [p.lower() for p in _as_list(plan.get("intent_phrases", []), r"[,;\n]+") if len(p.strip()) >= 4][:6]
+    not_buyers = _as_list(plan.get("not_buyers", []))[:6]
+    excluded_buyers = _as_list(plan.get("excluded_buyers", []))[:6] or not_buyers
     return {
         "product": str(plan.get("product", "")).strip(),
         "buyer": str(plan.get("buyer", "")).strip(),
         "specific_problem": str(plan["specific_problem"]).strip(),
-        "not_buyers": _as_list(plan.get("not_buyers", []))[:5],
+        "capabilities": _as_list(plan.get("capabilities", []))[:8],
+        "solved_problems": _as_list(plan.get("solved_problems", []))[:8],
+        "intended_situations": _as_list(plan.get("intended_situations", []))[:6],
+        "unsolved_problems": _as_list(plan.get("unsolved_problems", []))[:6],
+        "excluded_buyers": excluded_buyers,
+        "better_fit_use_cases": _as_list(plan.get("better_fit_use_cases", []))[:6],
+        "not_buyers": not_buyers,
         "generic": truthy(plan.get("generic")),
         "subreddits": [s for s in dict.fromkeys(subs) if s],
         "subreddit_queries": [q for q in dict.fromkeys(sub_queries) if len(q) >= 3][:6],
         "example_posts": examples[:4],
+        "keywords": list(dict.fromkeys(keywords)),
+        "competitors": list(dict.fromkeys(competitors)),
+        "intent_phrases": list(dict.fromkeys(intent_phrases)),
+        "has_coverage_gaps": truthy(plan.get("has_coverage_gaps", True)),
+        "gap_reason": str(plan.get("gap_reason", "")).strip(),
     }
 
 
@@ -1088,31 +1097,37 @@ Return JSON with keys:
 "product": what it does, one sentence,
 "buyer": the specific person who would pay (role + situation),
 "specific_problem": ONE common, realistic situation this buyer posts about on Reddit right before buying—include both problem complaints AND active fitment/recommendation questions (ignore any founder tech stack like Next.js, TypeScript, or Stripe),
+"capabilities": JSON array of 3-6 specific product capabilities (concrete features, not generic benefits),
+"solved_problems": JSON array of 3-6 specific problems directly solved by those capabilities,
+"intended_situations": JSON array of 3-5 concrete situations where the intended buyer needs this product,
+"unsolved_problems": JSON array of 3-5 adjacent problems this product does NOT solve (e.g. done-for-you agency services if it's self-serve software, or general business growth coaching),
+"excluded_buyers": JSON array of 4-5 specific buyer types who would NOT buy this product,
+"better_fit_use_cases": JSON array of 3-4 use cases where this product is genuinely a better fit than alternatives,
 "not_buyers": JSON array of 4 strings describing people who would NOT buy,
 "generic": true if the problem is so broad that thousands of unrelated people would say they have it
   (like "get more visibility" or "save money"), otherwise false,
 "subreddits": JSON array of 12 real, well-known, active subreddit names (no "r/"). Include competitor/tool
-  communities if users are fleeing a specific competitor—NEVER invent
-  compound names like AIandMemory or AIChatExperiences,
-"subreddit_queries": JSON array of 5 short 1-word search terms (e.g. "character", "companion", "replika") to
-  discover real active subreddits in Reddit's directory,
+  communities if users are fleeing a specific competitor—NEVER invent compound names,
+"subreddit_queries": JSON array of 5 short 1-word search terms to discover real active subreddits in Reddit's directory,
+"keywords": JSON array of 6 specific product/problem/fitment terms buyers actually write in posts,
+"competitors": JSON array of 3-5 competing tools, brands, or clunky workarounds buyers complain about or replace,
+"intent_phrases": JSON array of 5 short phrases buyers use when asking for recommendations, fitment, or alternatives,
 "example_posts": JSON array of 4 realistic, natural Reddit posts (title + 2-3 casual sentences each) that a real
   buyer in this exact situation would write—using everyday language, NOT marketing buzzwords."""
-    plan = llm_json(system, user, num_predict=900, task="plan")
+    plan = llm_json(system, user, num_predict=1300, task="plan")
     if not plan or not plan.get("subreddits") or not plan.get("specific_problem"):
         sys.exit("The model didn't return a usable plan. Try again or rephrase the audience.")
     return _normalize_plan(plan)
 
 
 def sharpen_plan(page_text, audience, plan, max_rounds=2):
-    """Agentic self-critique: if the plan is too broad/generic, automatically narrow it to a concrete trigger."""
     history = []
     for round_idx in range(1, max_rounds + 1):
         if not plan["generic"] and len(plan["example_posts"]) >= 3:
             break
         print(f"  [agent] Plan is too broad ('{plan['specific_problem'][:65]}...'). Auto-sharpening (round {round_idx})...")
         system = ("You are a sharp Reddit lead-gen strategist. Fix broad, unsearchable buyer problems "
-                  "into concrete, niche triggers people actually post about. JSON only.")
+                  "into concrete triggers people actually post about. JSON only.")
         user = f"""PRODUCT PAGE:
 {page_text or '(none)'}
 
@@ -1122,18 +1137,13 @@ CURRENT PLAN (TOO BROAD / GENERIC):
 - Product: {plan['product']}
 - Buyer: {plan['buyer']}
 - Specific situation: {plan['specific_problem']}
+- Capabilities: {'; '.join(plan.get('capabilities', []))}
 - Subreddits: {', '.join(plan['subreddits'])}
 
-Why this fails: people on Reddit rarely post generic wishes like "I need more visibility" or "I want to save money"
-in a way that fits a specific tool. Instead, they post about a CONCRETE trigger, workaround, competitor complaint,
-or experiment they are actively trying.
-
-Rewrite the plan so it targets a SPECIFIC, high-intent Reddit post situation that directly points to this product.
-Only list REAL, well-known active subreddits (including competitor communities where users complain or ask for
-alternatives). Never invent compound subreddit names.
+Rewrite the plan so it targets a SPECIFIC, high-intent Reddit post situation (complaint, fitment question, or tool comparison) that directly points to this product.
 Return the exact same JSON schema:
-"product", "buyer", "specific_problem", "not_buyers", "generic", "subreddits", "subreddit_queries", "example_posts"."""
-        refined = llm_json(system, user, num_predict=900, task="critique")
+"product", "buyer", "specific_problem", "capabilities", "solved_problems", "intended_situations", "unsolved_problems", "excluded_buyers", "better_fit_use_cases", "not_buyers", "generic", "subreddits", "subreddit_queries", "keywords", "competitors", "intent_phrases", "example_posts"."""
+        refined = llm_json(system, user, num_predict=1300, task="critique")
         if not refined or not refined.get("subreddits") or not refined.get("specific_problem"):
             break
         history.append(f"Round {round_idx}: \"{plan['specific_problem']}\" -> \"{refined['specific_problem']}\"")
@@ -1142,26 +1152,44 @@ Return the exact same JSON schema:
     return plan
 
 
-def pivot_plan(page_text, audience, plan, searched_subs, found_count):
-    """Agentic second-pass pivot when the first search yields too few leads."""
-    print(f"\n  [agent] Only {found_count} confirmed lead(s) found. Pivoting to fresh subreddits and a sharper angle...")
-    system = ("You are an autonomous lead-finder agent. Your first Reddit search yielded too few buyers. "
-              "Pivot to a different, sharper buyer angle and fresh REAL subreddits not yet searched. JSON only.")
+def pivot_plan(page_text, audience, plan, searched_subs, found_count, discovery_history=None):
+    """Adaptive discovery: analyze explored angles, yields, and coverage gaps for targeted expansion."""
+    print(f"\n  [adaptive] {found_count} unique qualified prospect(s) so far. Analyzing coverage gaps for targeted expansion...")
+    system = ("You are an autonomous customer-discovery strategist. Inspect explored angles, yields, and unsuccessful searches "
+              "to decide if meaningful unexplored buyer angles or subreddits remain. JSON only.")
+    history_lines = []
+    for h in (discovery_history or []):
+        history_lines.append(
+            f"- Angle: \"{h.get('angle', '')}\" | Subs: {', '.join(h.get('subreddits', [])) or 'none'} | "
+            f"Qualified: {h.get('qualified_count', 0)} | Unique new: {h.get('new_unique', 0)} | "
+            f"Strategies: {h.get('strategy_counts', {})}"
+        )
+    history_block = "\n".join(history_lines) if history_lines else "(initial round only)"
     user = f"""PRODUCT PAGE:
 {page_text or '(none)'}
 
 AUDIENCE: {audience}
-PREVIOUS ANGLE:
-- Buyer: {plan['buyer']}
-- Specific situation: {plan['specific_problem']}
+CURRENT PRODUCT INTELLIGENCE:
+- Product: {plan['product']}
+- Capabilities: {'; '.join(plan.get('capabilities', []))}
+- Unsolved problems: {'; '.join(plan.get('unsolved_problems', []))}
 - Already searched subreddits (DO NOT repeat these): {', '.join(searched_subs)}
 
-Propose a DIFFERENT concrete buyer angle or competitor-alternative angle for this exact product, and 12 NEW REAL
-active subreddits (excluding the already-searched ones) where those people ask for help, compare tools, or complain.
+EXPLORED ANGLES & YIELD HISTORY (including low/zero-yield angles):
+{history_block}
+
+Decide whether meaningful unexplored buyer angles or real active subreddits remain.
+If NO meaningful coverage gaps remain, set "has_coverage_gaps": false and explain why in "gap_reason".
+Otherwise set "has_coverage_gaps": true and propose an unexplored buyer problem angle, niche terminology, or competitor-alternative angle plus 12 NEW REAL active subreddits (excluding already-searched ones).
 Return JSON with keys:
-"product", "buyer", "specific_problem", "not_buyers", "generic", "subreddits", "subreddit_queries", "example_posts"."""
-    out = llm_json(system, user, num_predict=900, task="pivot")
-    if not out or not out.get("subreddits") or not out.get("specific_problem"):
+"has_coverage_gaps", "gap_reason", "product", "buyer", "specific_problem", "capabilities", "solved_problems", "intended_situations", "unsolved_problems", "excluded_buyers", "better_fit_use_cases", "not_buyers", "generic", "subreddits", "subreddit_queries", "keywords", "competitors", "intent_phrases", "example_posts"."""
+    out = llm_json(system, user, num_predict=1300, task="pivot")
+    if not out:
+        return None
+    if not truthy(out.get("has_coverage_gaps", True)):
+        print(f"  [adaptive] No meaningful coverage gaps remain: {out.get('gap_reason', 'exhausted relevant angles')}")
+        return None
+    if not out.get("subreddits") or not out.get("specific_problem"):
         return None
     pivoted = _normalize_plan(out)
     already = {s.lower() for s in searched_subs}
@@ -1173,14 +1201,18 @@ def print_plan(plan):
     print(f"\nProduct:  {plan['product']}")
     print(f"Buyer:    {plan['buyer']}")
     print(f"Looking for people in this situation: \"{plan['specific_problem']}\"")
+    if plan.get("capabilities"):
+        print(f"Capabilities: {'; '.join(plan['capabilities'][:4])}")
+    if plan.get("unsolved_problems"):
+        print(f"Does not solve: {'; '.join(plan['unsolved_problems'][:3])}")
     print(f"Not counted: {'; '.join(plan['not_buyers'])}")
     print(f"Subreddits to try: {', '.join('r/' + s for s in plan['subreddits'])}")
-    if plan.get("subreddit_queries"):
-        print(f"Directory discovery terms: {', '.join(plan['subreddit_queries'])}")
+    if plan.get("keywords"):
+        print(f"Keywords: {', '.join(plan['keywords'])}")
+    if plan.get("competitors"):
+        print(f"Competitors/workarounds: {', '.join(plan['competitors'])}")
     if plan.get("_refinements"):
         print(f"Auto-refined {len(plan['_refinements'])}x to sharpen targeting.")
-    if plan["generic"]:
-        print("\n  ! WARNING: this problem is still broad. Expect fewer high-precision leads.")
 
 
 def confirm_plan(page_text, audience, plan, interactive):
@@ -1202,7 +1234,7 @@ class Archive:
 
     def __init__(self):
         self.s = requests.Session()
-        self.s.headers["User-Agent"] = "lead-finder/0.7.3 (personal research script)"
+        self.s.headers["User-Agent"] = "lead-finder/0.8.0 (personal research script)"
         self.errors = set()
 
     def _get(self, path, params, tries=3):
@@ -1240,7 +1272,6 @@ class Archive:
         return None
 
     def sub_members(self, name):
-        """Members, 0 if not in the archive, None if the lookup failed."""
         data = self._get("/subreddits/search", {"subreddit": name, "limit": 1}, tries=2)
         if data is None:
             return None
@@ -1248,7 +1279,6 @@ class Archive:
         return (items[0].get("subscribers") or 1) if items else 0
 
     def search_subreddits(self, prefix, limit=15):
-        """Discover real subreddits matching a prefix/term in Arctic Shift."""
         data = self._get("/subreddits/search", {"subreddit_prefix": prefix, "limit": limit}, tries=2)
         if not data:
             return []
@@ -1265,7 +1295,6 @@ class Archive:
         return out
 
     def posts_paginated(self, sub, pages=2):
-        """Fetch recent posts from a subreddit without keyword filtering."""
         cutoff = int(time.time() - DAYS * 86400)
         all_items = []
         before = None
@@ -1286,7 +1315,6 @@ class Archive:
 
 
 def discover_subreddits(arc, plan, forced, already_searched=None):
-    """Validate LLM-suggested subreddits and auto-discover real active ones if too few exist."""
     excluded = {s.lower() for s in (already_searched or [])}
     verified = []
     seen_lower = set(excluded)
@@ -1333,7 +1361,6 @@ def discover_subreddits(arc, plan, forced, already_searched=None):
 
 
 def collect(arc, plan, own_host, forced, pages=2, seen_ids=None, already_searched=None):
-    """Pull recent posts from verified active subreddits without brittle keyword gating."""
     cutoff = time.time() - DAYS * 86400
     posts, searched, seen = {}, [], set(seen_ids or set())
     newly_seen = set()
@@ -1345,7 +1372,8 @@ def collect(arc, plan, own_host, forced, pages=2, seen_ids=None, already_searche
                 continue
             body = d.get("selftext") or ""
             title = d.get("title") or ""
-            if d.get("created_utc", 0) < cutoff or d.get("author") in (None, "[deleted]", "AutoModerator"):
+            author_clean = (d.get("author") or "").strip()
+            if d.get("created_utc", 0) < cutoff or not author_clean or author_clean in ("[deleted]", "AutoModerator"):
                 continue
             if body in ("[removed]", "[deleted]"):
                 continue
@@ -1356,8 +1384,9 @@ def collect(arc, plan, own_host, forced, pages=2, seen_ids=None, already_searche
                 continue
             posts.setdefault(pid, {
                 "id": pid, "title": title, "body": body,
-                "subreddit": d.get("subreddit", ""), "author": d.get("author", ""),
+                "subreddit": d.get("subreddit", ""), "author": author_clean,
                 "created": d.get("created_utc", 0), "sim": 0.0,
+                "retrieval_strategies": [],
                 "url": f"https://www.reddit.com/comments/{pid}/",
             })
 
@@ -1377,15 +1406,33 @@ def collect(arc, plan, own_host, forced, pages=2, seen_ids=None, already_searche
     return list(posts.values())
 
 
-# --------------------------------------------------- semantic & judging ----
+# ----------------------------------------- Level A: Multi-Strategy Pool ----
 def profile_block(plan, audience):
-    return (f"PRODUCT: {plan['product']}\nBUYER: {plan['buyer']}\n"
-            f"SPECIFIC SITUATION: {plan['specific_problem']}\n"
-            f"NOT BUYERS: {'; '.join(plan['not_buyers'])}\nAUDIENCE (user's words): {audience}")
+    parts = [
+        f"PRODUCT: {plan['product']}",
+        f"BUYER: {plan['buyer']}",
+        f"SPECIFIC SITUATION: {plan['specific_problem']}",
+    ]
+    if plan.get("capabilities"):
+        parts.append(f"PRODUCT CAPABILITIES: {'; '.join(plan['capabilities'])}")
+    if plan.get("solved_problems"):
+        parts.append(f"PROBLEMS DIRECTLY SOLVED: {'; '.join(plan['solved_problems'])}")
+    if plan.get("intended_situations"):
+        parts.append(f"INTENDED BUYER SITUATIONS: {'; '.join(plan['intended_situations'])}")
+    if plan.get("unsolved_problems"):
+        parts.append(f"PROBLEMS PRODUCT DOES NOT SOLVE: {'; '.join(plan['unsolved_problems'])}")
+    if plan.get("excluded_buyers"):
+        parts.append(f"EXCLUDED BUYER TYPES: {'; '.join(plan['excluded_buyers'])}")
+    if plan.get("competitors"):
+        parts.append(f"COMPETITORS / ALTERNATIVES: {'; '.join(plan['competitors'])}")
+    if plan.get("better_fit_use_cases"):
+        parts.append(f"BETTER-FIT USE CASES: {'; '.join(plan['better_fit_use_cases'])}")
+    parts.append(f"NOT BUYERS: {'; '.join(plan.get('not_buyers', []))}")
+    parts.append(f"AUDIENCE (user's words): {audience}")
+    return "\n".join(parts)
 
 
-def _score_partition(anchor_vecs, post_vec_pairs):
-    """Score and rank posts strictly within a single consistent embedding model space."""
+def _score_partition(anchor_vecs, post_vec_pairs, provider="unknown", model="unknown"):
     if not anchor_vecs or not post_vec_pairs:
         return []
     dims = {len(v) for v in anchor_vecs} | {len(pv) for _, pv in post_vec_pairs}
@@ -1394,20 +1441,17 @@ def _score_partition(anchor_vecs, post_vec_pairs):
     scored = []
     for p, pv in post_vec_pairs:
         p["sim"] = max(cosine_sim(pv, av) for av in anchor_vecs)
+        p["embedding_provider"] = provider
+        p["embedding_model"] = model
         scored.append(p)
     scored.sort(key=lambda p: (-p["sim"], -p["created"]))
+    n = len(scored)
+    for idx, p in enumerate(scored):
+        p["sim_percentile"] = 1.0 if n == 1 else round(1.0 - (idx / (n - 1)), 6)
     return scored
 
 
 def rank_semantic(plan, posts, embed_model, max_posts):
-    """
-    Rank posts by semantic similarity without ever mixing incompatible vector spaces:
-    1. Try Gemini embeddings (resuming across keys/short waits on the same model).
-    2. If Gemini stops mid-run, keep Partition A (Gemini-ranked) and embed ONLY the remaining
-       unembedded posts + anchors on Cloudflare (Partition B).
-    3. Merge Partition A and Partition B proportionally to their sizes (percentile-equivalent),
-       preserving Partition A even if Cloudflare fails/hits budget on Partition B!
-    """
     if not posts:
         return []
     anchors = [plan["specific_problem"]] + plan.get("example_posts", [])
@@ -1418,7 +1462,7 @@ def rank_semantic(plan, posts, embed_model, max_posts):
     )
     print(f"\nEmbedding {len(posts)} posts + {len(anchors)} intent anchors with {active_emb_label} ...")
 
-    partitions = []  # list of ranked post lists, each ranked inside its own model space
+    partitions = []
     remaining_posts = list(posts)
 
     if ACTIVE_BRAIN == "gemini" and _gemini_keys():
@@ -1426,7 +1470,9 @@ def rank_semantic(plan, posts, embed_model, max_posts):
             anchors, remaining_posts, batch_size=50
         )
         if gem_anchors and gem_pairs:
-            part_a = _score_partition(gem_anchors, gem_pairs)
+            part_a = _score_partition(
+                gem_anchors, gem_pairs, provider="gemini", model=gem_model or GEMINI_EMBED_MODEL
+            )
             if part_a:
                 partitions.append(part_a)
                 if remaining_posts:
@@ -1444,50 +1490,136 @@ def rank_semantic(plan, posts, embed_model, max_posts):
             cf_anchor_vecs = cf_vecs[:len(anchors)]
             cf_post_vecs = cf_vecs[len(anchors):]
             cf_pairs = list(zip(remaining_posts[:len(cf_post_vecs)], cf_post_vecs))
-            part_b = _score_partition(cf_anchor_vecs, cf_pairs)
+            part_b = _score_partition(
+                cf_anchor_vecs, cf_pairs, provider="cloudflare", model=CF_MODEL_EMBED
+            )
             if part_b:
                 partitions.append(part_b)
 
     if not partitions:
-        print("  [error] Embedding failed across both Gemini and Cloudflare. Stopping embedding-dependent screening.")
+        print("  [error] Embedding failed across both Gemini and Cloudflare.")
         return None
 
     if len(partitions) == 1:
         return partitions[0][:max_posts]
 
-    # Proportional merge across separate embedding-space rankings (never compares raw cross-model sims)
-    total_embedded = sum(len(part) for part in partitions)
-    shortlist = []
+    # Combine partitions using within-partition normalized percentiles (never comparing raw cosines across models)
+    combined = []
     seen_ids = set()
-    allocations = []
-    remaining_slots = max_posts
-    for idx, part in enumerate(partitions):
-        if idx == len(partitions) - 1:
-            take = remaining_slots
-        else:
-            take = max(1, min(len(part), round(max_posts * len(part) / total_embedded)))
-            remaining_slots -= take
-        allocations.append(take)
-        for p in part[:take]:
+    for part in partitions:
+        for p in part:
             if p["id"] not in seen_ids:
                 seen_ids.add(p["id"])
-                shortlist.append(p)
-
-    # Top up if one partition had fewer posts than its proportional allocation
-    if len(shortlist) < max_posts:
-        for part in partitions:
-            for p in part:
-                if len(shortlist) >= max_posts:
-                    break
-                if p["id"] not in seen_ids:
-                    seen_ids.add(p["id"])
-                    shortlist.append(p)
-
-    return shortlist[:max_posts]
+                combined.append(p)
+    combined.sort(key=lambda p: (-p.get("sim_percentile", 0.0), -p.get("created", 0)))
+    return combined[:max_posts]
 
 
+def discover_candidate_pool(plan, safe_posts, embed_model, max_pool, semantic_ratio=SEMANTIC_POOL_RATIO):
+    """
+    Level A — Multi-Strategy Candidate Discovery:
+    - Configurable semantic majority allocation (default 70%) + reserved non-semantic capacity (30%).
+    - Prioritizes multi-strategy hits (competitor dissatisfaction, explicit intent, keyword).
+    - Redistributes unused allocation without exceeding max_pool.
+    - Deduplicates by canonical Reddit post ID.
+    """
+    if not safe_posts or max_pool <= 0:
+        return [], {}, False
+
+    keywords = [k.lower() for k in plan.get("keywords", []) if len(k) >= 3]
+    competitors = [c.lower() for c in plan.get("competitors", []) if len(c) >= 2]
+    intent_phrases = [p.lower() for p in plan.get("intent_phrases", []) if len(p) >= 4]
+
+    for p in safe_posts:
+        text_l = f"{p['title']} {p['body'][:1200]}".lower()
+        strats = []
+        if keywords and any(kw in text_l for kw in keywords):
+            strats.append("keyword")
+        if INTENT_SIGNAL_RE.search(text_l) or (intent_phrases and any(ph in text_l for ph in intent_phrases)):
+            strats.append("intent")
+        if competitors and any(comp in text_l for comp in competitors):
+            strats.append("competitor")
+        p["retrieval_strategies"] = strats
+        p.setdefault("sim_percentile", 0.0)
+
+    # Request up to max_pool from rank_semantic so unused non-semantic slots can be redistributed cleanly
+    sem_ranked_all = rank_semantic(plan, safe_posts, embed_model, max_pool)
+    embedding_failed = sem_ranked_all is None
+    sem_ranked = sem_ranked_all or []
+
+    for p in sem_ranked:
+        if "semantic" not in p["retrieval_strategies"]:
+            p["retrieval_strategies"] = ["semantic"] + p["retrieval_strategies"]
+
+    # Non-semantic candidates prioritized by multi-strategy count, competitor/intent presence, percentile, recency
+    def _non_sem_priority(p):
+        strats = p.get("retrieval_strategies") or []
+        non_sem_count = sum(1 for s in strats if s != "semantic")
+        has_comp_or_intent = int(("competitor" in strats) or ("intent" in strats))
+        return (-non_sem_count, -has_comp_or_intent, -p.get("sim_percentile", 0.0), -p.get("created", 0))
+
+    non_sem_candidates = sorted(
+        [p for p in safe_posts if any(s != "semantic" for s in (p.get("retrieval_strategies") or []))],
+        key=_non_sem_priority,
+    )
+
+    if embedding_failed:
+        non_sem_reserve = max_pool
+        sem_target = 0
+    else:
+        non_sem_reserve = max(1, int(round(max_pool * (1.0 - semantic_ratio)))) if max_pool >= 2 else 0
+        sem_target = max(0, max_pool - non_sem_reserve)
+
+    pool_by_id = {}
+
+    # 1. Fill reserved non-semantic slots first so competitor/intent hits are never crowded out
+    for p in non_sem_candidates:
+        if len(pool_by_id) >= non_sem_reserve:
+            break
+        if p["id"] not in pool_by_id:
+            pool_by_id[p["id"]] = p
+
+    # 2. Fill semantic allocation (plus any unused non-semantic reserve)
+    remaining_for_sem = max_pool - len(pool_by_id)
+    for p in sem_ranked:
+        if len(pool_by_id) >= max_pool or remaining_for_sem <= 0:
+            break
+        if p["id"] not in pool_by_id:
+            pool_by_id[p["id"]] = p
+            remaining_for_sem -= 1
+
+    # 3. Redistribute any remaining unused capacity to additional non-semantic hits
+    if len(pool_by_id) < max_pool:
+        for p in non_sem_candidates:
+            if len(pool_by_id) >= max_pool:
+                break
+            if p["id"] not in pool_by_id:
+                pool_by_id[p["id"]] = p
+
+    final_pool = list(pool_by_id.values())[:max_pool]
+    final_pool.sort(
+        key=lambda p: (
+            -len(p.get("retrieval_strategies") or []),
+            -p.get("sim_percentile", 0.0),
+            -p.get("sim", 0.0),
+            -p.get("created", 0),
+        )
+    )
+
+    strategy_counts = Counter()
+    for p in final_pool:
+        for st in p.get("retrieval_strategies") or []:
+            strategy_counts[st] += 1
+
+    print(
+        f"  [discovery] Pool size: {len(final_pool)}/{len(safe_posts)} candidates "
+        f"(strategies: {dict(strategy_counts)})"
+    )
+    return final_pool, dict(strategy_counts), embedding_failed
+
+
+# ----------------------------------------- Level B: Qualification & Score --
 def _parse_pass1_batch_response(out, expected_ids):
-    """Validate batch Pass 1 JSON: requires exact 1:1 mapping for every expected post ID."""
     if not isinstance(out, dict):
         return None
     raw_results = out.get("results")
@@ -1515,7 +1647,6 @@ def _parse_pass1_batch_response(out, expected_ids):
 
 
 def _call_pass1_batch(plan, audience, batch):
-    """Execute one Pass 1 batch request with inclusive recall rules."""
     expected_ids = {str(p["id"]) for p in batch}
     posts_block = "\n\n".join(
         f"ID: {p['id']}\nSUBREDDIT: r/{p['subreddit']}\nTITLE: {p['title']}\nBODY: {p['body'][:600] or '(no body)'}"
@@ -1523,7 +1654,7 @@ def _call_pass1_batch(plan, audience, batch):
     )
     system = (
         "You perform broad Pass 1 relevance screening of Reddit posts. "
-        "Your job is to avoid missing potential buyers—Pass 2 will handle strict verification. "
+        "Your job is to avoid missing potential prospects—Pass 2 will handle strict qualification gates. "
         "Evaluate each post completely independently; never let one post influence another post's decision. "
         "Reply with JSON only."
     )
@@ -1532,7 +1663,7 @@ def _call_pass1_batch(plan, audience, batch):
         f"POSTS TO EVALUATE ({len(batch)} independent posts):\n\n{posts_block}\n\n"
         "Rules for each post:\n"
         "- Return match: true if the post plausibly matches the buyer's problem, asks for recommendations/fitment for PRODUCT, or fits AUDIENCE.\n"
-        "- Return match: false only if clearly unrelated or clearly in NOT BUYERS.\n"
+        "- Return match: false only if clearly unrelated or clearly in EXCLUDED BUYER TYPES / NOT BUYERS.\n"
         "- When uncertain but plausibly relevant, return match: true.\n"
         "- Return EXACTLY one result per post, preserving the exact original post \"id\".\n\n"
         'Return JSON: {"results": [{"id": "<post_id>", "match": true}, ...]}'
@@ -1548,12 +1679,6 @@ def _call_pass1_batch(plan, audience, batch):
 
 
 def stage1_batch_with_recovery(plan, audience, batch):
-    """
-    Screen a batch of posts in Pass 1.
-    If malformed, retries once, then splits recursively into smaller batches.
-    Never silently discards missing results.
-    Returns (decisions_dict, failed_bool).
-    """
     if not batch:
         return {}, False
 
@@ -1571,36 +1696,114 @@ def stage1_batch_with_recovery(plan, audience, batch):
         mid = len(batch) // 2
         left_res, left_fail = stage1_batch_with_recovery(plan, audience, batch[:mid])
         right_res, right_fail = stage1_batch_with_recovery(plan, audience, batch[mid:])
-        merged = {**left_res, **right_res}
-        return merged, (left_fail or right_fail)
+        return {**left_res, **right_res}, (left_fail or right_fail)
 
     return {}, True
 
 
+def _recency_score_from_created(created_utc):
+    age_days = max(0.0, (time.time() - float(created_utc or 0)) / 86400.0)
+    if age_days <= 3:
+        return 10.0
+    if age_days <= 7:
+        return 8.0
+    if age_days <= 14:
+        return 6.0
+    if age_days <= 21:
+        return 4.0
+    return 2.0
+
+
+def _clamp_0_10(val, default=0.0):
+    try:
+        num = float(val)
+        return max(0.0, min(10.0, num))
+    except (TypeError, ValueError):
+        return default
+
+
+def compute_weighted_prospect_score(v, created_utc):
+    """
+    Independent 5-dimension scoring (never overrides qualification gates):
+    Buyer fit (25%), Problem relevance (30%), Buying intent (25%), Solution fit (15%), Recency (5%).
+    """
+    buyer_fit = _clamp_0_10(v.get("buyer_fit_score"))
+    problem_rel = _clamp_0_10(v.get("problem_relevance_score"))
+    buying_intent = _clamp_0_10(v.get("buying_intent_score"))
+    solution_fit = _clamp_0_10(v.get("solution_fit_score"))
+    recency = _recency_score_from_created(created_utc)
+
+    total = (
+        buyer_fit * SCORING_WEIGHTS["buyer_fit"]
+        + problem_rel * SCORING_WEIGHTS["problem_relevance"]
+        + buying_intent * SCORING_WEIGHTS["buying_intent"]
+        + solution_fit * SCORING_WEIGHTS["solution_fit"]
+        + recency * SCORING_WEIGHTS["recency"]
+    )
+    return round(total, 2), {
+        "buyer_fit": buyer_fit,
+        "problem_relevance": problem_rel,
+        "buying_intent": buying_intent,
+        "solution_fit": solution_fit,
+        "recency_score": recency,
+    }
+
+
 def stage2(plan, audience, post):
+    """Level B Strict Qualification + Structured Evidence Extraction + Independent Dimension Scoring."""
     user = f"""{profile_block(plan, audience)}
 
 POST in r/{post['subreddit']}
 TITLE: {post['title']}
 BODY: {post['body'][:1800] or '(no body)'}
 
-Judge this post fairly. Return JSON with keys:
+Strictly evaluate this candidate across independent gates and dimensions. Never invent intent or product connections not present in the post.
+
+Intent classification rules (strictly enforce):
+- "explicit": Directly asking for recommendations, comparing solutions, looking for alternatives, expressing dissatisfaction with an existing tool, or asking about pricing/features/switching solutions.
+- "strong_inferred": Clearly experiencing the exact problem PRODUCT solves, actively asking how to resolve that specific problem, and demonstrating a meaningful desire to change their current situation with a credible, specific product connection.
+- "weak_inferred": Generally struggling to grow a business, looking for marketing/collaborator advice without a specific solution-related problem, simply being part of the target audience, discussing an adjacent problem, or expressing a problem PRODUCT might only theoretically help with.
+
+Return JSON with keys:
 "intent": one of "asking_for_help", "complaining", "comparing_tools", "promoting", "discussion", "unrelated",
-"matches_specific_problem": true if the poster describes the core pain or need in SPECIFIC SITUATION (even if they don't hit every single detail),
-"is_buyer": true ONLY if the poster has an unsolved need/frustration and would plausibly try a new tool. False for users praising/happy with their current tool, subreddit meta posts ("why was my post removed"), people selling, advising, recruiting, or in NOT BUYERS,
+"buyer_gate": true ONLY if the poster clearly matches the intended target buyer (NOT in EXCLUDED BUYER TYPES / NOT BUYERS),
+"problem_gate": true ONLY if the poster is actually experiencing a problem in PROBLEMS DIRECTLY SOLVED (being in the target audience alone is FALSE; problems in PROBLEMS PRODUCT DOES NOT SOLVE must be FALSE),
+"solution_gate": true ONLY if a specific capability of PRODUCT genuinely addresses that specific problem (reject generic connections like "struggling to grow -> marketing tool"),
+"intent_gate": true ONLY if there is credible evidence in the post of wanting to solve that problem or consider a solution,
 "sensitive": true if the post involves severe medical crisis, self-harm, abuse, or addiction,
-"evidence": an exact verbatim substring copied from the post (5-18 words) that shows their need or pain, or "" if none,
+"buyer_evidence": exact verbatim substring from title OR body (5-18 words) supporting buyer classification, or "" if none,
+"problem_evidence": exact verbatim substring from title OR body (5-18 words) showing the actual problem experienced, or "" if none,
+"intent_evidence": exact verbatim substring from title OR body (5-18 words) showing active buying/evaluation/solution-seeking intent, or "" if none (DO NOT invent),
+"evidence_establishes": one concise sentence stating what the quotes explicitly establish,
+"evidence_does_not_establish": one concise sentence stating what the quotes do NOT establish,
+"evidence_strength": one of "strong", "weak", "insufficient",
+"connection_type": "direct", "inferred", or "speculative",
+"capability_matched": the exact capability from PRODUCT CAPABILITIES that solves the expressed problem (or "none"),
+"product_connection": specific explanation of how capability_matched addresses the expressed problem,
+"problem_experienced": their actual expressed problem in plain words,
+"why_qualifies": specific explanation tied directly to the evidence,
+"intent_classification": one of "explicit", "strong_inferred", "weak_inferred",
+"opportunity_timing": one of "actionable", "monitor", "stale",
+"outreach_recommendation": one of "engage", "monitor", "skip",
+"confidence": one of "high", "medium", "low" (confidence in qualification, separate from score),
 "who": who the poster is, max 12 words,
-"reason": one sentence,
-"outreach_angle": one sentence on how to reply helpfully without sounding spammy,
-"score": 0-10. 9-10 = states the exact problem AND is actively looking for a tool/alternative. 7-8 = clearly has the problem or frustration with a competitor. 6 = strong indirect fit. 5 or less = weak/unrelated."""
-    out = llm_json("You judge whether a Reddit post shows a real potential buyer. JSON only.", user, num_predict=350, task="pass2")
+"reason": one sentence summary,
+"outreach_angle": helpful, personalized reply referencing their actual post details (no generic pitch),
+"buyer_fit_score": 0-10,
+"problem_relevance_score": 0-10,
+"buying_intent_score": 0-10,
+"solution_fit_score": 0-10"""
+    out = llm_json(
+        "You strictly qualify potential Reddit prospects without inventing unsupported intent or generic product connections. JSON only.",
+        user,
+        num_predict=800,
+        task="pass2",
+    )
     if not out:
         return None
-    try:
-        out["score"] = int(out.get("score", 0))
-    except (TypeError, ValueError):
-        out["score"] = 0
+    weighted_score, dims = compute_weighted_prospect_score(out, post.get("created", 0))
+    out["score"] = weighted_score
+    out.update(dims)
     return out
 
 
@@ -1617,16 +1820,13 @@ def _tokens(s):
 
 
 def evidence_ok(evidence, post):
-    """Verify the quoted evidence is a genuine >=5-word contiguous phrase in title OR body (never crossing boundary)."""
     raw_ev = (evidence or "").strip().strip('"').strip("'")
     if not raw_ev:
         return False
-
     norm_ev = _normalize_quote_text(raw_ev)
     ev_tokens = _tokens(raw_ev)
     if len(ev_tokens) < 5:
         return False
-
     ev_tokens_str = " ".join(ev_tokens)
     for field in (post.get("title", ""), post.get("body", "")):
         if norm_ev and norm_ev in _normalize_quote_text(field):
@@ -1636,13 +1836,201 @@ def evidence_ok(evidence, post):
     return False
 
 
+def validate_structured_evidence(v, post):
+    """
+    Independently verifies buyer_evidence, problem_evidence, and intent_evidence against the post.
+    Supports legacy single 'evidence' field if structured quotes are omitted in mocked/older inputs.
+    """
+    legacy_ev = (v.get("evidence") or "").strip()
+    buyer_ev = (v.get("buyer_evidence") or "").strip()
+    problem_ev = (v.get("problem_evidence") or "").strip() or legacy_ev
+    intent_ev = (v.get("intent_evidence") or "").strip()
+
+    buyer_ok = evidence_ok(buyer_ev, post) if buyer_ev else True
+    problem_ok = evidence_ok(problem_ev, post) if problem_ev else False
+    intent_ok = evidence_ok(intent_ev, post) if intent_ev else False
+
+    # Reject if a provided quote is fabricated (fails substring check)
+    if buyer_ev and not buyer_ok:
+        return False, "unverified_quote", {"buyer": False, "problem": problem_ok, "intent": intent_ok}
+    if not problem_ok:
+        return False, "unverified_quote", {"buyer": buyer_ok, "problem": False, "intent": intent_ok}
+    if intent_ev and not intent_ok:
+        return False, "unverified_quote", {"buyer": buyer_ok, "problem": problem_ok, "intent": False}
+
+    # Populate unified display quote from verified quotes
+    v["buyer_evidence"] = buyer_ev
+    v["problem_evidence"] = problem_ev
+    v["intent_evidence"] = intent_ev
+    v["evidence"] = intent_ev or problem_ev or buyer_ev
+    return True, None, {"buyer": buyer_ok, "problem": problem_ok, "intent": intent_ok}
+
+
+def passes_qualification_gates(v, post):
+    """
+    Enforces strict Level B gates, intent classification rules, and structured evidence checks
+    independently of numerical score:
+    - Weak intent cannot be compensated by buyer_fit.
+    - Generic problems cannot be compensated by recency.
+    - Weak product fit cannot be compensated by semantic similarity.
+    Returns (outcome, reason) where outcome in {"qualified", "monitor", "reject"}.
+    """
+    if not v:
+        return "reject", "empty_response"
+    if truthy(v.get("sensitive")):
+        return "reject", "sensitive"
+    if v.get("intent") not in GOOD_INTENTS:
+        return "reject", "non_buying_intent"
+
+    ic = str(v.get("intent_classification", "")).strip().lower()
+    if ic not in VALID_INTENT_CLASSIFICATIONS:
+        ic = "weak_inferred"
+    v["intent_classification"] = ic
+
+    conn_type = str(v.get("connection_type", "direct")).strip().lower()
+    if conn_type == "speculative":
+        return "reject", "speculative_product_connection"
+
+    ev_ok, ev_reason, ev_map = validate_structured_evidence(v, post)
+    if not ev_ok:
+        return "reject", ev_reason
+
+    if str(v.get("opportunity_timing", "")).strip().lower() == "stale":
+        return "reject", "stale_opportunity"
+    if str(v.get("outreach_recommendation", "")).strip().lower() == "skip":
+        return "reject", "outreach_skip"
+
+    # Gate checks
+    buyer_ok = truthy(v.get("buyer_gate"))
+    problem_ok = truthy(v.get("problem_gate"))
+    solution_ok = truthy(v.get("solution_gate"))
+    intent_ok = truthy(v.get("intent_gate"))
+
+    if not (buyer_ok and problem_ok and solution_ok):
+        return "reject", "failed_qualification_gate"
+
+    # Weak inferred intent MUST NOT qualify as high-intent or enter qualified prospects
+    if ic == "weak_inferred":
+        if v.get("solution_fit", 0.0) >= 6.0 and v.get("problem_relevance", 0.0) >= 6.0 and conn_type == "direct":
+            v["outreach_recommendation"] = "monitor"
+            return "monitor", "weak_inferred_monitor"
+        return "reject", "weak_inferred_rejected"
+
+    if not intent_ok:
+        return "reject", "failed_qualification_gate"
+
+    if str(v.get("evidence_strength", "")).strip().lower() != "strong":
+        return "reject", "weak_or_insufficient_evidence"
+
+    # Explicit intent requires verified intent_evidence (or explicit buying/tool-comparison signal) + strong buying_intent
+    if ic == "explicit":
+        has_intent_ev = bool((v.get("intent_evidence") or "").strip()) and ev_map["intent"]
+        if not has_intent_ev or v.get("buying_intent", 0.0) < 6.5:
+            # Downgrade unsupported explicit claim to strong_inferred if problem/solution fit is strong, else reject
+            if v.get("problem_relevance", 0.0) >= 6.0 and v.get("solution_fit", 0.0) >= 5.5 and v.get("buying_intent", 0.0) >= 5.0:
+                v["intent_classification"] = "strong_inferred"
+            else:
+                return "reject", "unsubstantiated_explicit_intent"
+
+    # Dimension floors (prevents high buyer_fit or recency from compensating)
+    if v.get("problem_relevance", 0.0) < 5.5 or v.get("buying_intent", 0.0) < 5.0 or v.get("solution_fit", 0.0) < 5.0:
+        return "reject", "below_dimension_floor"
+
+    if float(v.get("score", 0.0)) < MIN_SCORE:
+        return "reject", "below_min_score"
+
+    return "qualified", None
+
+
+def audit_qualification(plan, audience, post, initial_verdict):
+    """
+    Independent Qualification Audit:
+    Skeptically verifies buyer fit, problem fit, product connection, evidence consistency,
+    and whether initial reasoning overstated intent.
+    Returns (outcome, verified_intent_classification, audit_status, audit_reason).
+    outcome in {"qualified", "monitor", "reject"}.
+    audit_status in {"verified", "unavailable"}.
+    """
+    system = (
+        "You are an independent qualification auditor. Do NOT blindly trust the first evaluator's "
+        "why_qualifies, scores, or conclusions. Verify everything directly against the original Reddit post "
+        "and product intelligence. Reject overstated or contradictory claims. JSON only."
+    )
+    user = f"""{profile_block(plan, audience)}
+
+ORIGINAL REDDIT POST in r/{post['subreddit']}:
+TITLE: {post['title']}
+BODY: {post['body'][:1800] or '(no body)'}
+
+EXTRACTED EVIDENCE QUOTES:
+- buyer_evidence: "{initial_verdict.get('buyer_evidence', '')}"
+- problem_evidence: "{initial_verdict.get('problem_evidence', '')}"
+- intent_evidence: "{initial_verdict.get('intent_evidence', '')}"
+
+INITIAL QUALIFICATION DECISION TO AUDIT:
+- intent_classification: {initial_verdict.get('intent_classification')}
+- connection_type: {initial_verdict.get('connection_type')}
+- capability_matched: {initial_verdict.get('capability_matched', '')}
+- product_connection: {initial_verdict.get('product_connection', '')}
+- why_qualifies: {initial_verdict.get('why_qualifies', '')}
+- evidence_establishes: {initial_verdict.get('evidence_establishes', '')}
+- evidence_does_not_establish: {initial_verdict.get('evidence_does_not_establish', '')}
+
+Audit this candidate independently on all 6 criteria:
+1. Is this genuinely the intended buyer (not in EXCLUDED BUYER TYPES)?
+2. Is the person experiencing a problem PRODUCT actually solves (not in PROBLEMS PRODUCT DOES NOT SOLVE, e.g. managed service vs software)?
+3. Is the product connection direct and specific, or merely speculative/generic?
+4. Does the evidence genuinely support the claimed intent_classification (and does evidence_does_not_establish contradict it)?
+5. Is the original qualification reasoning overstated?
+6. Should this candidate be "qualified", "monitor", or "reject"?
+
+Return JSON with keys:
+"genuine_buyer": true/false,
+"real_problem": true/false,
+"direct_connection": true/false,
+"evidence_supports_intent": true/false,
+"overstated": true/false,
+"contradiction_found": true/false,
+"verified_intent_classification": "explicit" | "strong_inferred" | "weak_inferred" | "none",
+"verdict": "qualified" | "monitor" | "reject",
+"audit_reason": one concise sentence explaining your independent decision"""
+    out = llm_json(system, user, num_predict=450, task="audit")
+    if not out or not isinstance(out, dict):
+        return "qualified", initial_verdict.get("intent_classification", "strong_inferred"), "unavailable", "audit_provider_unavailable"
+
+    verdict = str(out.get("verdict", "")).strip().lower()
+    if verdict not in ("qualified", "monitor", "reject"):
+        verdict = "reject"
+
+    v_ic = str(out.get("verified_intent_classification", "")).strip().lower()
+    if v_ic not in VALID_INTENT_CLASSIFICATIONS:
+        v_ic = "weak_inferred" if verdict == "monitor" else initial_verdict.get("intent_classification", "strong_inferred")
+
+    # Enforce strict consistency even on auditor output
+    if truthy(out.get("contradiction_found")) and verdict == "qualified" and v_ic == "explicit":
+        verdict = "reject"
+    if not (truthy(out.get("genuine_buyer")) and truthy(out.get("real_problem"))):
+        verdict = "reject"
+    if v_ic == "weak_inferred" and verdict == "qualified":
+        verdict = "monitor"
+
+    return verdict, v_ic, "verified", str(out.get("audit_reason", "")).strip()
+
+
 def screen_candidates(plan, audience, candidates, max_posts, embed_model, label=""):
     safe = [p for p in candidates if not SENSITIVE.search(p["title"] + " " + p["body"][:1500])]
     n_sensitive = len(candidates) - len(safe)
 
-    shortlist = rank_semantic(plan, safe, embed_model, max_posts)
-    if shortlist is None:
-        return [], n_sensitive, 0, 0, 0, True
+    shortlist, strategy_counts, embedding_failed = discover_candidate_pool(
+        plan, safe, embed_model, max_posts
+    )
+    if not shortlist and embedding_failed:
+        return {
+            "prospects": [], "monitored": [], "n_sensitive": n_sensitive,
+            "n_shortlisted": 0, "n_passed": 0, "n_unverified": 0,
+            "n_rejected": 0, "n_monitored": 0, "n_audit_unavailable": 0,
+            "screening_failed": True, "strategy_counts": {},
+        }
 
     batches = [
         shortlist[i:i + PASS1_BATCH_SIZE]
@@ -1651,7 +2039,7 @@ def screen_candidates(plan, audience, candidates, max_posts, embed_model, label=
     tag = f" ({label})" if label else ""
     p1_label = "gemini-3.5-flash-lite" if ACTIVE_BRAIN == "gemini" else CF_MODEL_PASS1
     print(
-        f"\nPass 1{tag}: screening {len(shortlist)} semantic matches in {len(batches)} batch(es) "
+        f"\nPass 1{tag}: screening {len(shortlist)} pool candidates in {len(batches)} batch(es) "
         f"({PASS1_BATCH_SIZE}/batch, concurrency={PASS1_CONCURRENCY}, primary: {p1_label}) ..."
     )
 
@@ -1672,34 +2060,126 @@ def screen_candidates(plan, audience, candidates, max_posts, embed_model, label=
                     screening_failed = True
                 print(f"\r  batch {done_count}/{len(batches)}", end="", flush=True)
 
-    if screening_failed:
-        print("\n  [warning] Pass 1 encountered provider/budget errors on one or more batches.")
-
     passed = [p for p in shortlist if decisions.get(str(p["id"])) is True]
-    print(f"\n  {len(passed)} plausibly match your specific situation")
+    print(f"\n  {len(passed)} passed Pass 1 broad recall")
 
     p2_label = ACTIVE_GEMINI_MODEL if ACTIVE_BRAIN == "gemini" else CF_MODEL_PASS2
-    print(f"Pass 2{tag}: strict individual check of {len(passed)} posts (primary: {p2_label}) ...")
-    leads, n_unverified = [], 0
+    print(f"Pass 2{tag}: strict qualification gates + independent audit on {len(passed)} candidates (primary: {p2_label}) ...")
+    prospects, monitored = [], []
+    n_unverified, n_rejected, n_audit_unavailable = 0, 0, 0
     for i, p in enumerate(passed, 1):
         print(f"\r  {i}/{len(passed)}", end="", flush=True)
         v = stage2(plan, audience, p)
         if v is None:
+            n_rejected += 1
             if _CF_BUDGET.circuit_open:
-                print("\n  [warning] Pass 2 stopped early due to Cloudflare quota/budget limit; preserving confirmed leads.")
+                print("\n  [warning] Pass 2 stopped early due to Cloudflare quota/budget limit; preserving qualified prospects.")
                 screening_failed = True
                 break
             continue
-        if v.get("intent") not in GOOD_INTENTS or v["score"] < MIN_SCORE:
+
+        gate_outcome, reject_reason = passes_qualification_gates(v, p)
+        if gate_outcome == "reject":
+            n_rejected += 1
+            if reject_reason == "unverified_quote":
+                n_unverified += 1
             continue
-        if not (truthy(v.get("matches_specific_problem")) and truthy(v.get("is_buyer"))) or truthy(v.get("sensitive")):
+        if gate_outcome == "monitor":
+            v["qualification_verification_status"] = "not_run"
+            v["quote_validation_status"] = "verified"
+            monitored.append({**p, **v})
             continue
-        if not evidence_ok(v.get("evidence"), p):
-            n_unverified += 1
+
+        # Independent qualification audit for candidates passing initial gates
+        audit_outcome, verified_ic, audit_status, audit_reason = audit_qualification(plan, audience, p, v)
+        v["qualification_verification_status"] = audit_status
+        v["quote_validation_status"] = "verified"
+        v["audit_reason"] = audit_reason
+        if audit_status == "unavailable":
+            n_audit_unavailable += 1
+        elif verified_ic in VALID_INTENT_CLASSIFICATIONS:
+            v["intent_classification"] = verified_ic
+
+        if audit_outcome == "reject":
+            n_rejected += 1
             continue
-        leads.append({**p, **v})
+        if audit_outcome == "monitor":
+            v["outreach_recommendation"] = "monitor"
+            monitored.append({**p, **v})
+            continue
+
+        prospects.append({**p, **v})
     print()
-    return leads, n_sensitive, len(shortlist), len(passed), n_unverified, screening_failed
+    return {
+        "prospects": prospects,
+        "monitored": monitored,
+        "n_sensitive": n_sensitive,
+        "n_shortlisted": len(shortlist),
+        "n_passed": len(passed),
+        "n_unverified": n_unverified,
+        "n_rejected": n_rejected,
+        "n_monitored": len(monitored),
+        "n_audit_unavailable": n_audit_unavailable,
+        "screening_failed": screening_failed,
+        "strategy_counts": strategy_counts,
+    }
+
+
+# ------------------------------------ Identity & Opportunity Deduplication -
+def deduplicate_opportunities(prospects):
+    """
+    1. Deduplicates identical Reddit post IDs.
+    2. Groups qualified discussions by identifiable Reddit author (never grouping empty authors under 'unknown').
+    3. Flags overlapping same-author discussions as `duplicate_flag=true` while preserving distinct problems.
+    4. Separates unique qualified prospects into explicit-intent vs strong-inferred-intent counts
+       (high numerical score NEVER counts as explicit buying intent).
+    Returns (deduped_prospects, unique_customers_count, unique_explicit_count, unique_strong_inferred_count).
+    """
+    by_post = {}
+    for p in prospects:
+        pid = p["id"]
+        if pid not in by_post or p["score"] > by_post[pid]["score"]:
+            by_post[pid] = p
+
+    ordered = sorted(by_post.values(), key=lambda x: (-x["score"], -x.get("sim", 0.0), -x["created"]))
+    by_author = defaultdict(list)
+    identifiable_authors = set()
+    for p in ordered:
+        raw_author = (p.get("author") or "").strip()
+        if not raw_author or raw_author.lower() in ("[deleted]", "unknown"):
+            author_key = f"__unidentifiable_{p['id']}"
+        else:
+            author_key = raw_author.lower()
+            identifiable_authors.add(author_key)
+        by_author[author_key].append(p)
+
+    for author_key, group in by_author.items():
+        seen_problems = []
+        is_identifiable = author_key in identifiable_authors
+        for idx, item in enumerate(group):
+            item["author_post_count"] = len(group) if is_identifiable else 1
+            item["author_group_id"] = f"author:{author_key}" if is_identifiable else f"post:{item['id']}"
+            prob_tokens = set(_tokens(f"{item.get('problem_experienced') or ''} {item.get('title') or ''}"))
+            is_overlap = False
+            if is_identifiable and idx > 0 and prob_tokens:
+                for prev_tokens in seen_problems:
+                    union = len(prob_tokens | prev_tokens)
+                    if union > 0 and (len(prob_tokens & prev_tokens) / union) >= 0.40:
+                        is_overlap = True
+                        break
+            item["duplicate_flag"] = "true" if is_overlap else "false"
+            if prob_tokens:
+                seen_problems.append(prob_tokens)
+
+    unique_explicit = {
+        ak for ak in identifiable_authors
+        if any(it.get("intent_classification") == "explicit" for it in by_author[ak])
+    }
+    unique_strong_inferred = {
+        ak for ak in identifiable_authors
+        if ak not in unique_explicit and any(it.get("intent_classification") == "strong_inferred" for it in by_author[ak])
+    }
+    return ordered, len(identifiable_authors), len(unique_explicit), len(unique_strong_inferred)
 
 
 # ---------------------------------------------------------- markdown I/O ---
@@ -1709,40 +2189,74 @@ def startup_slug(own_host, custom_name=None):
     return slug or "startup"
 
 
-def lead_tier(score):
-    if score >= 9:
+def priority_tier(score):
+    """Score-based outreach priority (distinct from buying intent classification)."""
+    if score >= 8.5:
         return "high"
-    if score >= 7:
+    if score >= 7.0:
         return "medium"
     return "low"
 
 
-def overall_demand_tier(leads, seen_count=0):
-    """Honest end-of-run assessment: high, medium, low, or none."""
-    n = len(leads)
+def overall_demand_tier(prospects, seen_count=0, unique_customers=None, unique_explicit=0, unique_strong_inferred=0):
+    """
+    Separates Opportunity Volume from Buying Intent:
+    Never labels a run 'high-intent' solely from prospect count or numerical scores.
+    """
+    n = len(prospects)
+    u = unique_customers if unique_customers is not None else n
     if n == 0:
-        return "none", "0 confirmed buyers found in the scanned subreddits."
-    high_cnt = sum(1 for l in leads if l["score"] >= 9)
-    strong_cnt = sum(1 for l in leads if l["score"] >= 8)
-    if n >= 8 or (n >= 5 and strong_cnt >= 3):
-        return "high", f"{n} confirmed buyers ({strong_cnt} scoring 8+/10) — strong active Reddit demand."
-    if n >= 3 or (n >= 2 and high_cnt >= 1) or strong_cnt >= 2:
-        return "medium", f"{n} confirmed buyers ({strong_cnt} scoring 8+/10) — real but moderate Reddit demand."
-    return "low", f"Only {n} confirmed buyer(s) across {seen_count} scanned posts — sparse Reddit demand for this angle."
+        return "none", "0 qualified prospects found in the scanned subreddits."
+    if unique_explicit >= 3 or (unique_explicit >= 2 and u >= 3 and (unique_explicit / max(1, u)) >= 0.4):
+        return (
+            "high-intent",
+            f"{n} qualified discussions across {u} unique prospects ({unique_explicit} explicit-intent, "
+            f"{unique_strong_inferred} strong-inferred) — strong explicit buying intent discovered.",
+        )
+    if u >= 5 and unique_explicit < 2:
+        return (
+            "high-volume-inferred",
+            f"{n} qualified discussions across {u} unique prospects, but low explicit buying intent "
+            f"({unique_explicit} explicit, {unique_strong_inferred} strong-inferred).",
+        )
+    if u >= 2 or unique_explicit >= 1:
+        return (
+            "potential",
+            f"{n} qualified discussions across {u} unique prospects ({unique_explicit} explicit-intent, "
+            f"{unique_strong_inferred} strong-inferred) — moderate opportunities discovered.",
+        )
+    return (
+        "low",
+        f"Only {n} qualified discussion(s) ({u} unique prospect(s), {unique_explicit} explicit-intent) "
+        f"across {seen_count} scanned posts.",
+    )
 
 
 def _format_lead_md(lead, rank=None):
     date = datetime.fromtimestamp(lead["created"], timezone.utc).strftime("%Y-%m-%d")
     prefix = f"#{rank} — " if rank is not None else ""
-    tier = lead_tier(lead["score"]).upper()
+    p_tier = priority_tier(lead["score"]).upper()
     sim_txt = f" | **Semantic Sim:** {lead['sim']:.3f}" if lead.get("sim") else ""
+    dup_txt = " | **Note:** Same author has another overlapping discussion" if lead.get("duplicate_flag") == "true" else ""
+    audit_st = lead.get("qualification_verification_status", "not_run")
     lines = [
-        f"### {prefix}[{lead['score']}/10 | {tier}] {lead['title']}",
-        f"- **Subreddit:** r/{lead['subreddit']} | **Date:** {date} | **Author:** u/{lead['author']} | **Intent:** `{lead.get('intent', '')}`{sim_txt}",
+        f"### {prefix}[{lead['score']:.2f}/10 | Priority: {p_tier} | Confidence: {lead.get('confidence', 'medium')} | Audit: {audit_st}] {lead['title']}",
+        f"- **Subreddit:** r/{lead['subreddit']} | **Date:** {date} | **Author:** u/{lead['author']} | **Intent:** `{lead.get('intent', '')}` (`{lead.get('intent_classification', 'strong_inferred')}`){sim_txt}{dup_txt}",
         f"- **Who:** {lead.get('who', '')}",
-        f"- **Reason:** {lead.get('reason', '')}",
-        f"- **Evidence:** \"{lead.get('evidence', '')}\"",
+        f"- **Problem Experienced:** {lead.get('problem_experienced', '')}",
+        f"- **Why They Qualify:** {lead.get('why_qualifies') or lead.get('reason', '')}",
+        f"- **Product Connection ({lead.get('connection_type', 'direct')} | {lead.get('capability_matched', '')}):** {lead.get('product_connection', '')}",
+        f"- **Evidence (Problem):** \"{lead.get('problem_evidence') or lead.get('evidence', '')}\"",
     ]
+    if lead.get("buyer_evidence"):
+        lines.append(f"- **Evidence (Buyer):** \"{lead['buyer_evidence']}\"")
+    if lead.get("intent_evidence"):
+        lines.append(f"- **Evidence (Intent):** \"{lead['intent_evidence']}\"")
+    lines.extend([
+        f"- **Evidence Establishes:** {lead.get('evidence_establishes', '')}",
+        f"- **Evidence Does Not Establish:** {lead.get('evidence_does_not_establish', '')}",
+        f"- **Timing & Action:** `{lead.get('opportunity_timing', 'actionable')}` -> `{lead.get('outreach_recommendation', 'engage')}`",
+    ])
     if lead.get("outreach_angle"):
         lines.append(f"- **Outreach Angle:** {lead['outreach_angle']}")
     lines.extend([
@@ -1753,25 +2267,32 @@ def _format_lead_md(lead, rank=None):
 
 
 def save_markdown_outputs(
-    startup_name, url, audience, plan, stats, leads, errors, embed_model, data_dir="data", telemetry_summary=None
+    startup_name, url, audience, plan, stats, prospects, errors, embed_model, data_dir="data", telemetry_summary=None
 ):
     out_dir = Path(data_dir) / startup_name
     out_dir.mkdir(parents=True, exist_ok=True)
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    top_two = leads[:2]
+    top_two = prospects[:2]
     t_sum = telemetry_summary or _TELEMETRY.summary(_CF_BUDGET)
     models_label = ", ".join(t_sum["actual_models_used"]) or (
         ACTIVE_GEMINI_MODEL if ACTIVE_BRAIN == "gemini" else CF_MODEL_PASS2
     )
+    unique_cust = stats.get("unique_customers", len(prospects))
+    unique_exp = stats.get("unique_explicit_intent", 0)
+    unique_si = stats.get("unique_strong_inferred", 0)
+    n_rejected = stats.get("rejected", 0)
+    n_monitored = stats.get("monitored", 0)
 
     log_path = out_dir / "log.md"
     log_lines = []
     if not log_path.exists():
-        log_lines.append(f"# Lead Finder Log — {startup_name}\n")
-    tier, tier_reason = overall_demand_tier(leads, stats.get("seen", 0))
+        log_lines.append(f"# FindRedditCustomers Log — {startup_name}\n")
+    tier, tier_reason = overall_demand_tier(
+        prospects, stats.get("seen", 0), unique_cust, unique_exp, unique_si
+    )
     log_lines.extend([
         f"## Run — {now_str}",
-        f"- **Lead Tier:** `{tier.upper()}` — {tier_reason}",
+        f"- **Opportunity Tier:** `{tier.upper()}` — {tier_reason}",
         f"- **URL:** {url}",
         f"- **Audience Input:** {audience}",
         f"- **Actual Models Used:** {models_label} | **Lookback:** {DAYS} days",
@@ -1784,23 +2305,28 @@ def save_markdown_outputs(
         f"- **Not Buyers:** {'; '.join(plan.get('not_buyers', []))}",
         f"- **Subreddits Searched:** {', '.join('r/' + s for s in stats['searched']) or 'none'}",
         f"- **Funnel:** {stats['seen']} posts fetched -> {stats['candidates']} valid posts "
-        f"({stats['sensitive']} sensitive skipped) -> {stats['shortlisted']} semantic top matches -> "
-        f"{stats['passed']} pass-1 matches -> {len(leads)} confirmed buyers "
-        f"({stats['unverified']} dropped for unverified quotes)",
+        f"({stats['sensitive']} sensitive skipped) -> {stats['shortlisted']} multi-strategy pool -> "
+        f"{stats['passed']} pass-1 matches -> {len(prospects)} qualified discussions "
+        f"({unique_cust} unique qualified prospects: {unique_exp} explicit-intent, {unique_si} strong-inferred; "
+        f"{n_monitored} monitored; {n_rejected} rejected; {stats['unverified']} unverified quotes)",
     ])
+    if stats.get("audit_unavailable"):
+        log_lines.append(f"- **Audit Unavailable:** {stats['audit_unavailable']} candidate(s) could not be independently audited.")
+    if stats.get("strategy_counts"):
+        log_lines.append(f"- **Retrieval Strategies:** {stats['strategy_counts']}")
     if plan.get("_refinements"):
         log_lines.append(f"- **Auto-Refinements:** {' | '.join(plan['_refinements'])}")
     if stats.get("pivots"):
-        log_lines.append(f"- **Agentic Pivots:** {' | '.join(stats['pivots'])}")
+        log_lines.append(f"- **Adaptive Discovery Rounds:** {' | '.join(stats['pivots'])}")
     if errors:
         log_lines.append(f"- **Archive Errors:** {'; '.join(sorted(errors))}")
     log_lines.append("")
-    log_lines.append("### Top 2 Highest Potential Results")
+    log_lines.append("### Top 2 Highest Potential Prospects")
     if top_two:
         for idx, lead in enumerate(top_two, 1):
             log_lines.append(_format_lead_md(lead, rank=idx))
     else:
-        log_lines.append("_No confirmed leads found in this run._\n")
+        log_lines.append("_No qualified prospects found in this run._\n")
     log_lines.append("---\n")
 
     with open(log_path, "a", encoding="utf-8") as f:
@@ -1808,25 +2334,27 @@ def save_markdown_outputs(
 
     results_path = out_dir / "results.md"
     res_lines = [
-        f"# Lead Finder Results — {startup_name}",
-        f"- **Lead Tier:** `{tier.upper()}` — {tier_reason}",
+        f"# FindRedditCustomers Results — {startup_name}",
+        f"- **Opportunity Tier:** `{tier.upper()}` — {tier_reason}",
         f"- **Updated:** {now_str}",
         f"- **URL:** {url}",
         f"- **Specific Situation:** \"{plan.get('specific_problem', '')}\"",
-        f"- **Confirmed Buyers:** {len(leads)}",
+        f"- **Qualified Discussions:** {len(prospects)} | **Unique Qualified Prospects:** {unique_cust} | "
+        f"**Unique Explicit-Intent Prospects:** {unique_exp} | **Unique Strong-Inferred Prospects:** {unique_si} | "
+        f"**Monitored:** {n_monitored} | **Rejected:** {n_rejected}",
         "",
-        "## Two Highest Potential Results",
+        "## Two Highest Potential Prospects",
         "",
     ]
     if top_two:
         for idx, lead in enumerate(top_two, 1):
             res_lines.append(_format_lead_md(lead, rank=idx))
     else:
-        res_lines.append("_No explicit demand found in the last 30 days in the searched subreddits._\n")
+        res_lines.append("_No qualified opportunities found in the last 30 days in the searched subreddits._\n")
 
-    if len(leads) > 2:
-        res_lines.extend(["## Additional Confirmed Leads", ""])
-        for idx, lead in enumerate(leads[2:], 3):
+    if len(prospects) > 2:
+        res_lines.extend(["## Additional Qualified Prospects", ""])
+        for idx, lead in enumerate(prospects[2:], 3):
             res_lines.append(_format_lead_md(lead, rank=idx))
 
     with open(results_path, "w", encoding="utf-8") as f:
@@ -1896,12 +2424,16 @@ def run(text, max_posts, extra_subs, embed_model, page_file=None, interactive=Tr
     seen_ids = set(plan.get("_seen_ids", set()))
 
     if not searched or not total_seen:
-        print("\nNO POSTS RETRIEVED. This is NOT a 'no leads' result: the archive search failed or returned nothing.")
+        print("\nNO POSTS RETRIEVED. This is NOT a 'no opportunities' result: the archive search failed or returned nothing.")
         if arc.errors:
             print("Errors seen:", "; ".join(sorted(arc.errors)))
         print("Check https://status.arctic-shift.photon-reddit.com and try again.")
-        stats = {"searched": searched, "seen": total_seen, "candidates": len(candidates),
-                 "sensitive": 0, "shortlisted": 0, "passed": 0, "unverified": 0, "pivots": []}
+        stats = {
+            "searched": searched, "seen": total_seen, "candidates": len(candidates),
+            "sensitive": 0, "shortlisted": 0, "passed": 0, "unverified": 0,
+            "rejected": 0, "monitored": 0, "audit_unavailable": 0, "pivots": [],
+            "unique_customers": 0, "unique_explicit_intent": 0, "unique_strong_inferred": 0,
+        }
         t_sum = _TELEMETRY.summary(_CF_BUDGET)
         log_path, results_path = save_markdown_outputs(
             sname, url, audience, plan, stats, [], arc.errors, embed_model, data_dir, telemetry_summary=t_sum
@@ -1910,63 +2442,118 @@ def run(text, max_posts, extra_subs, embed_model, page_file=None, interactive=Tr
         print(f"Saved {log_path} and {results_path}")
         return
 
-    leads, n_sensitive, n_shortlisted, n_passed, n_unverified, screening_failed = screen_candidates(
-        plan, audience, candidates, max_posts, embed_model
-    )
+    res = screen_candidates(plan, audience, candidates, max_posts, embed_model)
+    prospects = res["prospects"]
+    n_sensitive = res["n_sensitive"]
+    n_shortlisted = res["n_shortlisted"]
+    n_passed = res["n_passed"]
+    n_unverified = res["n_unverified"]
+    n_rejected = res["n_rejected"]
+    n_monitored = res["n_monitored"]
+    n_audit_unavailable = res["n_audit_unavailable"]
+    screening_failed = res["screening_failed"]
+    agg_strats = Counter(res["strategy_counts"])
+
     total_candidates = len(candidates)
     pivots = []
+    _, initial_unique, _, _ = deduplicate_opportunities(prospects)
+    discovery_history = [{
+        "angle": plan["specific_problem"],
+        "subreddits": list(searched),
+        "qualified_count": len(prospects),
+        "new_unique": initial_unique,
+        "strategy_counts": dict(res["strategy_counts"]),
+    }]
 
-    if auto_pivot and len(leads) < 2 and not screening_failed and not _CF_BUDGET.circuit_open:
-        pivoted = pivot_plan(page_text, audience, plan, searched, len(leads))
-        if pivoted:
-            pivots.append(f"Pivoted to \"{pivoted['specific_problem']}\" across r/{', r/'.join(pivoted['subreddits'][:MAX_SUBS])}")
-            p_candidates = collect(arc, pivoted, own_host, [], pages=pages, seen_ids=seen_ids, already_searched=searched)
-            p_searched = pivoted.get("_searched", [])
-            searched.extend(s for s in p_searched if s not in searched)
-            total_seen += pivoted.get("_seen", 0)
-            total_candidates += len(p_candidates)
-            if p_candidates:
-                p_leads, p_sens, p_short, p_pass, p_unv, _ = screen_candidates(
-                    pivoted, audience, p_candidates, max_posts, embed_model, label="pivot"
-                )
-                n_sensitive += p_sens
-                n_shortlisted += p_short
-                n_passed += p_pass
-                n_unverified += p_unv
-                existing_ids = {l["id"] for l in leads}
-                leads.extend(l for l in p_leads if l["id"] not in existing_ids)
-    elif screening_failed:
-        print("\n  [agent] Skipping automatic pivot because screening failed or hit quota limits.")
+    # Adaptive Discovery Loop: driven by coverage gaps and marginal yield (no fixed 5-prospect cutoff)
+    current_plan = plan
+    for round_idx in range(1, MAX_ADAPTIVE_ROUNDS + 1):
+        _, unique_cust, _, _ = deduplicate_opportunities(prospects)
+        if not auto_pivot or screening_failed or _CF_BUDGET.circuit_open:
+            if screening_failed:
+                print("\n  [agent] Stopping adaptive discovery because screening failed or hit quota limits.")
+            break
 
-    leads.sort(key=lambda l: (-l["score"], -l.get("sim", 0.0), -l["created"]))
+        pivoted = pivot_plan(
+            page_text, audience, current_plan, searched, unique_cust, discovery_history=discovery_history
+        )
+        if not pivoted:
+            break
+        pivots.append(f"Round {round_idx}: \"{pivoted['specific_problem']}\" across r/{', r/'.join(pivoted['subreddits'][:MAX_SUBS])}")
+        p_candidates = collect(arc, pivoted, own_host, [], pages=pages, seen_ids=seen_ids, already_searched=searched)
+        p_searched = pivoted.get("_searched", [])
+        searched.extend(s for s in p_searched if s not in searched)
+        total_seen += pivoted.get("_seen", 0)
+        total_candidates += len(p_candidates)
+        if not p_candidates:
+            discovery_history.append({
+                "angle": pivoted["specific_problem"],
+                "subreddits": p_searched,
+                "qualified_count": 0,
+                "new_unique": 0,
+                "strategy_counts": {},
+            })
+            break
+
+        p_res = screen_candidates(
+            pivoted, audience, p_candidates, max_posts, embed_model, label=f"adaptive-{round_idx}"
+        )
+        n_sensitive += p_res["n_sensitive"]
+        n_shortlisted += p_res["n_shortlisted"]
+        n_passed += p_res["n_passed"]
+        n_unverified += p_res["n_unverified"]
+        n_rejected += p_res["n_rejected"]
+        n_monitored += p_res["n_monitored"]
+        n_audit_unavailable += p_res["n_audit_unavailable"]
+        agg_strats.update(p_res["strategy_counts"])
+
+        existing_ids = {l["id"] for l in prospects}
+        new_added = [l for l in p_res["prospects"] if l["id"] not in existing_ids]
+        prev_unique = unique_cust
+        prospects.extend(new_added)
+        _, after_unique, _, _ = deduplicate_opportunities(prospects)
+        new_unique_yield = max(0, after_unique - prev_unique)
+
+        discovery_history.append({
+            "angle": pivoted["specific_problem"],
+            "subreddits": p_searched,
+            "qualified_count": len(new_added),
+            "new_unique": new_unique_yield,
+            "strategy_counts": dict(p_res["strategy_counts"]),
+        })
+        current_plan = pivoted
+        if p_res["screening_failed"] or not new_added or new_unique_yield == 0:
+            break
+
+    prospects, unique_customers, unique_explicit, unique_strong_inferred = deduplicate_opportunities(prospects)
+
     print("\n" + "=" * 64)
     print(f"Scanned {total_seen} recent posts in {len(searched)} subreddits ({', '.join('r/' + s for s in searched)})")
     print(f"  -> {total_candidates} valid posts  ({n_sensitive} skipped as sensitive)")
-    print(f"  -> {n_shortlisted} semantic shortlist  -> {n_passed} describe your specific situation")
-    tier, tier_reason = overall_demand_tier(leads, total_seen)
-    print(f"  -> {len(leads)} confirmed buyers  ({n_unverified} dropped: quote not found in the post)")
-    print(f"  -> LEAD TIER: {tier.upper()} — {tier_reason}")
+    print(f"  -> {n_shortlisted} multi-strategy candidates  -> {n_passed} pass-1 matches")
+    tier, tier_reason = overall_demand_tier(
+        prospects, total_seen, unique_customers, unique_explicit, unique_strong_inferred
+    )
+    print(
+        f"  -> {len(prospects)} qualified discussions across {unique_customers} unique qualified prospects "
+        f"({unique_explicit} explicit-intent, {unique_strong_inferred} strong-inferred; "
+        f"{n_monitored} monitored; {n_rejected} rejected; {n_unverified} unverified quotes)"
+    )
+    print(f"  -> OPPORTUNITY TIER: {tier.upper()} — {tier_reason}")
     print("=" * 64)
 
-    if not leads:
-        print("\nVERDICT: no explicit demand found in the last 30 days in these subreddits.")
-        if plan["generic"]:
-            print("The problem is broad, so people don't post about it in a way you can target. "
-                  "Reddit is probably the wrong channel for this product.")
-        else:
-            print("Try other subreddits (--subs a,b or r/name in the line) or sharpen the audience description.")
-    for l in leads:
+    for l in prospects:
         date = datetime.fromtimestamp(l["created"], timezone.utc).strftime("%Y-%m-%d")
-        print(f"\n[{l['score']}/10 | sim {l.get('sim', 0.0):.2f}] r/{l['subreddit']}  {date}  u/{l['author']}  ({l['intent']})")
+        print(
+            f"\n[{l['score']:.2f}/10 | priority:{priority_tier(l['score'])} | conf:{l.get('confidence','med')} | "
+            f"intent:{l.get('intent_classification')}] r/{l['subreddit']}  {date}  u/{l['author']}"
+        )
         print(f"  {l['title']}")
-        print(f"  who: {l.get('who')}")
+        print(f"  why: {l.get('why_qualifies') or l.get('reason')}")
         print(f"  quote: \"{l.get('evidence')}\"")
         if l.get("outreach_angle"):
             print(f"  angle: {l['outreach_angle']}")
         print(f"  {l['url']}")
-    if leads:
-        by_sub = Counter(l["subreddit"] for l in leads)
-        print("\nWhere they came from: " + ", ".join(f"r/{s} ({n})" for s, n in by_sub.most_common()))
 
     stats = {
         "searched": searched,
@@ -1976,41 +2563,60 @@ def run(text, max_posts, extra_subs, embed_model, page_file=None, interactive=Tr
         "shortlisted": n_shortlisted,
         "passed": n_passed,
         "unverified": n_unverified,
+        "rejected": n_rejected,
+        "monitored": n_monitored,
+        "audit_unavailable": n_audit_unavailable,
         "pivots": pivots,
+        "strategy_counts": dict(agg_strats),
+        "unique_customers": unique_customers,
+        "unique_explicit_intent": unique_explicit,
+        "unique_strong_inferred": unique_strong_inferred,
     }
     t_sum = _TELEMETRY.summary(_CF_BUDGET)
     log_path, results_path = save_markdown_outputs(
-        sname, url, audience, plan, stats, leads, arc.errors, embed_model, data_dir, telemetry_summary=t_sum
+        sname, url, audience, plan, stats, prospects, arc.errors, embed_model, data_dir, telemetry_summary=t_sum
     )
     csv_path = Path(data_dir) / sname / "results.csv"
     csv_rows = [
         {
             **l,
-            "lead_tier": lead_tier(l["score"]),
+            "rank": idx,
+            "priority_tier": priority_tier(l["score"]),
             "overall_tier": tier,
             "date": datetime.fromtimestamp(l["created"], timezone.utc).strftime("%Y-%m-%d"),
             "sim": round(l.get("sim", 0.0), 4),
+            "retrieval_strategies": "; ".join(l.get("retrieval_strategies") or []),
+            "quote_validation_status": l.get("quote_validation_status", "verified"),
+            "qualification_verification_status": l.get("qualification_verification_status", "not_run"),
+            "source_retrieval_status": "retrieved_from_arctic_shift",
         }
-        for l in leads
+        for idx, l in enumerate(prospects, 1)
+    ]
+    fieldnames = [
+        "rank", "priority_tier", "overall_tier", "score", "sim", "date", "subreddit", "author",
+        "intent", "intent_classification", "confidence", "opportunity_timing",
+        "outreach_recommendation", "title", "evidence", "buyer_evidence", "problem_evidence",
+        "intent_evidence", "evidence_establishes", "evidence_does_not_establish", "who",
+        "problem_experienced", "why_qualifies", "capability_matched", "product_connection",
+        "connection_type", "reason", "outreach_angle", "audit_reason", "url",
+        "buyer_fit", "problem_relevance", "buying_intent", "solution_fit", "recency_score",
+        "retrieval_strategies", "embedding_provider", "embedding_model",
+        "author_post_count", "duplicate_flag",
+        "quote_validation_status", "qualification_verification_status", "source_retrieval_status",
     ]
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(
-            f,
-            fieldnames=["lead_tier", "overall_tier", "score", "sim", "date", "subreddit", "author", "intent", "title", "evidence", "who", "reason", "outreach_angle", "url"],
-            extrasaction="ignore",
-        )
+        w = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
         w.writeheader()
         w.writerows(csv_rows)
     _print_telemetry_summary(t_sum)
     print(f"Saved {csv_path}, {results_path}, and {log_path}")
-    print("\nThe count only covers the subreddits above, so it's a lower bound. "
-          "Open the top links and check them by hand before you send anyone a number.")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("text", nargs="*", help="link + audience in plain words")
-    ap.add_argument("--max", type=int, default=100, help="max semantic matches to screen per pass (default 100)")
+    ap.add_argument("--max", type=int, default=DEFAULT_CANDIDATE_POOL,
+                    help=f"max multi-strategy candidates to screen per pass (default {DEFAULT_CANDIDATE_POOL})")
     ap.add_argument("--pages", type=int, default=2, help="recent archive pages (100 posts/page) per subreddit (default 2)")
     ap.add_argument("--subs", default="", help="extra subreddits, comma separated")
     ap.add_argument("--page", default=None, help="text file with the page content (skips fetching)")
@@ -2022,7 +2628,7 @@ def main():
                     help="LLM brain to use (default: auto = Gemini if GEMINI_API_KEY is set, else Cloudflare)")
     ap.add_argument("--gemini-model", default=GEMINI_MODEL,
                     help=f"Gemini model when using Gemini brain (default: {GEMINI_MODEL})")
-    ap.add_argument("--no-auto-pivot", action="store_true", help="disable automatic second-pass pivot when < 2 leads found")
+    ap.add_argument("--no-auto-pivot", action="store_true", help="disable adaptive second-pass discovery")
     args = ap.parse_args()
     active_embed = check_backends(args.brain, args.gemini_model)
     extra = [s.strip().replace("r/", "") for s in args.subs.split(",") if s.strip()]
