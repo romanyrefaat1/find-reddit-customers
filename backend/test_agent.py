@@ -1,13 +1,28 @@
+import json
+import os
 import tempfile
-import time
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import requests
 import agent
 
 
-class TestAgentV81(unittest.TestCase):
+class FakeResponse:
+    def __init__(self, status_code=200, json_data=None, text="", headers=None):
+        self.status_code = status_code
+        self._json_data = json_data
+        self.text = text or (json.dumps(json_data) if json_data is not None else "")
+        self.headers = headers or {}
+
+    def json(self):
+        if self._json_data is None:
+            raise ValueError("No JSON")
+        return self._json_data
+
+
+class TestAgentV73Fixes(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.usage_path = Path(self.tmp.name) / ".cf_usage.json"
@@ -21,448 +36,173 @@ class TestAgentV81(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def _make_post(self, pid, title, body, author="alice", age_days=2, subreddit="saas"):
-        return {
-            "id": pid,
-            "title": title,
-            "body": body,
-            "subreddit": subreddit,
-            "author": author,
-            "created": time.time() - age_days * 86400,
-            "sim": 0.0,
-            "sim_percentile": 0.0,
-            "retrieval_strategies": [],
-            "url": f"https://www.reddit.com/comments/{pid}/",
-        }
+    def _make_posts(self, n):
+        return [
+            {
+                "id": f"post_{i}",
+                "title": f"Need invoice tool {i}",
+                "body": "My clients pay 40 days late every single month and I need help.",
+                "subreddit": "freelance",
+                "author": f"user_{i}",
+                "created": 1700000000 + i,
+                "sim": 0.0,
+                "url": f"https://www.reddit.com/comments/post_{i}/",
+            }
+            for i in range(n)
+        ]
 
-    def _make_plan(self):
-        return {
-            "product": "FindRedditCustomers — automated Reddit customer discovery software",
-            "buyer": "SaaS founder or indie maker looking for early customers",
-            "specific_problem": "Manually scanning Reddit threads for prospects who want an alternative or need a solution",
-            "capabilities": ["Multi-strategy Reddit thread discovery", "AI buyer-intent qualification"],
-            "solved_problems": ["Finding high-intent Reddit buyers without manual scrolling"],
-            "intended_situations": ["Founder tired of manual Reddit search or overpriced monitoring tools"],
-            "unsolved_problems": ["Done-for-you outreach agency services", "Hiring a marketing cofounder"],
-            "excluded_buyers": ["People hiring agencies or freelancers to run outreach for them"],
-            "better_fit_use_cases": ["Self-serve founders wanting fast Reddit prospect qualification"],
-            "not_buyers": ["People hiring agencies or marketing cofounders"],
+    def test_01_archive_retries_on_422_timeout_slow_down(self):
+        arc = agent.Archive()
+        r_422 = FakeResponse(422, {"error": "Timeout. Maybe slow down a bit"})
+        r_ok = FakeResponse(200, {"data": [{"id": "p1"}]})
+        with patch.object(arc.s, "get", side_effect=[r_422, r_ok]) as mock_get, \
+             patch("agent.time.sleep"):
+            res = arc._get("/posts/search", {"subreddit": "ATV"}, tries=3)
+            self.assertEqual(res, {"data": [{"id": "p1"}]})
+            self.assertEqual(mock_get.call_count, 2)
+            # Since retry succeeded, no permanent error was recorded
+            self.assertEqual(len(arc.errors), 0)
+
+    def test_02_pass1_prompt_includes_product_and_audience_fitment(self):
+        posts = self._make_posts(2)
+        plan = {
+            "product": "Model-specific ATV cargo boxes",
+            "buyer": "ATV rider",
+            "specific_problem": "universal box slides around",
+            "not_buyers": [],
             "generic": False,
-            "subreddits": ["saas"],
-            "keywords": ["reddit", "customers"],
-            "competitors": ["CompetitorX", "ToolY"],
-            "intent_phrases": ["alternative to", "looking for"],
+            "subreddits": ["ATV"],
             "example_posts": [],
         }
 
-    # Case A: Strong competitor dissatisfaction -> Qualified, explicit intent
-    def test_case_a_strong_competitor_dissatisfaction(self):
-        post = self._make_post(
-            "case_a",
-            "CompetitorX pricing doubled — looking for an alternative",
-            "I run a B2B SaaS and we are tired of CompetitorX missing relevant Reddit threads while charging $200/mo. Looking for an alternative tool.",
-            author="founder_a",
-        )
-        verdict = {
-            "intent": "comparing_tools",
-            "buyer_gate": True,
-            "problem_gate": True,
-            "solution_gate": True,
-            "intent_gate": True,
-            "sensitive": False,
-            "buyer_evidence": "I run a B2B SaaS",
-            "problem_evidence": "tired of CompetitorX missing relevant Reddit threads while charging $200/mo",
-            "intent_evidence": "Looking for an alternative tool",
-            "evidence_establishes": "SaaS founder dissatisfied with CompetitorX and actively seeking an alternative.",
-            "evidence_does_not_establish": "Exact budget ceiling.",
-            "evidence_strength": "strong",
-            "connection_type": "direct",
-            "capability_matched": "Multi-strategy Reddit thread discovery",
-            "product_connection": "Replaces CompetitorX with multi-strategy Reddit discovery.",
-            "problem_experienced": "Dissatisfied with CompetitorX pricing and missed threads",
-            "why_qualifies": "Explicitly seeking an alternative to CompetitorX.",
-            "intent_classification": "explicit",
-            "opportunity_timing": "actionable",
-            "outreach_recommendation": "engage",
-            "confidence": "high",
-            "buyer_fit_score": 9.0,
-            "problem_relevance_score": 9.0,
-            "buying_intent_score": 9.5,
-            "solution_fit_score": 9.0,
-        }
-        verdict["score"], dims = agent.compute_weighted_prospect_score(verdict, post["created"])
-        verdict.update(dims)
-        outcome, reason = agent.passes_qualification_gates(verdict, post)
-        self.assertEqual(outcome, "qualified", reason)
-        self.assertEqual(verdict["intent_classification"], "explicit")
+        def fake_llm(system, user, retries=1, num_predict=None, task="plan"):
+            self.assertIn("asks for recommendations/fitment for PRODUCT, or fits AUDIENCE", user)
+            return {"results": [{"id": "post_0", "match": True}, {"id": "post_1", "match": False}]}
 
-    # Case B: Generic business growth -> Not qualified (or monitor), never high-intent
-    def test_case_b_generic_business_growth_rejected_or_monitored(self):
-        post = self._make_post(
-            "case_b",
-            "Struggling to grow my startup",
-            "I am a SaaS founder with a few users, just struggling to grow revenue and get more visibility overall.",
-            author="founder_b",
-        )
-        verdict = {
-            "intent": "asking_for_help",
-            "buyer_gate": True,
-            "problem_gate": True,
-            "solution_gate": True,
-            "intent_gate": True,
-            "sensitive": False,
-            "buyer_evidence": "I am a SaaS founder with a few users",
-            "problem_evidence": "just struggling to grow revenue and get more visibility overall",
-            "intent_evidence": "",
-            "evidence_establishes": "Founder wants general growth.",
-            "evidence_does_not_establish": "Any interest in Reddit discovery software.",
-            "evidence_strength": "weak",
-            "connection_type": "inferred",
-            "capability_matched": "none",
-            "product_connection": "Might help with marketing.",
-            "problem_experienced": "Generic growth struggle",
-            "why_qualifies": "Belongs to target audience.",
-            "intent_classification": "weak_inferred",
-            "opportunity_timing": "monitor",
-            "outreach_recommendation": "engage",
-            "confidence": "low",
-            "buyer_fit_score": 9.0,
-            "problem_relevance_score": 6.5,
-            "buying_intent_score": 7.0,
-            "solution_fit_score": 6.5,
-        }
-        verdict["score"], dims = agent.compute_weighted_prospect_score(verdict, post["created"])
-        verdict.update(dims)
-        outcome, _ = agent.passes_qualification_gates(verdict, post)
-        self.assertIn(outcome, ("reject", "monitor"))
-        self.assertNotEqual(outcome, "qualified")
-
-    # Case C: Managed service versus software -> Rejected by independent audit
-    def test_case_c_managed_service_vs_software_rejected_by_audit(self):
-        post = self._make_post(
-            "case_c",
-            "Hiring someone to run our Reddit outreach",
-            "I'm looking for someone to build prospect lists and handle outreach for our B2B SaaS.",
-            author="founder_c",
-        )
-        initial_verdict = {
-            "intent": "asking_for_help",
-            "buyer_gate": True,
-            "problem_gate": True,
-            "solution_gate": True,
-            "intent_gate": True,
-            "sensitive": False,
-            "buyer_evidence": "handle outreach for our B2B SaaS",
-            "problem_evidence": "looking for someone to build prospect lists and handle outreach",
-            "intent_evidence": "looking for someone to build prospect lists and handle outreach",
-            "evidence_establishes": "Wants a managed prospecting service.",
-            "evidence_does_not_establish": "Wants self-serve prospecting software.",
-            "evidence_strength": "strong",
-            "connection_type": "inferred",
-            "capability_matched": "Multi-strategy Reddit thread discovery",
-            "product_connection": "Could automate list building.",
-            "problem_experienced": "Needs prospect lists and outreach",
-            "why_qualifies": "Looking for prospecting help.",
-            "intent_classification": "explicit",
-            "opportunity_timing": "actionable",
-            "outreach_recommendation": "engage",
-            "confidence": "medium",
-            "buyer_fit_score": 8.0,
-            "problem_relevance_score": 7.0,
-            "buying_intent_score": 8.0,
-            "solution_fit_score": 7.0,
-        }
-        initial_verdict["score"], dims = agent.compute_weighted_prospect_score(initial_verdict, post["created"])
-        initial_verdict.update(dims)
-
-        audit_mock = {
-            "genuine_buyer": True,
-            "real_problem": False,
-            "direct_connection": False,
-            "evidence_supports_intent": False,
-            "overstated": True,
-            "contradiction_found": True,
-            "verified_intent_classification": "weak_inferred",
-            "verdict": "reject",
-            "audit_reason": "Poster wants a done-for-you outreach service, not self-serve software.",
-        }
-        with patch("agent.llm_json", side_effect=[initial_verdict, audit_mock]):
-            with patch("agent.discover_candidate_pool", return_value=([post], {"intent": 1}, False)):
-                with patch("agent.stage1_batch_with_recovery", return_value=({post["id"]: True}, False)):
-                    res = agent.screen_candidates(self._make_plan(), "SaaS founders", [post], 10, None)
-        self.assertEqual(len(res["prospects"]), 0)
-        self.assertEqual(res["n_rejected"], 1)
-
-    # Case D: Strong problem, weak buying intent -> Not explicit or high-intent; strong_inferred only when supported
-    def test_case_d_strong_problem_weak_intent_not_explicit(self):
-        post = self._make_post(
-            "case_d",
-            "Spending 3 hours a day scrolling Reddit for leads",
-            "I am a SaaS founder and I waste 3 hours every day manually scrolling Reddit threads trying to spot people with this problem.",
-            author="founder_d",
-        )
-        verdict = {
-            "intent": "complaining",
-            "buyer_gate": True,
-            "problem_gate": True,
-            "solution_gate": True,
-            "intent_gate": True,
-            "sensitive": False,
-            "buyer_evidence": "I am a SaaS founder and I waste 3 hours",
-            "problem_evidence": "waste 3 hours every day manually scrolling Reddit threads trying to spot people",
-            "intent_evidence": "",  # No explicit tool-seeking quote!
-            "evidence_establishes": "Experiences exact manual Reddit discovery pain.",
-            "evidence_does_not_establish": "Explicitly shopping for software today.",
-            "evidence_strength": "strong",
-            "connection_type": "direct",
-            "capability_matched": "Multi-strategy Reddit thread discovery",
-            "product_connection": "Automates manual Reddit thread scanning.",
-            "problem_experienced": "Manual Reddit lead scanning takes 3 hours daily",
-            "why_qualifies": "Exact problem match with clear desire to stop wasting time.",
-            "intent_classification": "explicit",  # Optimistic claim by model without intent_evidence
-            "opportunity_timing": "actionable",
-            "outreach_recommendation": "engage",
-            "confidence": "medium",
-            "buyer_fit_score": 9.0,
-            "problem_relevance_score": 9.0,
-            "buying_intent_score": 5.5,
-            "solution_fit_score": 8.5,
-        }
-        verdict["score"], dims = agent.compute_weighted_prospect_score(verdict, post["created"])
-        verdict.update(dims)
-        outcome, _ = agent.passes_qualification_gates(verdict, post)
-        self.assertEqual(outcome, "qualified")
-        # Must be downgraded from explicit to strong_inferred because intent_evidence is missing & buying_intent < 6.5
-        self.assertEqual(verdict["intent_classification"], "strong_inferred")
-
-    # Case E: Existing solution comparison -> Qualified when product genuinely addresses dissatisfaction
-    def test_case_e_existing_solution_comparison(self):
-        post = self._make_post(
-            "case_e",
-            "CompetitorX vs ToolY for Reddit lead gen?",
-            "Comparing CompetitorX vs ToolY. ToolY is noisy and CompetitorX misses half the threads. Anything better for SaaS?",
-            author="founder_e",
-        )
-        verdict = {
-            "intent": "comparing_tools",
-            "buyer_gate": True,
-            "problem_gate": True,
-            "solution_gate": True,
-            "intent_gate": True,
-            "sensitive": False,
-            "buyer_evidence": "ToolY is noisy and CompetitorX misses half",
-            "problem_evidence": "ToolY is noisy and CompetitorX misses half the threads",
-            "intent_evidence": "Comparing CompetitorX vs ToolY. ToolY is noisy",
-            "evidence_establishes": "Actively comparing tools and dissatisfied with noise/recall.",
-            "evidence_does_not_establish": "Team size.",
-            "evidence_strength": "strong",
-            "connection_type": "direct",
-            "capability_matched": "AI buyer-intent qualification",
-            "product_connection": "Filters noise with strict qualification gates and multi-strategy recall.",
-            "problem_experienced": "Noisy and incomplete Reddit lead tools",
-            "why_qualifies": "Active tool comparison with stated dissatisfaction.",
-            "intent_classification": "explicit",
-            "opportunity_timing": "actionable",
-            "outreach_recommendation": "engage",
-            "confidence": "high",
-            "buyer_fit_score": 8.5,
-            "problem_relevance_score": 9.0,
-            "buying_intent_score": 9.0,
-            "solution_fit_score": 9.0,
-        }
-        verdict["score"], dims = agent.compute_weighted_prospect_score(verdict, post["created"])
-        verdict.update(dims)
-        outcome, _ = agent.passes_qualification_gates(verdict, post)
-        self.assertEqual(outcome, "qualified")
-        self.assertEqual(verdict["intent_classification"], "explicit")
-
-    # Case F: Contradictory evidence -> Rejected or downgraded after independent verification
-    def test_case_f_contradictory_evidence_rejected_by_audit(self):
-        post = self._make_post(
-            "case_f",
-            "Thoughts on cold email vs Reddit?",
-            "Just curious how other founders think about cold email versus posting on Reddit.",
-            author="founder_f",
-        )
-        initial_verdict = {
-            "intent": "asking_for_help",
-            "buyer_gate": True,
-            "problem_gate": True,
-            "solution_gate": True,
-            "intent_gate": True,
-            "sensitive": False,
-            "buyer_evidence": "how other founders think about cold email",
-            "problem_evidence": "cold email versus posting on Reddit",
-            "intent_evidence": "how other founders think about cold email versus posting on Reddit",
-            "evidence_establishes": "General curiosity about marketing channels.",
-            "evidence_does_not_establish": "Interest in buying Reddit prospecting software.",
-            "evidence_strength": "strong",
-            "connection_type": "inferred",
-            "capability_matched": "Multi-strategy Reddit thread discovery",
-            "product_connection": "Helps with Reddit.",
-            "problem_experienced": "Channel comparison",
-            "why_qualifies": "Asking about Reddit.",
-            "intent_classification": "explicit",
-            "opportunity_timing": "actionable",
-            "outreach_recommendation": "engage",
-            "confidence": "low",
-            "buyer_fit_score": 8.0,
-            "problem_relevance_score": 6.5,
-            "buying_intent_score": 7.0,
-            "solution_fit_score": 6.5,
-        }
-        initial_verdict["score"], dims = agent.compute_weighted_prospect_score(initial_verdict, post["created"])
-        initial_verdict.update(dims)
-
-        audit_mock = {
-            "genuine_buyer": True,
-            "real_problem": False,
-            "direct_connection": False,
-            "evidence_supports_intent": False,
-            "overstated": True,
-            "contradiction_found": True,
-            "verified_intent_classification": "weak_inferred",
-            "verdict": "reject",
-            "audit_reason": "Evidence_does_not_establish explicitly states no software interest; channel discussion only.",
-        }
-        with patch("agent.llm_json", side_effect=[initial_verdict, audit_mock]):
-            with patch("agent.discover_candidate_pool", return_value=([post], {"intent": 1}, False)):
-                with patch("agent.stage1_batch_with_recovery", return_value=({post["id"]: True}, False)):
-                    res = agent.screen_candidates(self._make_plan(), "SaaS founders", [post], 10, None)
-        self.assertEqual(len(res["prospects"]), 0)
-        self.assertEqual(res["n_rejected"], 1)
-
-    # Case G: Same author, two different problems -> Preserve both, count 1 unique customer
-    def test_case_g_same_author_two_different_problems(self):
-        p1 = {
-            **self._make_post("g1", "CompetitorX pricing doubled", "Need alternative to CompetitorX", author="FounderBob"),
-            "problem_experienced": "CompetitorX pricing doubled and need alternative",
-            "score": 9.1,
-            "intent_classification": "explicit",
-        }
-        p2 = {
-            **self._make_post("g2", "Need cargo box for Polaris", "Rigid rear storage box for Polaris", author="FounderBob"),
-            "problem_experienced": "Need rigid rear storage box for Polaris Sportsman 570",
-            "score": 8.2,
-            "intent_classification": "strong_inferred",
-        }
-        deduped, unique_cust, unique_exp, unique_si = agent.deduplicate_opportunities([p1, p2])
-        self.assertEqual(len(deduped), 2)
-        self.assertEqual(unique_cust, 1)
-        self.assertEqual(unique_exp, 1)
-        self.assertEqual(unique_si, 0)
-        self.assertEqual(deduped[0]["duplicate_flag"], "false")
-        self.assertEqual(deduped[1]["duplicate_flag"], "false")
-
-    # Case H: Same author, same problem -> Preserve best, flag overlap, count 1 unique customer
-    def test_case_h_same_author_same_problem(self):
-        p1 = {
-            **self._make_post("h1", "CompetitorX is too expensive", "Need alternative to CompetitorX", author="FounderBob"),
-            "problem_experienced": "CompetitorX pricing doubled and need alternative",
-            "score": 9.1,
-            "intent_classification": "explicit",
-        }
-        p2 = {
-            **self._make_post("h2", "Switching away from CompetitorX", "Need alternative to CompetitorX", author="FounderBob"),
-            "problem_experienced": "CompetitorX pricing doubled and need alternative tool",
-            "score": 8.4,
-            "intent_classification": "explicit",
-        }
-        deduped, unique_cust, unique_exp, unique_si = agent.deduplicate_opportunities([p1, p2])
-        by_id = {p["id"]: p for p in deduped}
-        self.assertEqual(unique_cust, 1)
-        self.assertEqual(unique_exp, 1)
-        self.assertEqual(by_id["h1"]["duplicate_flag"], "false")
-        self.assertEqual(by_id["h2"]["duplicate_flag"], "true")
-
-    # Additional reliability tests
-    def test_high_score_does_not_inflate_explicit_intent_or_overall_tier(self):
-        prospects = [
-            {
-                **self._make_post(f"s{i}", f"Post {i}", "Body text", author=f"author_{i}"),
-                "problem_experienced": f"Unique problem {i}",
-                "score": 8.8,
-                "intent_classification": "strong_inferred",
-            }
-            for i in range(8)
-        ]
-        deduped, unique_cust, unique_exp, unique_si = agent.deduplicate_opportunities(prospects)
-        self.assertEqual(unique_cust, 8)
-        self.assertEqual(unique_exp, 0)
-        self.assertEqual(unique_si, 8)
-        tier, reason = agent.overall_demand_tier(deduped, 500, unique_cust, unique_exp, unique_si)
-        self.assertNotEqual(tier, "high-intent")
-        self.assertEqual(tier, "high-volume-inferred")
-        self.assertIn("low explicit buying intent", reason)
-
-    def test_empty_authors_never_grouped_under_unknown(self):
-        p1 = {**self._make_post("e1", "Post 1", "Body 1", author=""), "problem_experienced": "Problem A", "score": 8.0, "intent_classification": "explicit"}
-        p2 = {**self._make_post("e2", "Post 2", "Body 2", author=""), "problem_experienced": "Problem B", "score": 7.5, "intent_classification": "explicit"}
-        deduped, unique_cust, unique_exp, _ = agent.deduplicate_opportunities([p1, p2])
-        self.assertEqual(len(deduped), 2)
-        self.assertEqual(unique_cust, 0)
-        self.assertEqual(unique_exp, 0)
-        self.assertNotEqual(deduped[0]["author_group_id"], deduped[1]["author_group_id"])
-
-    def test_multi_strategy_70_30_allocation_and_redistribution(self):
-        sem_posts = [self._make_post(f"sem_{i}", f"Semantic {i}", "General discussion") for i in range(8)]
-        comp_posts = [
-            self._make_post(f"comp_{i}", f"CompetitorX issue {i}", "Looking for an alternative to CompetitorX")
-            for i in range(4)
-        ]
-        all_posts = sem_posts + comp_posts
-        with patch("agent.rank_semantic", return_value=sem_posts):
-            pool, counts, failed = agent.discover_candidate_pool(self._make_plan(), all_posts, None, max_pool=10)
+        with patch("agent.llm_json", side_effect=fake_llm):
+            decisions, failed = agent.stage1_batch_with_recovery(plan, "ATV cargo box buyers", posts)
             self.assertFalse(failed)
-            self.assertEqual(len(pool), 10)
-            pool_ids = {p["id"] for p in pool}
-            # All 3 reserved non-semantic slots must contain competitor/intent hits
-            self.assertGreaterEqual(sum(1 for cid in ("comp_0", "comp_1", "comp_2", "comp_3") if cid in pool_ids), 3)
+            self.assertTrue(decisions["post_0"])
 
-    def test_audit_unavailable_recorded_honestly(self):
-        post = self._make_post(
-            "aud_unavail",
-            "CompetitorX pricing doubled",
-            "Looking for an alternative tool to CompetitorX because pricing doubled.",
-            author="founder_u",
-        )
-        initial_verdict = {
-            "intent": "comparing_tools",
-            "buyer_gate": True,
-            "problem_gate": True,
-            "solution_gate": True,
-            "intent_gate": True,
-            "sensitive": False,
-            "buyer_evidence": "Looking for an alternative tool to CompetitorX",
-            "problem_evidence": "alternative tool to CompetitorX because pricing doubled",
-            "intent_evidence": "Looking for an alternative tool to CompetitorX",
-            "evidence_establishes": "Seeking CompetitorX alternative.",
-            "evidence_does_not_establish": "Team size.",
-            "evidence_strength": "strong",
-            "connection_type": "direct",
-            "capability_matched": "Multi-strategy Reddit thread discovery",
-            "product_connection": "Replaces CompetitorX.",
-            "problem_experienced": "CompetitorX too expensive",
-            "why_qualifies": "Explicit alternative search.",
-            "intent_classification": "explicit",
-            "opportunity_timing": "actionable",
-            "outreach_recommendation": "engage",
-            "confidence": "high",
-            "buyer_fit_score": 8.5,
-            "problem_relevance_score": 9.0,
-            "buying_intent_score": 9.0,
-            "solution_fit_score": 8.5,
+    def test_03_same_model_key_rotation_resumes_without_reembedding(self):
+        posts = self._make_posts(60)
+        plan = {
+            "product": "InvoiceChaser",
+            "buyer": "Freelancer",
+            "specific_problem": "clients pay 40 days late",
+            "not_buyers": [],
+            "generic": False,
+            "subreddits": ["freelance"],
+            "example_posts": [],
         }
-        initial_verdict["score"], dims = agent.compute_weighted_prospect_score(initial_verdict, post["created"])
-        initial_verdict.update(dims)
 
-        with patch("agent.llm_json", side_effect=[initial_verdict, None]):
-            with patch("agent.discover_candidate_pool", return_value=([post], {"competitor": 1}, False)):
-                with patch("agent.stage1_batch_with_recovery", return_value=({post["id"]: True}, False)):
-                    res = agent.screen_candidates(self._make_plan(), "SaaS founders", [post], 10, None)
-        self.assertEqual(res["n_audit_unavailable"], 1)
-        self.assertEqual(res["prospects"][0]["qualification_verification_status"], "unavailable")
+        call_sizes = []
 
+        def fake_post(url, json=None, timeout=60, headers=None):
+            reqs = json["requests"]
+            call_sizes.append((url, len(reqs)))
+            if "key=k1" in url and len(reqs) == 50:
+                return FakeResponse(200, {"embeddings": [{"values": [1.0, 0.0]} for _ in range(50)]})
+            if "key=k1" in url and len(reqs) == 11:
+                return FakeResponse(429, {"error": {"message": "per-day quota"}})
+            if "key=k2" in url:
+                return FakeResponse(200, {"embeddings": [{"values": [0.9, 0.1]} for _ in range(len(reqs))]})
+            raise AssertionError(f"Unexpected call: {url} len={len(reqs)}")
+
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "k1", "GEMINI_API_KEY_2": "k2"}), \
+             patch("agent.requests.post", side_effect=fake_post):
+            ranked = agent.rank_semantic(plan, posts, None, max_posts=20)
+            self.assertEqual(len(ranked), 20)
+            self.assertEqual([sz for _, sz in call_sizes], [50, 11, 11])
+
+    def test_04_partial_gemini_plus_cloudflare_partition_no_reembedding(self):
+        posts = self._make_posts(60)
+        plan = {
+            "product": "InvoiceChaser",
+            "buyer": "Freelancer",
+            "specific_problem": "clients pay 40 days late",
+            "not_buyers": [],
+            "generic": False,
+            "subreddits": ["freelance"],
+            "example_posts": [],
+        }
+        cf_input_counts = []
+
+        def fake_post(url, json=None, timeout=60, headers=None):
+            if "generativelanguage.googleapis.com" in url:
+                reqs = json["requests"]
+                if len(reqs) == 50:
+                    return FakeResponse(200, {"embeddings": [{"values": [1.0, 0.0]} for _ in range(50)]})
+                return FakeResponse(429, {"error": {"message": "per-day quota"}})
+            inputs = json["input"]
+            cf_input_counts.append(len(inputs))
+            return FakeResponse(
+                200,
+                {
+                    "model": agent.CF_MODEL_EMBED,
+                    "data": [{"index": idx, "embedding": [0.5, 0.5, 0.5]} for idx in range(len(inputs))],
+                    "usage": {"prompt_tokens": 200},
+                },
+            )
+
+        with patch.dict(
+            os.environ,
+            {
+                "GEMINI_API_KEY": "k1",
+                "CLOUDFLARE_API_TOKEN": "cf_tok",
+                "CLOUDFLARE_ACCOUNT_ID": "cf_acct",
+            },
+        ), patch("agent.requests.post", side_effect=fake_post):
+            ranked = agent.rank_semantic(plan, posts, None, max_posts=10)
+            self.assertEqual(len(ranked), 10)
+            self.assertEqual(cf_input_counts, [12])
+
+
+
+
+from unittest import mock
+
+class UpgradeTests(unittest.TestCase):
+    def test_live_run_logger_flushes_incrementally(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            log_p = Path(tmp) / "log.md"
+            logger = agent.LiveRunLogger(log_p, "run-test", "https://example.com", "founders")
+            logger.append("Stage 1 started")
+            text = log_p.read_text(encoding="utf-8")
+            self.assertIn("https://example.com", text)
+            self.assertIn("Stage 1 started", text)
+
+    def test_google_bing_extracts_and_hydrates_ids(self):
+        class FakeResp:
+            status_code = 200
+            text = '<a href="https://www.reddit.com/r/sales/comments/abc123/test_post/">link</a>'
+        class FakeArc:
+            def _get(self, path, params, tries=2):
+                self.called_ids = params.get("ids")
+                return {"data": [{"id": "abc123", "title": "Need tool", "selftext": "Looking for LinkedIn automation", "subreddit": "sales", "author": "u1", "created_utc": 9999999999}]}
+        with mock.patch("agent.requests.Session.get", return_value=FakeResp()):
+            arc = FakeArc()
+            errs = set()
+            items = agent._google_bing_reddit_search(["linkedin automation"], arc, errs)
+            self.assertEqual(len(items), 1)
+            self.assertEqual(items[0]["id"], "abc123")
+            self.assertEqual(arc.called_ids, "abc123")
+
+    def test_pass2_retries_provider_unavailable_after_wait(self):
+        post = {"id": "p1", "title": "Need outbound tool", "body": "We need LinkedIn and email automation for our team.", "subreddit": "sales", "author": "alice", "created": 9999999999, "sim": 0.9, "url": "https://www.reddit.com/comments/p1/"}
+        calls = {"n": 0}
+        def fake_stage2(plan, audience, p):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                return None
+            return {"intent": "asking_for_help", "score": 8, "matches_specific_problem": True, "is_buyer": True, "sensitive": False, "evidence": "We need LinkedIn and email automation for our team.", "who": "sales lead", "reason": "fit", "outreach_angle": "demo"}
+        plan = {"product": "x", "buyer": "y", "specific_problem": "z", "not_buyers": [], "example_posts": []}
+        with mock.patch("agent.rank_semantic", return_value=[post]),              mock.patch("agent.stage1_batch_with_recovery", return_value=({"p1": True}, False)),              mock.patch("agent.stage2", side_effect=fake_stage2),              mock.patch("agent.time.sleep", return_value=None):
+            leads, *_ = agent.screen_candidates(plan, "sales", [post], 10, "embed")
+            self.assertEqual(len(leads), 1)
+            self.assertEqual(calls["n"], 2)
 
 if __name__ == "__main__":
     unittest.main()

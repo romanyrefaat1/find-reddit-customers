@@ -30,7 +30,6 @@ export interface ProspectRecord {
   reason: string;
   outreachAngle: string;
   url: string;
-  // Legacy 4-factor scoring fields (v7 / demo)
   problemProductFitScore: number | null;
   problemProductFitWeight: number | null;
   problemProductFitContribution: number | null;
@@ -43,24 +42,6 @@ export interface ProspectRecord {
   evidenceQualityScore: number | null;
   evidenceQualityWeight: number | null;
   evidenceQualityContribution: number | null;
-  // v8.0 5-dimension independent scoring & qualification fields
-  buyerFit: number | null;
-  problemRelevance: number | null;
-  buyingIntentScore: number | null;
-  solutionFit: number | null;
-  confidence: string | null;
-  intentClassification: string | null;
-  opportunityTiming: string | null;
-  outreachRecommendation: string | null;
-  problemExperienced: string | null;
-  whyQualifies: string | null;
-  productConnection: string | null;
-  connectionType: string | null;
-  evidenceEstablishes: string | null;
-  evidenceDoesNotEstablish: string | null;
-  retrievalStrategies: string[];
-  authorPostCount: number | null;
-  // Flags & metadata
   duplicateFlag: string | null;
   reviewFlags: string[];
   rankingRationale: string | null;

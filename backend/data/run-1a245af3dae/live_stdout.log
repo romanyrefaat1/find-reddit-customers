@@ -1,0 +1,134 @@
+Brain: Gemini (gemini-3.8-flash, fallback: Cloudflare Workers AI) | Retrieval: Gemini (gemini-embedding-001, fallback: @cf/qwen/qwen3-embedding-0.6b)
+
+Reading https://expandi.io ...
+
+Building & sharpening search plan...
+
+Product:  Expandi is an all-in-one sales automation platform that synchronizes LinkedIn and email outreach into a single, unified workflow to help teams scale lead generation and book more meetings.
+Buyer:    B2B Sales Manager or Agency Owner struggling to manage fragmented outreach across multiple LinkedIn accounts and email inboxes for their team or clients.
+Looking for people in this situation: "My team is manually tracking LinkedIn connection requests and email follow-ups in a spreadsheet, and we keep double-messaging the same prospects or missing replies because they're scattered across different platforms."
+Not counted: B2C e-commerce store owners focusing on paid ads; Solo freelancers who only use inbound marketing; Enterprise companies with custom-built proprietary CRM systems; Non-profit organizations with no outbound sales function
+Subreddits to try: r/sales, r/salesforce, r/hubspot, r/marketing, r/startups, r/leadgeneration, r/b2bmarketing, r/entrepreneur, r/growthhacking, r/outbound, r/sdr, r/smallbusiness
+Directory discovery terms: outbound, prospecting, coldemail, linkedin, sales
+
+Checking & discovering active subreddits in the archive...
+  skip r/outbound (only 2,892 members)
+  [agent] Discovering real active subreddits from Arctic Shift directory...
+  + discovered r/Prospecting (93,174 members)
+  r/sales (615,374 members): 40 posts collected
+  r/salesforce (118,855 members): 150 posts collected
+  r/hubspot (25,028 members): 135 posts collected
+  r/marketing (1,985,156 members): 67 posts collected
+  r/startups (2,154,906 members): 133 posts collected
+  r/leadgeneration (72,735 members): 49 posts collected
+  r/b2bmarketing (105,026 members): 94 posts collected
+  r/entrepreneur (5,313,224 members): 58 posts collected
+  r/growthhacking (163,028 members): 171 posts collected
+  r/sdr (35,619 members): 65 posts collected
+  r/smallbusiness (2,570,808 members): 136 posts collected
+  r/Prospecting (93,174 members): 71 posts collected
+
+Running global Reddit search (PullPush + Google/Bing) for 5 queries...
+  PullPush global: 0 new posts (0 raw)
+  Google/Bing Reddit search: 0 new posts (0 hydrated)
+
+Embedding 1153 posts + 5 intent anchors with gemini-embedding-001 (fallback: @cf/qwen/qwen3-embedding-0.6b) ...
+  [rate-limit] Gemini gemini-embedding-001 busy at post 195/1153 (~43s <= 60s); waiting 44s to resume...
+  [partial-preserve] Gemini gemini-embedding-001 embedded 195/1153 posts before rate_limit. Resuming remaining 958 posts on Cloudflare @cf/qwen/qwen3-embedding-0.6b...
+
+Pass 1: screening 100 semantic matches in 10 batch(es) (10/batch, concurrency=2, primary: gemini-3.5-flash-lite) ...
+
+  batch 1/10
+  batch 2/10
+  batch 3/10
+  batch 4/10
+  batch 5/10
+  batch 6/10
+  batch 7/10
+  batch 8/10
+  batch 9/10
+  batch 10/10
+  30 plausibly match your specific situation
+Pass 2: strict individual check of 30 posts (primary: gemini-3.8-flash) ...
+
+  1/30
+  2/30
+  3/30
+  4/30
+  5/30
+  6/30
+  7/30
+  8/30
+  9/30
+  10/30
+  11/30
+  12/30
+  13/30
+  14/30
+  15/30
+  16/30
+  17/30
+  18/30
+  19/30
+  20/30
+  21/30
+  22/30
+  23/30
+  24/30
+  25/30
+  26/30
+  27/30
+  28/30
+  29/30
+  30/30
+
+================================================================
+Scanned 2027 recent posts in 12 subreddits (r/sales, r/salesforce, r/hubspot, r/marketing, r/startups, r/leadgeneration, r/b2bmarketing, r/entrepreneur, r/growthhacking, r/sdr, r/smallbusiness, r/Prospecting)
+  -> 1169 valid posts  (16 skipped as sensitive)
+  -> 100 semantic shortlist  -> 30 describe your specific situation
+  -> 4 confirmed buyers  (0 dropped: quote not found in the post)
+  -> LEAD TIER: MEDIUM — 4 confirmed buyers (3 scoring 8+/10) — real but moderate Reddit demand.
+================================================================
+
+[9/10 | sim 0.64] r/GrowthHacking  2026-11-19  u/RochestieRouzet22  (comparing_tools)
+  What’s the cheapest stack that runs LinkedIn and cold email together right now?
+  who: Co-founder of a 2-person B2B company
+  quote: "Missed a warm LinkedIn reply for 4 days because I only checked Gmail"
+  angle: Acknowledge their frustration with tool bloat for small teams and suggest a lean, cost-effective setup that prevents missed cross-channel replies.
+  https://www.reddit.com/comments/1y0fhpq/
+
+[8/10 | sim 0.55] r/startups  2026-11-29  u/Important-Marsupial1  (asking_for_help)
+  What's the best way to get sales via LinkedIn? - I will not promote
+  who: Founder of a career services agency with a 10-person outreach team
+  quote: "I have a team of about 10 people doing linkedin outreach"
+  angle: Suggest systemizing their team's outreach process and unifying message tracking so they don't lose potential clients in the pipeline.
+  https://www.reddit.com/comments/1y86g4y/
+
+[8/10 | sim 0.54] r/b2bmarketing  2026-12-01  u/colinbyprospectai  (comparing_tools)
+  Traditional A/B Tests for Emails is dead.
+  who: B2B marketer and outbound practitioner
+  quote: "If you know of a better system, share it!"
+  angle: Acknowledge the shift toward hyper-personalized outreach and share how Expandi combines multichannel email and LinkedIn workflows to solve this.
+  https://www.reddit.com/comments/1y9wgz9/
+
+[7/10 | sim 0.66] r/LeadGeneration  2026-11-19  u/ponziedd  (asking_for_help)
+  How would you automate personalized LinkedIn outreach without turning it into generic spam?
+  who: B2B lead generation prospector targeting DTC brands
+  quote: "I'd like to get closer to 20–40 a day without sacrificing the quality"
+  angle: Acknowledge the challenge of balancing personalization with volume, and share how multichannel automation can streamline research and draft generation without sacrificing quality.
+  https://www.reddit.com/comments/1y0epmd/
+
+Where they came from: r/GrowthHacking (1), r/startups (1), r/b2bmarketing (1), r/LeadGeneration (1)
+
+----------------------------------------------------------------
+AI Telemetry Summary (local estimates; check dash.cloudflare.com for account totals):
+  Gemini HTTP requests: 106 | Cloudflare HTTP requests: 31
+  Requests per stage: {'plan': 5, 'embeddings': 38, 'pass1': 13, 'pass2': 81}
+  Actual models used: cloudflare:@cf/qwen/qwen3-embedding-0.6b, gemini:gemini-3.1-flash-lite, gemini:gemini-3.5-flash-lite, gemini:gemini-3.6-flash, gemini:gemini-3.8-flash, gemini:gemini-embedding-001
+  Tokens (in/out): 244227 / 7065
+  Estimated Cloudflare neurons: 160.63 | Remaining local daily budget: 3839.37
+  Fell back to Cloudflare: True | Interrupted by quota: False
+----------------------------------------------------------------
+Saved /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a245af3dae/results.csv, /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a245af3dae/results.md, and /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a245af3dae/log.md
+
+The count only covers the subreddits above, so it's a lower bound. Open the top links and check them by hand before you send anyone a number.

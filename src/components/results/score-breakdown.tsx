@@ -8,104 +8,40 @@ interface ScoreBreakdownProps {
 }
 
 export function ScoreBreakdown({ prospect }: ScoreBreakdownProps) {
-  const hasV8Dimensions =
-    prospect.buyerFit !== null ||
-    prospect.problemRelevance !== null ||
-    prospect.buyingIntentScore !== null ||
-    prospect.solutionFit !== null;
-
-  const factors = hasV8Dimensions
-    ? [
-        {
-          key: "buyer_fit",
-          label: "Buyer fit",
-          defaultWeight: 0.25,
-          rawScore: prospect.buyerFit,
-          weight: 0.25,
-          contribution:
-            prospect.buyerFit !== null
-              ? Number((prospect.buyerFit * 0.25).toFixed(2))
-              : null,
-        },
-        {
-          key: "problem_relevance",
-          label: "Problem relevance",
-          defaultWeight: 0.3,
-          rawScore: prospect.problemRelevance,
-          weight: 0.3,
-          contribution:
-            prospect.problemRelevance !== null
-              ? Number((prospect.problemRelevance * 0.3).toFixed(2))
-              : null,
-        },
-        {
-          key: "buying_intent",
-          label: "Buying intent",
-          defaultWeight: 0.25,
-          rawScore: prospect.buyingIntentScore,
-          weight: 0.25,
-          contribution:
-            prospect.buyingIntentScore !== null
-              ? Number((prospect.buyingIntentScore * 0.25).toFixed(2))
-              : null,
-        },
-        {
-          key: "solution_fit",
-          label: "Solution fit",
-          defaultWeight: 0.15,
-          rawScore: prospect.solutionFit,
-          weight: 0.15,
-          contribution:
-            prospect.solutionFit !== null
-              ? Number((prospect.solutionFit * 0.15).toFixed(2))
-              : null,
-        },
-        {
-          key: "recency",
-          label: "Recency",
-          defaultWeight: 0.05,
-          rawScore: prospect.recencyScore,
-          weight: 0.05,
-          contribution:
-            prospect.recencyScore !== null
-              ? Number((prospect.recencyScore * 0.05).toFixed(2))
-              : null,
-        },
-      ]
-    : [
-        {
-          key: "problem_product_fit",
-          label: BRAND_CONFIG.scoringFactors[0].label,
-          defaultWeight: BRAND_CONFIG.scoringFactors[0].weight,
-          rawScore: prospect.problemProductFitScore,
-          weight: prospect.problemProductFitWeight,
-          contribution: prospect.problemProductFitContribution,
-        },
-        {
-          key: "switching_purchase_intent",
-          label: BRAND_CONFIG.scoringFactors[1].label,
-          defaultWeight: BRAND_CONFIG.scoringFactors[1].weight,
-          rawScore: prospect.switchingPurchaseIntentScore,
-          weight: prospect.switchingPurchaseIntentWeight,
-          contribution: prospect.switchingPurchaseIntentContribution,
-        },
-        {
-          key: "recency",
-          label: BRAND_CONFIG.scoringFactors[2].label,
-          defaultWeight: BRAND_CONFIG.scoringFactors[2].weight,
-          rawScore: prospect.recencyScore,
-          weight: prospect.recencyWeight,
-          contribution: prospect.recencyContribution,
-        },
-        {
-          key: "evidence_quality",
-          label: BRAND_CONFIG.scoringFactors[3].label,
-          defaultWeight: BRAND_CONFIG.scoringFactors[3].weight,
-          rawScore: prospect.evidenceQualityScore,
-          weight: prospect.evidenceQualityWeight,
-          contribution: prospect.evidenceQualityContribution,
-        },
-      ];
+  const factors = [
+    {
+      key: "problem_product_fit",
+      label: BRAND_CONFIG.scoringFactors[0].label,
+      defaultWeight: BRAND_CONFIG.scoringFactors[0].weight,
+      rawScore: prospect.problemProductFitScore,
+      weight: prospect.problemProductFitWeight,
+      contribution: prospect.problemProductFitContribution,
+    },
+    {
+      key: "switching_purchase_intent",
+      label: BRAND_CONFIG.scoringFactors[1].label,
+      defaultWeight: BRAND_CONFIG.scoringFactors[1].weight,
+      rawScore: prospect.switchingPurchaseIntentScore,
+      weight: prospect.switchingPurchaseIntentWeight,
+      contribution: prospect.switchingPurchaseIntentContribution,
+    },
+    {
+      key: "recency",
+      label: BRAND_CONFIG.scoringFactors[2].label,
+      defaultWeight: BRAND_CONFIG.scoringFactors[2].weight,
+      rawScore: prospect.recencyScore,
+      weight: prospect.recencyWeight,
+      contribution: prospect.recencyContribution,
+    },
+    {
+      key: "evidence_quality",
+      label: BRAND_CONFIG.scoringFactors[3].label,
+      defaultWeight: BRAND_CONFIG.scoringFactors[3].weight,
+      rawScore: prospect.evidenceQualityScore,
+      weight: prospect.evidenceQualityWeight,
+      contribution: prospect.evidenceQualityContribution,
+    },
+  ];
 
   return (
     <div className="space-y-4">
@@ -152,7 +88,7 @@ export function ScoreBreakdown({ prospect }: ScoreBreakdownProps) {
                       {f.rawScore !== null ? f.rawScore.toFixed(1) : "—"}
                     </strong>
                   </span>
-                  <span className="font-medium text-primary">
+                  <span className="text-primary font-medium">
                     +{f.contribution !== null ? f.contribution.toFixed(2) : "—"}
                   </span>
                 </div>

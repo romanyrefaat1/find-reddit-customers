@@ -7,13 +7,26 @@ import type { NextRequest } from "next/server";
  * To disable later, set BETA_LOCK_ENABLED=false in your environment or remove this file.
  */
 export function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  // Support shorthand /app/run/<runId> and /runs/<runId> links by redirecting to /app/runs/<runId>
+  if (pathname.startsWith("/app/run/")) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/app/runs/${pathname.slice("/app/run/".length)}`;
+    return NextResponse.redirect(url);
+  }
+
+  if (pathname.startsWith("/runs/")) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/app/runs/${pathname.slice("/runs/".length)}`;
+    return NextResponse.redirect(url);
+  }
+
   if (process.env.BETA_LOCK_ENABLED === "false") {
     return NextResponse.next();
   }
 
-  const { pathname } = request.nextUrl;
-
-  // Allow /beta, the /api/beta signup endpoint, Next.js internals, and static files
+  // Allow /beta, the /api/beta signup endpoint, /app/runs/*, /api/research, Next.js internals, and static files
   if (
     pathname === "/beta" ||
     pathname.startsWith("/beta/") ||
@@ -21,7 +34,9 @@ export function middleware(request: NextRequest) {
     pathname.startsWith("/_next/") ||
     pathname === "/favicon.ico" ||
     pathname === "/robots.txt" ||
-    pathname === "/sitemap.xml"
+    pathname === "/sitemap.xml" ||
+    pathname.startsWith("/app/runs/") ||
+    pathname === "/api/research"
   ) {
     return NextResponse.next();
   }

@@ -43,7 +43,7 @@ def _summarize_csv(csv_text: str) -> tuple[int, int, Optional[float]]:
     for row in reader:
         total += 1
         tier = (row.get("tier") or "").strip().upper()
-        lead_tier = (row.get("priority_tier") or row.get("lead_tier") or "").strip().lower()
+        lead_tier = (row.get("lead_tier") or "").strip().lower()
         raw_score = (row.get("score") or "").strip()
         score_val: Optional[float] = None
         if raw_score:
@@ -159,9 +159,15 @@ class AgentRunner:
 
                     now_mono = time.monotonic()
                     if stage_changed or (now_mono - last_log_sync >= LIVE_LOG_SYNC_INTERVAL_SEC):
+                        live_log_path = run_dir / "log.md"
+                        current_log_md = (
+                            live_log_path.read_text(encoding="utf-8")
+                            if live_log_path.is_file()
+                            else _format_live_log(live_lines)
+                        )
                         self.store.update_run(
                             run_id,
-                            log_md=_format_live_log(live_lines),
+                            log_md=current_log_md,
                         )
                         last_log_sync = now_mono
 

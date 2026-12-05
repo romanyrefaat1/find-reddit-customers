@@ -63,16 +63,6 @@ export function ProspectDetails({
               {prospect.subreddit}
             </Badge>
             <Badge variant="outline">{prospect.intent}</Badge>
-            {prospect.confidence && (
-              <Badge variant="outline" className="capitalize">
-                {prospect.confidence} confidence
-              </Badge>
-            )}
-            {prospect.outreachRecommendation && (
-              <Badge variant="default" className="capitalize">
-                Action: {prospect.outreachRecommendation}
-              </Badge>
-            )}
           </div>
 
           <SheetTitle className="pt-2 text-base leading-snug text-foreground">
@@ -89,11 +79,6 @@ export function ProspectDetails({
               {formatShortDate(prospect.date)}
               {prospect.ageDays !== null ? ` (${prospect.ageDays}d ago)` : ""}
             </span>
-            {prospect.opportunityTiming && (
-              <span className="capitalize text-muted-foreground">
-                Timing: {prospect.opportunityTiming}
-              </span>
-            )}
           </SheetDescription>
         </SheetHeader>
 
@@ -148,18 +133,18 @@ export function ProspectDetails({
                     </p>
                   )}
                 <p className="pt-1 text-muted-foreground">
-                  A high score indicates a strong discussion signal, not a
-                  guaranteed buyer. Verify the full thread before outreach.
+                  A high score does not guarantee a buyer. Verify the full
+                  thread before outreach.
                 </p>
               </AlertDescription>
             </Alert>
           )}
 
-          {/* Evidence & Qualification Reasoning */}
+          {/* Evidence section */}
           <section className="space-y-3">
             <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               <MessageSquareQuote className="h-3.5 w-3.5 text-primary" />
-              Evidence &amp; Qualification
+              Evidence
             </h4>
 
             {prospect.evidence ? (
@@ -170,31 +155,6 @@ export function ProspectDetails({
               <p className="rounded-md border border-dashed border-border p-3 text-xs text-muted-foreground">
                 No direct evidence excerpt was recorded for this row.
               </p>
-            )}
-
-            {(prospect.evidenceEstablishes || prospect.evidenceDoesNotEstablish) && (
-              <div className="grid gap-3 sm:grid-cols-2">
-                {prospect.evidenceEstablishes && (
-                  <div className="rounded-md border border-border bg-background p-3.5">
-                    <p className="text-xs font-medium text-primary">
-                      What evidence establishes
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-foreground">
-                      {prospect.evidenceEstablishes}
-                    </p>
-                  </div>
-                )}
-                {prospect.evidenceDoesNotEstablish && (
-                  <div className="rounded-md border border-border bg-background p-3.5">
-                    <p className="text-xs font-medium text-muted-foreground">
-                      What it does not establish
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-foreground">
-                      {prospect.evidenceDoesNotEstablish}
-                    </p>
-                  </div>
-                )}
-              </div>
             )}
 
             <div className="grid gap-3 sm:grid-cols-2">
@@ -208,44 +168,15 @@ export function ProspectDetails({
               </div>
               <div className="rounded-md border border-border bg-background p-3.5">
                 <p className="text-xs font-medium text-muted-foreground">
-                  Why they qualify
+                  Why the agent selected them
                 </p>
                 <p className="mt-1 text-sm text-foreground">
-                  {prospect.whyQualifies ||
-                    prospect.reason ||
+                  {prospect.reason ||
                     prospect.rankingRationale ||
                     "Not specified"}
                 </p>
               </div>
             </div>
-
-            {(prospect.problemExperienced || prospect.productConnection) && (
-              <div className="grid gap-3 sm:grid-cols-2">
-                {prospect.problemExperienced && (
-                  <div className="rounded-md border border-border bg-background p-3.5">
-                    <p className="text-xs font-medium text-muted-foreground">
-                      Problem experienced
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-foreground">
-                      {prospect.problemExperienced}
-                    </p>
-                  </div>
-                )}
-                {prospect.productConnection && (
-                  <div className="rounded-md border border-border bg-background p-3.5">
-                    <p className="text-xs font-medium text-muted-foreground">
-                      Product connection{" "}
-                      {prospect.connectionType
-                        ? `(${prospect.connectionType})`
-                        : ""}
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-foreground">
-                      {prospect.productConnection}
-                    </p>
-                  </div>
-                )}
-              </div>
-            )}
           </section>
 
           {/* Suggested outreach */}
@@ -263,17 +194,6 @@ export function ProspectDetails({
           <section className="rounded-md border border-border bg-background p-4">
             <ScoreBreakdown prospect={prospect} />
           </section>
-
-          {prospect.retrievalStrategies.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-              <span>Discovered via:</span>
-              {prospect.retrievalStrategies.map((st) => (
-                <Badge key={st} variant="outline" className="text-[11px]">
-                  {st}
-                </Badge>
-              ))}
-            </div>
-          )}
 
           <div className="flex items-start gap-2 rounded-md border border-border bg-surface-subtle/50 p-3 text-xs text-muted-foreground">
             <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
