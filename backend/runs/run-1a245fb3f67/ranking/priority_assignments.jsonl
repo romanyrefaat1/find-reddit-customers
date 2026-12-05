@@ -1,0 +1,122 @@
+{"id": "1y0epmd", "priority_tier": "Rejected", "signals_detected": ["Signal C: Active Solution Evaluation"], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1xzyhad", "priority_tier": "P2", "signals_detected": ["Signal B: Explicit Product Demand", "Signal C: Active Solution Evaluation"], "rule_reason": "Active tool evaluation or explicit capability demand with solid product fit"}
+{"id": "1xzqux0", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1xzcczm", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1yaecym", "priority_tier": "Rejected", "signals_detected": ["Signal A: Competitor Dissatisfaction", "Signal C: Active Solution Evaluation"], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1ycjw1r", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1y9vzlc", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1y4a3mo", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=weak, buyer_fit=low)"}
+{"id": "1ycgrxt", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1y9vdj7", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1ycawny", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=weak, buyer_fit=medium)"}
+{"id": "1xuiaug", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1ycaypr", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1yc3o6r", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1ydf4jy", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1y512ho", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=none)"}
+{"id": "1ydfh47", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=weak, buyer_fit=medium)"}
+{"id": "1yawfxl", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1y8vjc4", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1y9y1gp", "priority_tier": "Rejected", "signals_detected": ["Signal C: Active Solution Evaluation"], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1yb3qmh", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1yb3xxq", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1yava08", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1yav8dq", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1xvzss2", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1xt5nh9", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=weak, buyer_fit=medium)"}
+{"id": "1ycllgf", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1y9b3zf", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1xrbiuk", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1xr9t0j", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1xz6dzi", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=none)"}
+{"id": "1ycltmz", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1y1r83z", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=none)"}
+{"id": "1ybb6le", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1y927cb", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1yakg4c", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1yc4ngt", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1y5zexa", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=weak, buyer_fit=medium)"}
+{"id": "1ya9a78", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1ycsvfb", "priority_tier": "Rejected", "signals_detected": ["Signal C: Active Solution Evaluation"], "rule_reason": "Insufficient fit (product_fit=weak, buyer_fit=low)"}
+{"id": "1y5fpjk", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1y3jjen", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1ybpadb", "priority_tier": "P2", "signals_detected": ["Signal A: Competitor Dissatisfaction"], "rule_reason": "Firsthand competitor frustration with relevant product fit"}
+{"id": "1y6jimt", "priority_tier": "P2", "signals_detected": ["Signal A: Competitor Dissatisfaction"], "rule_reason": "Firsthand competitor frustration with relevant product fit"}
+{"id": "1y0fhpq", "priority_tier": "P1", "signals_detected": ["Signal A: Competitor Dissatisfaction", "Signal C: Active Solution Evaluation"], "rule_reason": "Existing competitor user with strong firsthand dissatisfaction and switching/unmet need"}
+{"id": "1yclxav", "priority_tier": "Rejected", "signals_detected": ["Signal C: Active Solution Evaluation"], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1y6oaw3", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=none)"}
+{"id": "1y6fwrd", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1y3cdiz", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1ycisis", "priority_tier": "Rejected", "signals_detected": ["Signal C: Active Solution Evaluation"], "rule_reason": "Insufficient fit (product_fit=weak, buyer_fit=low)"}
+{"id": "1ydfjwz", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1y3jrzk", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=weak, buyer_fit=low)"}
+{"id": "1xxtdz2", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=none)"}
+{"id": "1yaphis", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=none)"}
+{"id": "1yboiqf", "priority_tier": "P1", "signals_detected": ["Signal A: Competitor Dissatisfaction", "Signal B: Explicit Product Demand", "Signal C: Active Solution Evaluation"], "rule_reason": "Existing competitor user with strong firsthand dissatisfaction and switching/unmet need"}
+{"id": "1xydy0n", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1ydfczx", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1y21y6h", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=weak, buyer_fit=low)"}
+{"id": "1y3v9hh", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1ycp65k", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=none)"}
+{"id": "1y61h5q", "priority_tier": "P2", "signals_detected": ["Signal C: Active Solution Evaluation"], "rule_reason": "Active tool evaluation or explicit capability demand with solid product fit"}
+{"id": "1y2p8jq", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1y7503y", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1yaumr0", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1xxb6q2", "priority_tier": "P2", "signals_detected": ["Signal A: Competitor Dissatisfaction"], "rule_reason": "Firsthand competitor frustration with relevant product fit"}
+{"id": "1y5345w", "priority_tier": "P1", "signals_detected": ["Signal A: Competitor Dissatisfaction"], "rule_reason": "Existing competitor user with strong firsthand dissatisfaction and switching/unmet need"}
+{"id": "1y43ejq", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1y2yxx1", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1y4yvcg", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1y2rj4e", "priority_tier": "P2", "signals_detected": ["Signal A: Competitor Dissatisfaction", "Signal C: Active Solution Evaluation"], "rule_reason": "Active tool evaluation or explicit capability demand with solid product fit"}
+{"id": "1xvdxkr", "priority_tier": "P2", "signals_detected": ["Signal C: Active Solution Evaluation"], "rule_reason": "Active tool evaluation or explicit capability demand with solid product fit"}
+{"id": "1yb5daf", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1yd1cvw", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=weak, buyer_fit=low)"}
+{"id": "1y5yl3x", "priority_tier": "Rejected", "signals_detected": ["Signal A: Competitor Dissatisfaction"], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1y0li4u", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=none)"}
+{"id": "1y8dk6q", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1y8nfnu", "priority_tier": "Rejected", "signals_detected": ["Signal A: Competitor Dissatisfaction"], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1xyueqy", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=none)"}
+{"id": "1y920wf", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=none)"}
+{"id": "1yd0ifh", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1ycq7ke", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1yca12n", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1y8evth", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1ya06e9", "priority_tier": "Rejected", "signals_detected": ["Signal A: Competitor Dissatisfaction", "Signal C: Active Solution Evaluation"], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1y4bbhs", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1y0jnxb", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=weak, buyer_fit=low)"}
+{"id": "1ybsh0e", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1xyju03", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=none)"}
+{"id": "1y9d9h8", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1ybshla", "priority_tier": "Rejected", "signals_detected": ["Signal C: Active Solution Evaluation"], "rule_reason": "Insufficient fit (product_fit=weak, buyer_fit=medium)"}
+{"id": "1y9hgpz", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1ybdy4b", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1xxcel6", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1yaqe4a", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=none)"}
+{"id": "1y67dg3", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=none)"}
+{"id": "1y5dm17", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1ycuu1y", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1ydf6dh", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=none)"}
+{"id": "1yd90wh", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1xwv4kb", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1xwacdb", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1y68ce9", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1yc6e7k", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1y13lef", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1y14ctz", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1yc4fj4", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1ycr2yo", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1yd7oaq", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=weak, buyer_fit=high)"}
+{"id": "1y0f2mn", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1yc7wo3", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1ycilp6", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=none)"}
+{"id": "1yd1xna", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1y2p0c0", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=none)"}
+{"id": "1y9i4km", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1ycbgds", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1ycbe50", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1yb3owc", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1y2i1xd", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}
+{"id": "1ycbflw", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1ydfkt2", "priority_tier": "Rejected", "signals_detected": ["Signal C: Active Solution Evaluation"], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1ydbl94", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=none, buyer_fit=low)"}
+{"id": "1yck3fg", "priority_tier": "P3", "signals_detected": [], "rule_reason": "Adjacent problem and reasonable product fit without strong active buying intent"}

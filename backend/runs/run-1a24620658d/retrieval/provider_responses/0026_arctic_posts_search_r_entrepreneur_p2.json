@@ -1,0 +1,68 @@
+{
+  "params": {
+    "subreddit": "entrepreneur",
+    "after": 1793880961,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url",
+    "before": 1794902461
+  },
+  "count": 97,
+  "sample": [
+    {
+      "author": "alinsabo",
+      "created_utc": 1794886449,
+      "id": "1xya0yl",
+      "num_comments": 26,
+      "score": 8,
+      "selftext": "Time is life's currency you always spend, but you can never earn back! \nYes you can buy other peoples time but you won't ever be able to get back the time you have lost. ",
+      "subreddit": "Entrepreneur",
+      "title": "Time is not money it's access to existence  and life.",
+      "url": "https://www.reddit.com/r/Entrepreneur/comments/1xya0yl/time_is_not_money_its_access_to_existence_and_life/"
+    },
+    {
+      "author": "Seedpound",
+      "created_utc": 1794883315,
+      "id": "1xy8yf8",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "Steve Jobs looking down from the heavens and thinking about all the tumult he went through with Apple. Then he sees his spaceship building and it was all worth it. Now what are you complaining about ?",
+      "subreddit": "Entrepreneur",
+      "title": "Picture this ........",
+      "url": "https://www.reddit.com/r/Entrepreneur/comments/1xy8yf8/picture_this/"
+    },
+    {
+      "author": "robbinh00d",
+      "created_utc": 1794868517,
+      "id": "1xy3i0q",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "Entrepreneur",
+      "title": "Went back to a $200k job just as my businesses started getting traction. How do you know when to go full time?",
+      "url": "https://www.reddit.com/r/Entrepreneur/comments/1xy3i0q/went_back_to_a_200k_job_just_as_my_businesses/"
+    },
+    {
+      "author": "Additional_Brick1388",
+      "created_utc": 1794862899,
+      "id": "1xy15ao",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "Entrepreneur",
+      "title": "Is the \"solopreneur\" trend actually sustainable for the long haul?",
+      "url": "https://www.reddit.com/r/Entrepreneur/comments/1xy15ao/is_the_solopreneur_trend_actually_sustainable_for/"
+    },
+    {
+      "author": "ZebraChemical5746",
+      "created_utc": 1794851518,
+      "id": "1xxw2me",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "Would you do it, and if so how?",
+      "subreddit": "Entrepreneur",
+      "title": "What would you do if you had to start & launch with 5,000 units?",
+      "url": "https://www.reddit.com/r/Entrepreneur/comments/1xxw2me/what_would_you_do_if_you_had_to_start_launch_with/"
+    }
+  ]
+}

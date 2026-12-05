@@ -1,0 +1,67 @@
+{
+  "params": {
+    "subreddit": "linkedin",
+    "after": 1793883135,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url"
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "UsefulAnimator3143",
+      "created_utc": 1796465428,
+      "id": "1ydefm1",
+      "num_comments": 2,
+      "score": 1,
+      "selftext": "",
+      "subreddit": "linkedin",
+      "title": "Has anyone regretted in the job market about not posting about professional learnings or achievements along the way? Has staying silent in linkedin cost you a job or growth opportunities?",
+      "url": "https://www.reddit.com/r/linkedin/comments/1ydefm1/has_anyone_regretted_in_the_job_market_about_not/"
+    },
+    {
+      "author": "LocksmithSad5327",
+      "created_utc": 1796458550,
+      "id": "1ydcng3",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "linkedin",
+      "title": "heyy",
+      "url": "https://www.reddit.com/r/linkedin/comments/1ydcng3/heyy/"
+    },
+    {
+      "author": "Loukis-13",
+      "created_utc": 1796437429,
+      "id": "1yd6ade",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "Hi, folks!  \nI always wanted to replay, or recreate, the games from LinkedIn, so I created an archive to store the daily games data in a way that they can be reproduced.  \n[https://github.com/Loukis-13/linkedin-games-archive](https://github.com/Loukis-13/linkedin-games-archive)\n\nUse it as you wish.  \nI plan to implement a plugin to play those games in Neovim in the future.\n\nIf anyone can help fill the missing games, it would be very nice!",
+      "subreddit": "linkedin",
+      "title": "LinkedIn Games Archive",
+      "url": "https://www.reddit.com/r/linkedin/comments/1yd6ade/linkedin_games_archive/"
+    },
+    {
+      "author": "Embarrassed_Flan_869",
+      "created_utc": 1796425543,
+      "id": "1yd25v0",
+      "num_comments": 3,
+      "score": 0,
+      "selftext": "2 days ago, my wife sent me a silly Dad joke. I decided to post it on LinkedIn. I use LI for work (sales) but always the \"Hey it was great to see X customer\" type posts. Nothing crazy. \n\nSo I posted it, no #, no nothing. Got my normal level of reactions/impressions from my network. All of the sudden today, I am getting 1 - 2,000 impressions per hour. 97+% out of network. Why? I don't care but it is just amusing more than anything on a 2 day old irrelevant post. ",
+      "subreddit": "linkedin",
+      "title": "How does the algorithm actually work? Aka why did my irrelevant post become popular.",
+      "url": "https://www.reddit.com/r/linkedin/comments/1yd25v0/how_does_the_algorithm_actually_work_aka_why_did/"
+    },
+    {
+      "author": "suzcar729",
+      "created_utc": 1796424631,
+      "id": "1yd1t9u",
+      "num_comments": 7,
+      "score": 13,
+      "selftext": "I need to vent:  \nI have noticed (and hate) there have been a lot of changes to the platform and algorithm over the past 6 months.  \nI spent the first part of my career in software sales and the last few years as a recruiter. I have about 6,200 connections. I used to see posts of people I followed (sales thought leaders and top voices) and people I was connected to which was great. Now I only get posts of people in the recruiting industry. Not just the thought leaders I follow - but ANYONE handing out advice or making a statement as it relates to talent acquisition. It is now my entire feed. It is so frustrating because I don't even follow these people and because I am a Sales Recruiter - I'd like to keep up with what is going on in the sales world since it is related to my job. SMH. Is anyone else having this issue?",
+      "subreddit": "linkedin",
+      "title": "LinkedIn frustrations",
+      "url": "https://www.reddit.com/r/linkedin/comments/1yd1t9u/linkedin_frustrations/"
+    }
+  ]
+}

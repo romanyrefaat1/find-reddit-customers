@@ -1,0 +1,67 @@
+{
+  "params": {
+    "subreddit": "salesengineers",
+    "after": 1793883093,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url"
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "Compwish007",
+      "created_utc": 1796411184,
+      "id": "1ycwhjp",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "I recently left a company where I was an SE for five years and moved to a company where a former coworker had also moved. They didn’t recruit me - I actually reached out to ask if they had an open position and went through the interview process. However, my former coworker personally received a cease & desist letter. Insane.\n\nMy new company is also in cybersecurity, but we’re not even remotely close to being competitors, as we’re in completely different segments of the industry.\n\nKeep in mind, when I left, my director didn’t conduct an exit interview, ask why I was leaving, or anything. He simply wished me luck, and I was removed from all systems shortly afterward. I was also one of the top-performing SEs, so honestly, I expected them to at least make an effort to get me to stay, but nothing happened.\n\nI understand the reasoning behind sending the letter if the goal was to prevent other employees from being recruited. However, they’ve created such a toxic work environment that people want to leave on their own. Since I’ve left, I’ve consistently received messages from former coworkers asking if we’re hiring.\n\nI was shocked when they told me what happened - Has anyone else experienced something like this?",
+      "subreddit": "salesengineers",
+      "title": "Cease & Desist",
+      "url": "https://www.reddit.com/r/salesengineers/comments/1ycwhjp/cease_desist/"
+    },
+    {
+      "author": "MaintenanceStatus329",
+      "created_utc": 1796409761,
+      "id": "1ycvwax",
+      "num_comments": 2,
+      "score": 2,
+      "selftext": "Has anyone from Canada landed a role at the frontier labs? I think im a good fit for a niche role at openAI, and looking to move out of my city.  but it says US based and im not sure if they are open to Canadian applicants. Anyone here willing to share?",
+      "subreddit": "salesengineers",
+      "title": "OpenAI Role for Canadians?",
+      "url": "https://www.reddit.com/r/salesengineers/comments/1ycvwax/openai_role_for_canadians/"
+    },
+    {
+      "author": "ip_mpls_labguy",
+      "created_utc": 1796367942,
+      "id": "1ychsgb",
+      "num_comments": 2,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "salesengineers",
+      "title": "AI Agents to do SE Work?",
+      "url": "https://www.reddit.com/r/salesengineers/comments/1ychsgb/ai_agents_to_do_se_work/"
+    },
+    {
+      "author": "Gloomy_Hotel_6298",
+      "created_utc": 1796337826,
+      "id": "1yc7r4r",
+      "num_comments": 59,
+      "score": 37,
+      "selftext": "Age is just a number but for those of us who are committed to the function (hopefully enough SaaS survives), how do you or your older mentors think about longevity? do you fear ageism or have seen it from those above you? Do you feel you will remain in demand when the usual layoff roles around? Or are you just banking on compounding wealth to offset all the above. all advice welcome!",
+      "subreddit": "salesengineers",
+      "title": "Life after 40?",
+      "url": "https://www.reddit.com/r/salesengineers/comments/1yc7r4r/life_after_40/"
+    },
+    {
+      "author": "OstrichPotential7434",
+      "created_utc": 1796312024,
+      "id": "1ybwzyv",
+      "num_comments": 2,
+      "score": 0,
+      "selftext": "[removed]",
+      "subreddit": "salesengineers",
+      "title": "Looking for feedback on an e-learning prototype for field sales reps",
+      "url": "https://www.reddit.com/r/salesengineers/comments/1ybwzyv/looking_for_feedback_on_an_elearning_prototype/"
+    }
+  ]
+}

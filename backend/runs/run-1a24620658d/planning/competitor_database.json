@@ -1,0 +1,109 @@
+[
+  {
+    "name": "Waalaxy",
+    "category": "direct",
+    "aliases": [
+      "Waalaxy"
+    ],
+    "relevant_capabilities": [
+      "LinkedIn automation",
+      "Email outreach"
+    ],
+    "ambiguous": false,
+    "context_terms": [
+      "software",
+      "tool",
+      "automation",
+      "outreach",
+      "linkedin",
+      "email",
+      "crm",
+      "campaign",
+      "account",
+      "pricing",
+      "alternative",
+      "switch"
+    ]
+  },
+  {
+    "name": "Lemlist",
+    "category": "direct",
+    "aliases": [
+      "Lemlist"
+    ],
+    "relevant_capabilities": [
+      "Cold email",
+      "LinkedIn integration",
+      "Personalization"
+    ],
+    "ambiguous": false,
+    "context_terms": [
+      "software",
+      "tool",
+      "automation",
+      "outreach",
+      "linkedin",
+      "email",
+      "crm",
+      "campaign",
+      "account",
+      "pricing",
+      "alternative",
+      "switch"
+    ]
+  },
+  {
+    "name": "Apollo.io",
+    "category": "adjacent",
+    "aliases": [
+      "Apollo.io",
+      "Apollo"
+    ],
+    "relevant_capabilities": [
+      "Lead database",
+      "Email automation",
+      "Sales engagement"
+    ],
+    "ambiguous": true,
+    "context_terms": [
+      "software",
+      "tool",
+      "automation",
+      "outreach",
+      "linkedin",
+      "email",
+      "crm",
+      "campaign",
+      "account",
+      "pricing",
+      "alternative",
+      "switch"
+    ]
+  },
+  {
+    "name": "Salesloft",
+    "category": "adjacent",
+    "aliases": [
+      "Salesloft"
+    ],
+    "relevant_capabilities": [
+      "Enterprise sales engagement",
+      "Multi-channel sequencing"
+    ],
+    "ambiguous": false,
+    "context_terms": [
+      "software",
+      "tool",
+      "automation",
+      "outreach",
+      "linkedin",
+      "email",
+      "crm",
+      "campaign",
+      "account",
+      "pricing",
+      "alternative",
+      "switch"
+    ]
+  }
+]

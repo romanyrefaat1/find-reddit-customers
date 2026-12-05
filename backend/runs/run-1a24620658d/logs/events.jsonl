@@ -1,0 +1,8 @@
+{"timestamp": "2026-12-05T12:14:56.868060+00:00", "run_id": "run-1a24620658d", "event_type": "run_started", "payload": {"url": "https://expandi.io"}}
+{"timestamp": "2026-12-05T12:14:56.870837+00:00", "run_id": "run-1a24620658d", "event_type": "plan_generated", "payload": {"subreddits": 12, "search_queries": 10}}
+{"timestamp": "2026-12-05T12:16:56.118777+00:00", "run_id": "run-1a24620658d", "event_type": "retrieval_completed", "payload": {"posts_fetched": 2156, "posts_valid": 1207, "comments_fetched": 0, "comments_valid": 0, "duplicates": 0, "filtered_out": 949}}
+{"timestamp": "2026-12-05T12:18:13.038695+00:00", "run_id": "run-1a24620658d", "event_type": "pass1_started", "payload": {"eligible_count": 1190, "batches": 119}}
+{"timestamp": "2026-12-05T12:25:08.943941+00:00", "run_id": "run-1a24620658d", "event_type": "pass1_completed", "payload": {"evaluated": 1190, "accepted": 33}}
+{"timestamp": "2026-12-05T12:25:08.944499+00:00", "run_id": "run-1a24620658d", "event_type": "pass2_started", "payload": {"count": 33}}
+{"timestamp": "2026-12-05T12:29:04.446715+00:00", "run_id": "run-1a24620658d", "event_type": "pass2_completed", "payload": {"evaluated": 33, "qualified": 3, "unverified": 0}}
+{"timestamp": "2026-12-05T12:29:04.644820+00:00", "run_id": "run-1a24620658d", "event_type": "run_finished", "payload": {"status": "completed", "tiers": {"P1": 0, "P2": 3, "P3": 0}}}

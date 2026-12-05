@@ -1,0 +1,67 @@
+{
+  "params": {
+    "subreddit": "b2bmarketing",
+    "after": 1793883112,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url"
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "Erluihmi",
+      "created_utc": 1796465903,
+      "id": "1ydek1l",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "b2bmarketing",
+      "title": "How can I reach customers?",
+      "url": "https://www.reddit.com/r/b2bmarketing/comments/1ydek1l/how_can_i_reach_customers/"
+    },
+    {
+      "author": "Savings_Boss_3627",
+      "created_utc": 1796465232,
+      "id": "1ydedrx",
+      "num_comments": 3,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "b2bmarketing",
+      "title": "US B2B Business Dataset — Commercial License Available",
+      "url": "https://www.reddit.com/r/b2bmarketing/comments/1ydedrx/us_b2b_business_dataset_commercial_license/"
+    },
+    {
+      "author": "PR_uncle",
+      "created_utc": 1796447499,
+      "id": "1yd9g0y",
+      "num_comments": 2,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "b2bmarketing",
+      "title": "My LinkedIn articles are flopping on engagement, but showing up in AI search. Anyone else seeing this?",
+      "url": "https://www.reddit.com/r/b2bmarketing/comments/1yd9g0y/my_linkedin_articles_are_flopping_on_engagement/"
+    },
+    {
+      "author": "PR_uncle",
+      "created_utc": 1796446787,
+      "id": "1yd97n2",
+      "num_comments": 2,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "b2bmarketing",
+      "title": "Are we killing effective B2B content because we’re measuring the wrong things?",
+      "url": "https://www.reddit.com/r/b2bmarketing/comments/1yd97n2/are_we_killing_effective_b2b_content_because_were/"
+    },
+    {
+      "author": "GlobalFootballTick",
+      "created_utc": 1796406957,
+      "id": "1ycupnb",
+      "num_comments": 2,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "b2bmarketing",
+      "title": "I work with targeted leads (email + phone + niche filtering).",
+      "url": "https://www.reddit.com/r/b2bmarketing/comments/1ycupnb/i_work_with_targeted_leads_email_phone_niche/"
+    }
+  ]
+}

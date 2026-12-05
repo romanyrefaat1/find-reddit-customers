@@ -1,0 +1,68 @@
+{
+  "params": {
+    "subreddit": "linkedin",
+    "after": 1793878699,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url",
+    "before": 1795871631
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "Just-Broccoli7730",
+      "created_utc": 1795868084,
+      "id": "1y7kr8l",
+      "num_comments": 9,
+      "score": 0,
+      "selftext": "Hey everyone!  \nI’m a fresher currently looking for job opportunities and trying my best to navigate the job market. LinkedIn Premium would really help me with job applications, InMail credits, and connecting with recruiters.  \nIf anyone working at LinkedIn has an employee benefit or spare gift subscription they’re willing to share, I’d be extremely grateful.  \nI understand it’s a big ask, but thought I’d give it a shot. Any help would mean a lot. Thanks! 🙏",
+      "subreddit": "linkedin",
+      "title": "Anyone at LinkedIn willing to help a fresher with a Premium subscription?",
+      "url": "https://www.reddit.com/r/linkedin/comments/1y7kr8l/anyone_at_linkedin_willing_to_help_a_fresher_with/"
+    },
+    {
+      "author": "Agile-Initial4141",
+      "created_utc": 1795862595,
+      "id": "1y7j8ps",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "I am not sure if you guys are experiencing this, but job tracker archive,  \n[https://www.linkedin.com/jobs-tracker/?stage=archived](https://www.linkedin.com/jobs-tracker/?stage=archived)  \nis not behaving properly.\n\nWhen I delete an entire page, the next page shown has one less item, so if I delete a full pages of 10 archive jobs, the next page only shows 9. This must be a addtional -1 added somewhere in their code.\n\nAfter **refreshing**, **closing the tab** and everything, now I have a 4-page archive, with 0 items in p1, 2 items in p2, nothing in page 3 and 1 item on page 4, while mobile app only shows page 1 (so nothing shown despite I have three items in archive) and they are not merging!!!\n\nCan someone fix this?",
+      "subreddit": "linkedin",
+      "title": "Broken Job Tracker Archive",
+      "url": "https://www.reddit.com/r/linkedin/comments/1y7j8ps/broken_job_tracker_archive/"
+    },
+    {
+      "author": "Adriusiyo",
+      "created_utc": 1795857286,
+      "id": "1y7hvbq",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "linkedin",
+      "title": "LinkedIn Connections",
+      "url": "https://www.reddit.com/r/linkedin/comments/1y7hvbq/linkedin_connections/"
+    },
+    {
+      "author": "Important_Ad_5465",
+      "created_utc": 1795849321,
+      "id": "1y7frf6",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "I'm unable to log in to my LinkedIn account. Every time I enter my password and click on the login button, it redirects me straight back to the login page without showing any error.\n\nI've tried everything possible clearing the cache, force-stopping the app, restarting my phone, and even uninstalling and reinstalling LinkedIn. Nothing has worked.\n\nI also contacted LinkedIn Support, and they provided a Persona verification link, but even that isn't working.\n\nAt this point, it's genuinely frustrating. I've run out of options and haven't been able to access my account.\n\nHas anyone faced a similar issue or found a solution? Any help ",
+      "subreddit": "linkedin",
+      "title": "Unable to login my account connected to phone number only",
+      "url": "https://www.reddit.com/r/linkedin/comments/1y7frf6/unable_to_login_my_account_connected_to_phone/"
+    },
+    {
+      "author": "Impossible_Web_411",
+      "created_utc": 1795843065,
+      "id": "1y7dxct",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "Você voltaria para uma empresa mesmo que sua trajetória nela não tivesse acontecido como imaginava?  \nEu voltaria para o QuintoAndar.  \nNão porque minha experiência tenha sido perfeita, mas porque ainda acredito genuinamente no propósito da empresa, nos seus valores e no quanto poderia continuar aprendendo, contribuindo e me desenvolvendo profissionalmente. Sabe?  \nNão quero acreditar ou não estou pronto para lidar com a ideia de que a identidade de uma organização deva ser reduzida às decisões de algumas das pessoas que a representam. Inclusive, continuo acreditando, confesso, que a capacidade de reconhecer e rever decisões seja uma das maiores demonstrações de compromisso com a própria cultura.  \nNão vou mentir que, em alguns momentos, questiono minha própria insistência. Nem sempre é fácil continuar acreditando na possibilidade de construir uma solução quando não se percebe a mesma disposição do outro lado.  \nPor vezes, me pergunto se estou sendo resiliente ou simplesmente idiota.  \nAinda assim, não posso permitir que experiências difíceis me tornem indiferente àquilo em que genuinamente acredito.  \nExistem desafios na empresa que ainda despertam minha curiosidade, problemas que adoraria ajudar a resolver e oportunidades de desenvolvimento profissional que continuo enxergando, eu não vendo um produto que não compro, mas eu recomendo o QuintoAndar hahha   \nNão tenho interesse em reescrever o passado, mas ainda consigo imaginar um futuro diferente.  \nAcredito na capacidade das pessoas de rever decisões, das organizações de aprender e das relações de serem reconstruídas. Mas reconstruir é um verbo que precisa ser conjugado no plural.  \nAlguém já passou por isso? Como vocês lidam?",
+      "subreddit": "linkedin",
+      "title": "Entre o que vivi e aquilo em que ainda acredito",
+      "url": "https://www.reddit.com/r/linkedin/comments/1y7dxct/entre_o_que_vivi_e_aquilo_em_que_ainda_acredito/"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "params": {
+    "subreddit": "saas",
+    "after": 1793883128,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url",
+    "before": 1796409158
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "bharaths_antspace",
+      "created_utc": 1796408941,
+      "id": "1ycvjx3",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "I'm a solo founder building a B2B directory, so I spend a lot of time reading company websites. I tallied what 2,638 companies say on their own sites about how you can try their products (one product can offer more than one way).\n\nOut of 9,169 products:\n\n* Book a demo: 38.5%\n* Free plan: 21.7%\n* Free trial: 18.8%\n* Open source: 3.1%\n\nServices are even more closed: only 9.8% of 5,606 have a free plan and 2.6% a free trial.\n\nCaveat: this is only what companies state publicly. Plenty of sites don't say at all, so the real numbers are probably a bit higher.\n\nWhat surprised me: I could only find a clear pricing model for about 1 in 9 products. Of those, almost half (48.8%) were freemium. So the ones that do show pricing lean free-to-start, but most don't show pricing at all.\n\nFor those of you selling B2B SaaS: did you go demo-first on purpose, or did it just happen? And did adding a free plan or trial change who signed up?",
+      "subreddit": "SaaS",
+      "title": "I counted how 9,169 B2B software products let you try them. Only 1 in 5 has a free plan.",
+      "url": "https://www.reddit.com/r/SaaS/comments/1ycvjx3/i_counted_how_9169_b2b_software_products_let_you/"
+    },
+    {
+      "author": "joepigeon",
+      "created_utc": 1796407972,
+      "id": "1ycv5e5",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "SaaS",
+      "title": "I searched 3.8M real podcast conversations for people who cancelled a SaaS and built their own. One of them killed a $600,000 a year Salesforce contract",
+      "url": "https://i.redd.it/1vhmmoz23l5i1.png"
+    },
+    {
+      "author": "NakamaDev121",
+      "created_utc": 1796407904,
+      "id": "1ycv4dv",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "SaaS",
+      "title": "I'm 21 and I just shipped my first iOS app, a voice reminder app. I'd love your honest feedback (roast it if you need to)",
+      "url": "https://i.redd.it/o77tab3x2l5i1.png"
+    },
+    {
+      "author": "big_wig19",
+      "created_utc": 1796407447,
+      "id": "1ycuxbh",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "SaaS",
+      "title": "Built a free 30-second tool to check if your whole website is quantum-safe (not just the homepage)",
+      "url": "https://v.redd.it/xv8ziypm1l5i1"
+    },
+    {
+      "author": "indie_mohit",
+      "created_utc": 1796407388,
+      "id": "1ycuwdi",
+      "num_comments": 8,
+      "score": 1,
+      "selftext": "I've spent 10+ years sitting between founders and investors. Before anyone cares about your slides, most investors run a quick mental check on five things:\n\n**1. Team.** Can you build it and sell it? If one founder can't do both, they want to know who will.\n\n**2. Traction.** Is something growing, month after month? Users, revenue, a waitlist, anything real and measurable.\n\n**3. Market and story.** Why this, why now, why you? If you can't say it in two sentences, they move on.\n\n**4. Numbers.** Do you know your burn, your runway and exactly what this round pays for? Vague answers here end meetings fast.\n\n**5. Materials.** Could your deck be forwarded to a partner without you in the room and still make sense?\n\nMiss one and the meeting stays polite. Nail all five and it gets serious.\n\nThe one most first time founders underestimate is #4. Knowing your numbers cold signals you'll be a good steward of their money.\n\nFor founders who've pitched recently: which of these did investors push hardest on?\n\nPS: I'm running a small free cohort for 10 first time founders raising their first check. Comment if you'd like the details.",
+      "subreddit": "SaaS",
+      "title": "What investors check in the first 5 minutes of your pitch (from 10 years on the deal side)",
+      "url": "https://www.reddit.com/r/SaaS/comments/1ycuwdi/what_investors_check_in_the_first_5_minutes_of/"
+    }
+  ]
+}

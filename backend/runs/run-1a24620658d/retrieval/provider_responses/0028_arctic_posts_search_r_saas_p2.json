@@ -1,0 +1,68 @@
+{
+  "params": {
+    "subreddit": "saas",
+    "after": 1793880966,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url",
+    "before": 1796405177
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "Sampath_SaaSMantra",
+      "created_utc": 1796403947,
+      "id": "1yctfmf",
+      "num_comments": 6,
+      "score": 0,
+      "selftext": "I was telling him 3 rules to live by\n\nEspecially when seeking feedback for their product / Service.",
+      "subreddit": "SaaS",
+      "title": "Someone asked me why Reddit is too rude",
+      "url": "https://i.redd.it/8c59zue8rk5i1.jpeg"
+    },
+    {
+      "author": "chuckdacuck",
+      "created_utc": 1796403317,
+      "id": "1yct5d0",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "I built SEOpen for my own sites, to track rankings, Search Console and AI answers in one place. Then I open sourced it under AGPL and turned it into a paid hosted version. I wanted people to be able to self-host it for free while the hosted version pays the bills, without keeping two copies of the app in sync by hand.\n\nThis is how it's set up:\n\nThe public repo is the whole app: rank tracking, site audits, Search Console, the MCP server, all of it.\nA private repo merges the public one and only adds files: the marketing site, Stripe billing, sign-up, the free tools and the hosting setup. A list in the repo says which paths are private.\nThe private repo is not allowed to change a public file. CI fails the push if it does, so every app change goes to the public repo first.\nWhen the hosted version needs to behave differently, the public code gets a small setting with a default that suits a self-hosted copy, and the private repo fills it in. For example, the hosted version has plans and credits. A self-hosted copy has no plans, runs on your own DataForSEO account, and has monthly spend caps instead.\nWhat I've learned so far:\n\nKeeping billing and sign-up out of the public repo made the open source version simpler. Run it on your own machine and there's no login at all.\nEverything in the public repo is public from the first commit, so no customer names or keys in tests or commit messages.\nAGPL means anyone who hosts a modified version for other people has to share their changes. That was the point.\nIt's only been public since Nov 24, so I can't tell you yet whether open source helps or hurts sales. I'll report back.",
+      "subreddit": "SaaS",
+      "title": "I built an SEO tool for my own sites, open sourced it, then turned it into a paid SaaS. Here's how both run from one codebase",
+      "url": "https://www.reddit.com/r/SaaS/comments/1yct5d0/i_built_an_seo_tool_for_my_own_sites_open_sourced/"
+    },
+    {
+      "author": "DunsinKomo",
+      "created_utc": 1796402500,
+      "id": "1ycst8g",
+      "num_comments": 53,
+      "score": 10,
+      "selftext": "Drop a link to your app, I'll try it and make atleast a 3min video.",
+      "subreddit": "SaaS",
+      "title": "Rating people's startups",
+      "url": "https://www.reddit.com/r/SaaS/comments/1ycst8g/rating_peoples_startups/"
+    },
+    {
+      "author": "No-Two2180",
+      "created_utc": 1796402372,
+      "id": "1ycsram",
+      "num_comments": 1,
+      "score": 0,
+      "selftext": "[removed]",
+      "subreddit": "SaaS",
+      "title": "Why your crons, backups, and bots die silently while your homepage returns HTTP 200 (and how I built a lightweight dead-man's switch to catch it)",
+      "url": "https://www.reddit.com/r/SaaS/comments/1ycsram/why_your_crons_backups_and_bots_die_silently/"
+    },
+    {
+      "author": "Commercial_Trick3221",
+      "created_utc": 1796402128,
+      "id": "1ycsnnu",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "I started this saas like a week ago and I also started posting as soon as I published it, I want to know how can I get more users FAST. Cuz idk i feel down cuz no one used it yet, so any strategy or smt ?",
+      "subreddit": "SaaS",
+      "title": "How to get users",
+      "url": "https://frameflowstudio.cc/"
+    }
+  ]
+}

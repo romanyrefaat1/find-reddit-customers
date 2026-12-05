@@ -1,0 +1,13 @@
+{
+  "total_candidates": 1250,
+  "partitions": [
+    {
+      "partition": 0,
+      "count": 445
+    },
+    {
+      "partition": 1,
+      "count": 805
+    }
+  ]
+}

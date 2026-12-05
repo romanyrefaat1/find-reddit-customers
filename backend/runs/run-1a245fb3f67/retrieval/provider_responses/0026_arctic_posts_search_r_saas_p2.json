@@ -1,0 +1,68 @@
+{
+  "params": {
+    "subreddit": "saas",
+    "after": 1793878687,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url",
+    "before": 1796402127
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "starman_k72",
+      "created_utc": 1796401558,
+      "id": "1ycsf76",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "My differentiator so far is that I add data about the models the prompts are tested against, the context usage, the execution time, and images of the output examples, so devs don't need to run it to see what to expect",
+      "subreddit": "SaaS",
+      "title": "Hello everyone, I built a hub for tested skills and prompts (I just uploaded the first prompt), and I would apprecieate your feedback: https://mdstore-seven.vercel.app/",
+      "url": "https://www.reddit.com/r/SaaS/comments/1ycsf76/hello_everyone_i_built_a_hub_for_tested_skills/"
+    },
+    {
+      "author": "midhun_m_06",
+      "created_utc": 1796400516,
+      "id": "1ycrzh1",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "SaaS",
+      "title": "Built an open-source GitHub Action to catch AI agents issuing duplicate Stripe refunds before merge",
+      "url": "https://i.redd.it/0wxw0nlzgk5i1.jpeg"
+    },
+    {
+      "author": "Used-Smoke-5412",
+      "created_utc": 1796400489,
+      "id": "1ycrz3g",
+      "num_comments": 0,
+      "score": 0,
+      "selftext": "",
+      "subreddit": "SaaS",
+      "title": "Which marketing chaneel get you first 10 saas users",
+      "url": "https://www.reddit.com/r/SaaS/comments/1ycrz3g/which_marketing_chaneel_get_you_first_10_saas/"
+    },
+    {
+      "author": "muskankesar_89",
+      "created_utc": 1796400485,
+      "id": "1ycrz11",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "SaaS",
+      "title": "I'm exploring a tool to make customer-specific API and data integrations less painful. Would love feedback from engineers.",
+      "url": "https://www.reddit.com/r/SaaS/comments/1ycrz11/im_exploring_a_tool_to_make_customerspecific_api/"
+    },
+    {
+      "author": "Fun-Swimming6586",
+      "created_utc": 1796399882,
+      "id": "1ycrppr",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "SaaS",
+      "title": "Is it compulsory for me to build online presence to get users for my SaaS?",
+      "url": "https://www.reddit.com/r/SaaS/comments/1ycrppr/is_it_compulsory_for_me_to_build_online_presence/"
+    }
+  ]
+}

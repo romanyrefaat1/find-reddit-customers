@@ -1,0 +1,33 @@
+{"id": "1y31d3x", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1ybo6ma", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Insufficient fit (product_fit=weak, buyer_fit=high)"}
+{"id": "1y1d8kj", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "No active buying signal (ICP fit alone does not qualify)"}
+{"id": "1yaecym", "priority_tier": "Rejected", "signals_detected": ["Signal A: Competitor Usage & Friction", "Signal C: Active Solution Evaluation"], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1y97668", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1ycvc3f", "priority_tier": "Rejected", "signals_detected": ["Signal A: Competitor Usage & Friction", "Signal C: Active Solution Evaluation"], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1yakg4c", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1y0epmd", "priority_tier": "Rejected", "signals_detected": ["Signal C: Active Solution Evaluation"], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=AI-driven personalization)"}
+{"id": "1yc4ngt", "priority_tier": "Rejected", "signals_detected": ["Signal A: Competitor Usage & Friction"], "rule_reason": "Insufficient fit (product_fit=weak, buyer_fit=medium)"}
+{"id": "1y0fhpq", "priority_tier": "P2", "signals_detected": ["Signal A: Competitor Usage & Friction"], "rule_reason": "Firsthand competitor usage with concrete limitation/friction and relevant product fit"}
+{"id": "1y3jjen", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1y2p8jq", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1xzixdp", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1ybpadb", "priority_tier": "P2", "signals_detected": ["Signal A: Competitor Usage & Friction"], "rule_reason": "Firsthand competitor usage with concrete limitation/friction and relevant product fit"}
+{"id": "1yboiqf", "priority_tier": "P2", "signals_detected": ["Signal C: Active Solution Evaluation"], "rule_reason": "Active tool evaluation or explicit capability demand with solid product fit"}
+{"id": "1xzcczm", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1ydfjwz", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1ycisis", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1xzyhad", "priority_tier": "Rejected", "signals_detected": ["Signal C: Active Solution Evaluation"], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1yaumr0", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "No active buying signal (ICP fit alone does not qualify)"}
+{"id": "1ybshla", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1xzqux0", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1y9d9h8", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1y4yvcg", "priority_tier": "Rejected", "signals_detected": ["Signal A: Competitor Usage & Friction"], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1y7503y", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1y9vzlc", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1y9y1gp", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1ybsh0e", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1ycgrxt", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1y5dm17", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1ybdy4b", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "No active buying signal (ICP fit alone does not qualify)"}
+{"id": "1y67dg3", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}
+{"id": "1yb3owc", "priority_tier": "Rejected", "signals_detected": [], "rule_reason": "Out of product boundary (out_of_scope, matched_feature=none)"}

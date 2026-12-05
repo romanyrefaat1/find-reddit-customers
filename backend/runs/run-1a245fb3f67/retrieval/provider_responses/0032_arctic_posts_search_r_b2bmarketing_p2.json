@@ -1,0 +1,68 @@
+{
+  "params": {
+    "subreddit": "b2bmarketing",
+    "after": 1793878707,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url",
+    "before": 1795773530
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "Pumass",
+      "created_utc": 1795751569,
+      "id": "1y6jimt",
+      "num_comments": 8,
+      "score": 1,
+      "selftext": "this is annoying me. my filters are fine on paper, title, headcount, all of it, and then i open the profile and it's a head of sales at a 3 person agency. we sell mid market. so i've been wasting a ton of time messaging people who were never gonna buy.\n\ni started running the list through linked helper before i send anything. you describe who you actually sell to and it scores the profile, company included, and i only campaign the ones that pass. i still click into a bunch of them tho, i don't really trust it yet.\n\nanyone letting it qualify the list on its own or are you still checking by hand?",
+      "subreddit": "b2bmarketing",
+      "title": "Sales nav keeps handing me heads of sales at 3 person agencies",
+      "url": "https://www.reddit.com/r/b2bmarketing/comments/1y6jimt/sales_nav_keeps_handing_me_heads_of_sales_at_3/"
+    },
+    {
+      "author": "ughhhhdamnngirl",
+      "created_utc": 1795720380,
+      "id": "1y69a8o",
+      "num_comments": 5,
+      "score": 5,
+      "selftext": "hi, I run a marketing agency and come from 6+ years of experience in marketing and the most common question I get while explaining things to people and clients \"What should be the budget or spend?\"\n\nI hate how people are drifting towards spending money unnecessarily and not towards building a brand that's gonna last and bring a feeling to its users. Yes, i am talking about building a community, if you're a marketer- first thing you should do is develop a community of people who are engaging with your brand on any way. Community could be anywhere- whatsapp, instagram, discord, telegram, anywhere.\n\nAs soon as you start a community and start promoting it in safe space for your users to discuss their problems and hurdles- leads will automatically be generated. I have done this for 6 years and it has done wonders for the brands I have worked.\n\nTheir instagram, WhatsApp, Discord, even pinterest turned into a lead generating machine. So much leads that even the sales team used to work late hours and sales tripled almost.\n\nCommunity development and community management is the most authentic way of growing your brand and selling your product without even saying the word \"buy\".\n\nMy Dms are open for questions and I'd love to hear your thoughts and would love to help if you're struggling to grow your business online.",
+      "subreddit": "b2bmarketing",
+      "title": "tips for new b2b businesses- do you have a community?",
+      "url": "https://www.reddit.com/r/b2bmarketing/comments/1y69a8o/tips_for_new_b2b_businesses_do_you_have_a/"
+    },
+    {
+      "author": "CurrentBullfrog5137",
+      "created_utc": 1795717975,
+      "id": "1y68ce9",
+      "num_comments": 15,
+      "score": 1,
+      "selftext": "It seems like that there's is a lot of competition between people with offers to ame products / services and they low bid you everytime. AI brought and endless pit of information. \n\nEveryone sends cold emails, does LinkedIn posts, creates content for social media, but my perspective is that they lack the market experience and rely solo on AI to do x service.\n\nI have more than 10 years of experience on the area I'm trying so sell services to, but I don't see an easy way to get international clients other than visiting them in person (which flying to 10 countries doesn't seem economically reasonable right now).\n\nSo my question is: how do you do B2B marketing to international clients other than cold emails, socials, LinkedIn, etc?\n\nEven within these, what were the guidelines or specific changes that worked for you?",
+      "subreddit": "b2bmarketing",
+      "title": "How do you do b2b marketing in international markers where everybody wants to do the same?",
+      "url": "https://www.reddit.com/r/b2bmarketing/comments/1y68ce9/how_do_you_do_b2b_marketing_in_international/"
+    },
+    {
+      "author": "Infinite22223",
+      "created_utc": 1795713556,
+      "id": "1y66lsx",
+      "num_comments": 4,
+      "score": 3,
+      "selftext": "During one of my chat conversation with someone in corporate gift card about how US business entity handles digital gift card for sales incentives, webinar attendees & employee recognition - rewards. \n\nFor someone who is in B2B marketing who handles employee or client gifting space - Do US companies mostly stick massive aggregator or HR team open to work directly with small regional vendor if brand catalog and margins are better? What is your opinion on this?",
+      "subreddit": "b2bmarketing",
+      "title": "What is biggest challenging factor of B2B marketers who send gift cards as incentive?",
+      "url": "https://www.reddit.com/r/b2bmarketing/comments/1y66lsx/what_is_biggest_challenging_factor_of_b2b/"
+    },
+    {
+      "author": "Pleasant-Argument-20",
+      "created_utc": 1795710955,
+      "id": "1y65kut",
+      "num_comments": 2,
+      "score": 0,
+      "selftext": "[removed]",
+      "subreddit": "b2bmarketing",
+      "title": "B2B buyers are shortlisting vendors inside AI chats. Are you seeing it in your leads?",
+      "url": "https://www.reddit.com/r/b2bmarketing/comments/1y65kut/b2b_buyers_are_shortlisting_vendors_inside_ai/"
+    }
+  ]
+}

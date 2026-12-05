@@ -1,0 +1,67 @@
+{
+  "params": {
+    "subreddit": "saas",
+    "after": 1793880966,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url"
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "richboymay",
+      "created_utc": 1796472762,
+      "id": "1ydgemw",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "SaaS",
+      "title": "I have been struggling to get subscribers for my website",
+      "url": "https://www.reddit.com/r/SaaS/comments/1ydgemw/i_have_been_struggling_to_get_subscribers_for_my/"
+    },
+    {
+      "author": "Old-Addition5629",
+      "created_utc": 1796472353,
+      "id": "1ydga74",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "If you run a small online business, your numbers are scattered. Subscriptions are in Stripe or RevenueCat, YouTube or TikTok income is somewhere else, affiliate commissions are in another dashboard, ad spend is in another tab, and traffic is in Google Analytics.\n\nWhen I wanted the full picture I had to go into each one and add it up myself. It was time consuming and just a bad experience. So I built Honest MRR to put it all in one place.\n\nWhat you can put in today:\n\n\\- Subscriptions from Stripe, Paddle, RevenueCat and six other billing providers. You paste an API key, read-only wherever the provider offers one. You get MRR and churn, and every MRR change opens up to the billing record behind it.  \n\\- Affiliate commissions from CJ and impact.com. This one is new: you paste an API token and it reads your commissions every day, with each brand on its own line.  \n\\- Payouts from YouTube, TikTok, Instagram, Facebook and Amazon Associates. You upload the report, or give it a CSV link that it re-reads every day.  \n\\- Ad spend, by report upload or a direct Google Ads connection, so you see what a new customer costs and how fast that pays back.  \n\\- Traffic from Google Analytics, Search Console and Bing.\n\nThe gaps, to be honest about them: no Twitch or Steam yet, and it doesn't match a visit to a sale. Traffic just sits next to the money.\n\nYou can click around a demo with made-up data, no sign-up: [https://honestmrr.com/demo](https://honestmrr.com/demo) (subscriptions, payouts, affiliate commissions, ad spend, traffic and costs all have sample data).\n\nIt's free up to $2K MRR, and I'm the only developer.\n\nWhat I'd like to know:  \n1. Where does your income come from besides subscriptions, and which source should I add next? Twitch and Steam are next on my list.  \n2. How do you add everything up today? A spreadsheet, another tool, or you just don't?  \n3. What would stop you from connecting your real data to something like this?",
+      "subreddit": "SaaS",
+      "title": "Honest MRR - subscriptions, payouts, affiliate commissions, ad spend and traffic in one place",
+      "url": "https://www.reddit.com/r/SaaS/comments/1ydga74/honest_mrr_subscriptions_payouts_affiliate/"
+    },
+    {
+      "author": "faizanarif9",
+      "created_utc": 1796472212,
+      "id": "1ydg8qa",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "SaaS",
+      "title": "I built a site that gives any Instagram creator a free analytics page + a spot on a public leaderboard",
+      "url": "https://www.reddit.com/r/SaaS/comments/1ydg8qa/i_built_a_site_that_gives_any_instagram_creator_a/"
+    },
+    {
+      "author": "ldbhatt",
+      "created_utc": 1796471761,
+      "id": "1ydg3l4",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "SaaS",
+      "title": "ExtraGo.in – Complete SaaS Website Builder Platform with Source Code, Customers & 80+ Themes",
+      "url": "https://www.reddit.com/r/SaaS/comments/1ydg3l4/extragoin_complete_saas_website_builder_platform/"
+    },
+    {
+      "author": "Weird_Inspection2806",
+      "created_utc": 1796470451,
+      "id": "1ydfr1n",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "SaaS",
+      "title": "We just launched Traidingdesk, an AI-powered trading journal that helps MT5 traders identify recurring mistakes",
+      "url": "https://i.redd.it/p4uerbzy8q5i1.png"
+    }
+  ]
+}

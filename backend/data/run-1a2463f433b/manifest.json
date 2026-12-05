@@ -1,0 +1,52 @@
+{
+  "run_id": "run-1a2463f433b",
+  "url": "https://expandi.io",
+  "product": "Multi-channel sales automation platform for LinkedIn and email outreach.",
+  "started_at": "2026-12-05T12:51:00.086746+00:00",
+  "finished_at": "2026-12-05T13:08:53.068745+00:00",
+  "status": "completed",
+  "funnel": {
+    "posts_fetched": 2228,
+    "comments_fetched": 649,
+    "unique_records": 1871,
+    "duplicates": 0,
+    "filtered_out": 985,
+    "eligible_candidates": 1852,
+    "pass1_evaluated": 1852,
+    "pass1_accepted": 32,
+    "pass1_rejected": 1820,
+    "pass2_evaluated": 32,
+    "pass2_accepted": 3,
+    "pass2_rejected": 29
+  },
+  "tier_counts": {
+    "P1": 0,
+    "P2": 3,
+    "P3": 0
+  },
+  "telemetry": {
+    "run_id": "53a2601c6b2f",
+    "gemini_requests": 397,
+    "cloudflare_requests": 52,
+    "requests_per_stage": {
+      "plan": 5,
+      "embeddings": 59,
+      "pass1": 348,
+      "pass2": 37
+    },
+    "actual_models_used": [
+      "cloudflare:@cf/qwen/qwen3-embedding-0.6b",
+      "gemini:gemini-3.1-flash-lite",
+      "gemini:gemini-3.5-flash-lite",
+      "gemini:gemini-3.8-flash",
+      "gemini:gemini-embedding-001"
+    ],
+    "total_input_tokens": "[REDACTED]",
+    "total_output_tokens": "[REDACTED]",
+    "estimated_cloudflare_neurons": 242.34,
+    "remaining_local_cf_budget": 3298.33,
+    "fell_back_to_cloudflare": true,
+    "interrupted_by_quota": false
+  },
+  "artifact_errors": []
+}

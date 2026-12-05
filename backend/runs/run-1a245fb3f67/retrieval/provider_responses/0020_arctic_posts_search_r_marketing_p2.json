@@ -1,0 +1,68 @@
+{
+  "params": {
+    "subreddit": "marketing",
+    "after": 1793878674,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url",
+    "before": 1795402544
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "masoomdon",
+      "created_utc": 1795385499,
+      "id": "1y31fer",
+      "num_comments": 8,
+      "score": 0,
+      "selftext": "So i have been seeing Rimowa ads quite frequently for past couple of months - i do fit their target customer segment minus the pricing lol! This is like super premium luggage segment, 15-20X the price of what i use.  Other than celebs in India, i doubt anyone uses Rimowa? Seems like the wrong funnel to me… or m i missing something? This isn’t a distributor or retailer or third party doing the ads but the brand itself! ",
+      "subreddit": "marketing",
+      "title": "Why is Rimowa doing meta ads ?",
+      "url": "https://i.redd.it/dcwy675vm83i1.jpeg"
+    },
+    {
+      "author": "chaseplastic",
+      "created_utc": 1795385106,
+      "id": "1y31a7n",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "marketing",
+      "title": "Brand side marketers, why have separate research budgets from other parts of the org?",
+      "url": "https://www.reddit.com/r/marketing/comments/1y31a7n/brand_side_marketers_why_have_separate_research/"
+    },
+    {
+      "author": "Parking_Departure705",
+      "created_utc": 1795373103,
+      "id": "1y2wlk1",
+      "num_comments": 2,
+      "score": 2,
+      "selftext": "I am looking to gain work experience and expand my portfolio, so offering volutneering in exchange of work experience. I am too old to do interships as they choose young people or recent graduates. They are scared of older people who can offer so much. I have done several courses in digit marketing and social media. I can produce visuals, content creation with conversion, on page Seo, basic tech Seo, organic traffic with forums, communities, basically anything regarding organic visibility.   \nIf you know about established agency or company that takes on people like me, please let me know. ",
+      "subreddit": "marketing",
+      "title": "I am looking to give my free time to SEO/ AEO marketing agency",
+      "url": "https://www.reddit.com/r/marketing/comments/1y2wlk1/i_am_looking_to_give_my_free_time_to_seo_aeo/"
+    },
+    {
+      "author": "FameuxCelebrite",
+      "created_utc": 1795361346,
+      "id": "1y2rxy5",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "marketing",
+      "title": "Would moving from a mid-level marketing role to an entry level role hurt my future employability?",
+      "url": "https://www.reddit.com/r/marketing/comments/1y2rxy5/would_moving_from_a_midlevel_marketing_role_to_an/"
+    },
+    {
+      "author": "The-Phenomenal965",
+      "created_utc": 1795359552,
+      "id": "1y2r910",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "marketing",
+      "title": "Claude is moving beyond content creation and into marketing operations",
+      "url": "https://www.reddit.com/r/marketing/comments/1y2r910/claude_is_moving_beyond_content_creation_and_into/"
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+Brain: Gemini (gemini-3.8-flash, fallback: Cloudflare Workers AI) | Retrieval: Gemini (gemini-embedding-001, fallback: @cf/qwen/qwen3-embedding-0.6b)
+
+Reading https://expandi.io ...
+
+Building & sharpening search plan...
+
+Product:  Multi-channel sales automation platform for LinkedIn and email outreach.
+Buyer:    Sales managers, agency owners, and founders struggling to scale outbound lead generation across multiple accounts.
+Looking for people in this situation: "Fragmented outreach workflows, manual lead tracking, and the inability to coordinate LinkedIn and email sequences as a single, unified motion."
+Not counted: B2C e-commerce store owners; Solo freelancers not doing outbound sales; Companies relying solely on inbound marketing; Small businesses with no budget for sales tools
+Subreddits to try: r/sales, r/salesengineers, r/startups, r/marketing, r/leadgeneration, r/b2bmarketing, r/growthhacking, r/entrepreneur, r/saas, r/coldemail, r/linkedin, r/smallbusiness
+Directory discovery terms: sales, outreach, prospecting, automation, leadgen
+
+Checking & discovering active subreddits in the archive...
+  skip r/coldemail (not found)
+  [agent] Discovering real active subreddits from Arctic Shift directory...
+  + discovered r/salesforce (118,855 members)
+  r/sales (615,374 members): 40 posts collected
+  r/salesengineers (32,829 members): 95 posts collected
+  r/startups (2,154,906 members): 131 posts collected
+  r/marketing (1,985,156 members): 67 posts collected
+  r/leadgeneration (72,735 members): 49 posts collected
+  r/b2bmarketing (105,026 members): 93 posts collected
+  r/growthhacking (163,028 members): 171 posts collected
+  r/entrepreneur (5,313,224 members): 58 posts collected
+  r/saas (851,575 members): 112 posts collected
+  r/linkedin (171,739 members): 163 posts collected
+  r/smallbusiness (2,570,808 members): 133 posts collected
+  r/salesforce (118,855 members): 150 posts collected
+
+Running global Reddit search (PullPush + Google/Bing) for 8 queries...
+  PullPush global: 0 new posts (0 raw)
+  Google/Bing Reddit search: 0 new posts (0 hydrated)
+
+Retrieving comments from 30 prioritized discussion threads...
+  Comments collected: 609 valid (649 raw)
+
+Embedding 1852 posts + 5 intent anchors with gemini-embedding-001 (fallback: @cf/qwen/qwen3-embedding-0.6b) ...
+  [rate-limit] Gemini gemini-embedding-001 busy at post 195/1852 (~4s <= 60s); waiting 5s to resume...
+  [partial-preserve] Gemini gemini-embedding-001 embedded 195/1852 posts before rate_limit. Resuming remaining 1657 posts on Cloudflare @cf/qwen/qwen3-embedding-0.6b...
+
+Pass 1: screening ALL 1852 eligible candidates in 186 batch(es) (10/batch, concurrency=2, primary: gemini-3.5-flash-lite) ...
+
+  batch 1/186
+  batch 2/186
+  batch 3/186
+  batch 4/186
+  batch 5/186
+  batch 6/186
+  batch 7/186
+  batch 8/186
+  batch 9/186
+  batch 10/186
+  batch 11/186
+  batch 12/186
+  batch 13/186
+  batch 14/186
+  batch 15/186
+  batch 16/186
+  batch 17/186
+  batch 18/186
+  batch 19/186
+  batch 20/186
+  batch 21/186
+  batch 22/186
+  batch 23/186
+  batch 24/186
+  batch 25/186
+  batch 26/186
+  batch 27/186
+  batch 28/186
+  batch 29/186
+  batch 30/186
+  batch 31/186
+  batch 32/186
+  batch 33/186
+  batch 34/186
+  batch 35/186
+  batch 36/186
+  batch 37/186
+  batch 38/186
+  batch 39/186
+  batch 40/186
+  batch 41/186
+  batch 42/186
+  batch 43/186
+  batch 44/186
+  batch 45/186
+  batch 46/186
+  batch 47/186
+  batch 48/186
+  batch 49/186
+  batch 50/186
+  batch 51/186
+  batch 52/186
+  batch 53/186
+  batch 54/186
+  batch 55/186
+  batch 56/186
+  batch 57/186
+  batch 58/186
+  batch 59/186
+  batch 60/186
+  batch 61/186
+  batch 62/186
+  batch 63/186
+  batch 64/186
+  batch 65/186
+  batch 66/186
+  batch 67/186
+  batch 68/186
+  batch 69/186
+  batch 70/186
+  batch 71/186
+  batch 72/186
+  batch 73/186
+  batch 74/186
+  batch 75/186
+  batch 76/186
+  batch 77/186
+  batch 78/186
+  batch 79/186
+  batch 80/186
+  batch 81/186
+  batch 82/186
+  batch 83/186
+  batch 84/186
+  batch 85/186
+  batch 86/186
+  batch 87/186
+  batch 88/186
+  batch 89/186
+  batch 90/186
+  batch 91/186
+  batch 92/186
+  batch 93/186
+  batch 94/186
+  batch 95/186
+  batch 96/186
+  batch 97/186
+  batch 98/186
+  batch 99/186
+  batch 100/186
+  batch 101/186
+  batch 102/186
+  batch 103/186
+  batch 104/186
+  batch 105/186
+  batch 106/186
+  batch 107/186
+  batch 108/186
+  batch 109/186
+  batch 110/186
+  batch 111/186
+  batch 112/186
+  batch 113/186
+  batch 114/186
+  batch 115/186
+  batch 116/186
+  batch 117/186
+  batch 118/186
+  batch 119/186
+  batch 120/186
+  batch 121/186
+  batch 122/186
+  batch 123/186
+  batch 124/186
+  batch 125/186
+  batch 126/186
+  batch 127/186
+  batch 128/186
+  batch 129/186
+  batch 130/186
+  batch 131/186
+  batch 132/186
+  batch 133/186
+  batch 134/186
+  batch 135/186
+  batch 136/186
+  batch 137/186
+  batch 138/186
+  batch 139/186
+  batch 140/186
+  batch 141/186
+  batch 142/186
+  batch 143/186
+  batch 144/186
+  batch 145/186
+  batch 146/186
+  batch 147/186
+  batch 148/186
+  batch 149/186
+  batch 150/186
+  batch 151/186
+  batch 152/186
+  batch 153/186
+  batch 154/186
+  batch 155/186
+  batch 156/186
+  batch 157/186
+  batch 158/186
+  batch 159/186
+  batch 160/186
+  batch 161/186
+  batch 162/186
+  batch 163/186
+  batch 164/186
+  batch 165/186
+  batch 166/186
+  batch 167/186
+  batch 168/186
+  batch 169/186
+  batch 170/186
+  batch 171/186
+  batch 172/186
+  batch 173/186
+  batch 174/186
+  batch 175/186
+  batch 176/186
+  batch 177/186
+  batch 178/186
+  batch 179/186
+  batch 180/186
+  batch 181/186
+  batch 182/186
+  batch 183/186
+  batch 184/186
+  batch 185/186
+  batch 186/186
+  32/1852 showed potential buying signals
+Pass 2: structured buying-signal extraction on 32 candidates (primary: gemini-3.8-flash) ...
+
+  1/32
+  2/32
+  3/32
+  4/32
+  5/32
+  6/32
+  7/32
+  8/32
+  9/32
+  10/32
+  11/32
+  12/32
+  13/32
+  14/32
+  15/32
+  16/32
+  17/32
+  18/32
+  19/32
+  20/32
+  21/32
+  22/32
+  23/32
+  24/32
+  25/32
+  26/32
+  27/32
+  28/32
+  29/32
+  30/32
+  31/32
+  32/32
+
+================================================================
+Scanned 2228 recent posts in 12 subreddits (r/sales, r/salesengineers, r/startups, r/marketing, r/leadgeneration, r/b2bmarketing, r/growthhacking, r/entrepreneur, r/saas, r/linkedin, r/smallbusiness, r/salesforce)
+  -> 1871 valid posts  (19 skipped as sensitive)
+  -> 1852 semantic shortlist  -> 32 describe your specific situation
+  -> 3 confirmed buyers  (0 dropped: quote not found in the post)
+  -> LEAD TIER: MEDIUM — 3 P1/P2 buyers (0 P1 strong buyers) — real but moderate Reddit demand.
+================================================================
+
+[7/10 | sim 0.44] r/startups  2026-12-01  u/tueieo  (comparing_tools)
+  [Comment on] How do you go about finding the first customers for your pilot? (I will not promote)
+  who: Founder seeking first customers for a pilot product
+  quote: "i tried a bunch (gojiberry, explee, pumpgtm) but have literally gotten zero responses lol"
+  angle: Since you are struggling with response rates, our cold email integration and AI-driven personalization can help you refine your messaging and improve engagement.
+  https://www.reddit.com/r/startups/comments/1y9vzlc/how_do_you_go_about_finding_the_first_customers/19thb5b1v378i/
+
+[7/10 | sim 0.55] r/linkedin  2026-12-03  u/Navesrek  (comparing_tools)
+  Premium license and is it worth it
+  who: Potential B2B outreach tool buyer
+  quote: "I was considering sales nav, or all in one.... is it worth it still? Should I use these in conjuction with Apollo?"
+  angle: Since you are looking at all-in-one tools alongside Apollo, Expandi pairs seamlessly with Apollo data to automate your LinkedIn outreach and messaging in one place.
+  https://www.reddit.com/comments/1yboiqf/
+
+[7/10 | sim 0.61] r/b2bmarketing  2026-11-27  u/Pumass  (complaining)
+  Sales nav keeps handing me heads of sales at 3 person agencies
+  who: B2B marketer or sales professional targeting mid-market accounts
+  quote: "i started running the list through linked helper before i send anything. you describe who you actually sell to and it scores the profile"
+  angle: Since you are already trying to filter out wrong-fit profiles before launching campaigns, Expandi's signal-based lead filtering can help automatically score and segment your leads based on specific company size and title parameters to keep your outreach focused on the mid-market.
+  https://www.reddit.com/comments/1y6jimt/
+
+Where they came from: r/startups (1), r/linkedin (1), r/b2bmarketing (1)
+Audit trail & exports saved to /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a2463f433b (summary.md)
+
+----------------------------------------------------------------
+AI Telemetry Summary (local estimates; check dash.cloudflare.com for account totals):
+  Gemini HTTP requests: 397 | Cloudflare HTTP requests: 52
+  Requests per stage: {'plan': 5, 'embeddings': 59, 'pass1': 348, 'pass2': 37}
+  Actual models used: cloudflare:@cf/qwen/qwen3-embedding-0.6b, gemini:gemini-3.1-flash-lite, gemini:gemini-3.5-flash-lite, gemini:gemini-3.8-flash, gemini:gemini-embedding-001
+  Tokens (in/out): 620847 / 81150
+  Estimated Cloudflare neurons: 242.34 | Remaining local daily budget: 3298.33
+  Fell back to Cloudflare: True | Interrupted by quota: False
+----------------------------------------------------------------
+Saved /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a2463f433b/results.csv, /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a2463f433b/results.md, and /Users/mac/By me/Personal Coding/find-customers-from-reddit/backend/data/run-1a2463f433b/log.md
+
+The count only covers the subreddits above, so it's a lower bound. Open the top links and check them by hand before you send anyone a number.

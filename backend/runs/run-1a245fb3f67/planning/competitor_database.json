@@ -1,0 +1,107 @@
+[
+  {
+    "name": "Waalaxy",
+    "category": "direct",
+    "aliases": [
+      "Waalaxy"
+    ],
+    "relevant_capabilities": [
+      "LinkedIn automation",
+      "Email sequences"
+    ],
+    "ambiguous": false,
+    "context_terms": [
+      "software",
+      "tool",
+      "automation",
+      "outreach",
+      "linkedin",
+      "email",
+      "crm",
+      "campaign",
+      "account",
+      "pricing",
+      "alternative",
+      "switch"
+    ]
+  },
+  {
+    "name": "Lemlist",
+    "category": "direct",
+    "aliases": [
+      "Lemlist"
+    ],
+    "relevant_capabilities": [
+      "Cold email",
+      "Multi-channel outreach"
+    ],
+    "ambiguous": false,
+    "context_terms": [
+      "software",
+      "tool",
+      "automation",
+      "outreach",
+      "linkedin",
+      "email",
+      "crm",
+      "campaign",
+      "account",
+      "pricing",
+      "alternative",
+      "switch"
+    ]
+  },
+  {
+    "name": "Dripify",
+    "category": "direct",
+    "aliases": [
+      "Dripify"
+    ],
+    "relevant_capabilities": [
+      "LinkedIn automation",
+      "Team management"
+    ],
+    "ambiguous": false,
+    "context_terms": [
+      "software",
+      "tool",
+      "automation",
+      "outreach",
+      "linkedin",
+      "email",
+      "crm",
+      "campaign",
+      "account",
+      "pricing",
+      "alternative",
+      "switch"
+    ]
+  },
+  {
+    "name": "Apollo.io",
+    "category": "adjacent",
+    "aliases": [
+      "Apollo.io",
+      "Apollo"
+    ],
+    "relevant_capabilities": [
+      "Lead database",
+      "Email outreach"
+    ],
+    "ambiguous": true,
+    "context_terms": [
+      "software",
+      "tool",
+      "automation",
+      "outreach",
+      "linkedin",
+      "email",
+      "crm",
+      "campaign",
+      "account",
+      "pricing",
+      "alternative",
+      "switch"
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "product_name": "",
+  "product_description": "Expandi is a GTM automation platform that combines LinkedIn and email outreach into a single, unified workflow, featuring shared inboxes, campaign builders, and signal-based lead tracking.",
+  "core_capabilities": [
+    {
+      "name": "Multi-channel Sequencing",
+      "description": "Automated LinkedIn and email outreach combined into one sequence.",
+      "problems_solved": [
+        "Disconnected outreach",
+        "Low meeting booking rates"
+      ],
+      "buyer_phrases": [
+        "how to combine linkedin and email outreach",
+        "best multi-channel sales automation"
+      ]
+    },
+    {
+      "name": "Shared Global Inbox",
+      "description": "Centralized management of all prospect conversations across team members.",
+      "problems_solved": [
+        "Losing warm conversations",
+        "Team overlap/stepping on toes"
+      ],
+      "buyer_phrases": [
+        "shared inbox for linkedin sales",
+        "manage multiple linkedin accounts for team"
+      ]
+    }
+  ],
+  "features": [
+    "LinkedIn automation",
+    "Cold email integration",
+    "Shared workspace",
+    "Signal-based lead generation",
+    "AI-powered message personalization",
+    "Campaign builder"
+  ],
+  "problems_by_feature": {},
+  "relevant_workflows": [
+    "Prospecting from LinkedIn signals",
+    "Running shared campaigns across a team",
+    "Managing multiple client LinkedIn accounts"
+  ],
+  "ideal_customer_profiles": [
+    "B2B Sales Teams",
+    "Lead Generation Agencies",
+    "Startup Founders",
+    "Recruitment Agencies"
+  ],
+  "potential_buyer_roles": [
+    "Head of Sales",
+    "Sales Operations Manager",
+    "Founder/CEO",
+    "SDR Manager"
+  ],
+  "not_buyers": [
+    "B2C e-commerce store owners",
+    "Solo freelancers not doing outbound sales",
+    "Marketing teams focused solely on content creation",
+    "Companies with no interest in cold outreach"
+  ]
+}

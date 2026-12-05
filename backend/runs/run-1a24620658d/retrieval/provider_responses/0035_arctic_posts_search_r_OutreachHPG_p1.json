@@ -1,0 +1,67 @@
+{
+  "params": {
+    "subreddit": "OutreachHPG",
+    "after": 1793880983,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url"
+  },
+  "count": 47,
+  "sample": [
+    {
+      "author": "Crowasaur",
+      "created_utc": 1796400019,
+      "id": "1ycrru3",
+      "num_comments": 11,
+      "score": 8,
+      "selftext": "Back after 10 years - moving on to different playstyle and learning light / medium mechs\n\nSpecifically stealth Raven, I NARC, UAV, Tag for LRMs, artillery strikes, our team may win, but my pilot rating goes down, no matter what? \n\nEven if I do 275 dmg, it just seems as though everything is reliant on damage dealt, rather than support roles\n\nIs there any way to support my team, without relying on damage dealt for my own points and rating?",
+      "subreddit": "OutreachHPG",
+      "title": "Help with Support mechs? (Light / medium)",
+      "url": "https://www.reddit.com/r/OutreachHPG/comments/1ycrru3/help_with_support_mechs_light_medium/"
+    },
+    {
+      "author": "Jonzay",
+      "created_utc": 1796383919,
+      "id": "1yclxu2",
+      "num_comments": 3,
+      "score": 8,
+      "selftext": "",
+      "subreddit": "OutreachHPG",
+      "title": "The only warhorn added in the 01 December 2026 patch is a 1:1 clone of the original Manei Domini Warhorn",
+      "url": "https://youtu.be/B9Io7lu_wIU"
+    },
+    {
+      "author": "dacapoalfine4",
+      "created_utc": 1796380898,
+      "id": "1ycl559",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "OutreachHPG",
+      "title": "Are there any good beam laser assaults/heavies?",
+      "url": "https://www.reddit.com/r/OutreachHPG/comments/1ycl559/are_there_any_good_beam_laser_assaultsheavies/"
+    },
+    {
+      "author": "AintHaulingMilk",
+      "created_utc": 1796352798,
+      "id": "1ycd4ao",
+      "num_comments": 24,
+      "score": 10,
+      "selftext": "Title.\n\nRunning MRM110 on a Sunder and im putting up numbers like this this every other game. I literally strip all the armor off torsos with every volley. Its crazy. I imagine the perseus is similar.\n\n​Not sure what the answer is but this ain't it chief. Its honestly not even fun. ",
+      "subreddit": "OutreachHPG",
+      "title": "MRMs + Spread Quirks are Too Good",
+      "url": "https://i.redd.it/ylia8j1uig5i1.jpeg"
+    },
+    {
+      "author": "dacapoalfine4",
+      "created_utc": 1796340564,
+      "id": "1yc8s6e",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "OutreachHPG",
+      "title": "Good Heavy/Assault beam laser mechs?",
+      "url": "https://www.reddit.com/r/OutreachHPG/comments/1yc8s6e/good_heavyassault_beam_laser_mechs/"
+    }
+  ]
+}

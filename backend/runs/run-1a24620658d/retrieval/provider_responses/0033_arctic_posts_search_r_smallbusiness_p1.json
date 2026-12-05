@@ -1,0 +1,67 @@
+{
+  "params": {
+    "subreddit": "smallbusiness",
+    "after": 1793880979,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url"
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "Candid_Reaction691",
+      "created_utc": 1796472546,
+      "id": "1ydgc9x",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "What happens when the state revokes or takes away a business’s license, but the owner continues operating and conducting business anyway? What are the potential legal consequences?\n\nThis is in Pennsylvania a very rural area. A small auto repair shop. They have a lawyer but they haven’t gotten all the paperwork work to move forward with the lawyer and the business taxes. They haven’t filed anything in 6-10 years. \n\nI’m just trying to find out what happens next. I don’t know how to get them to realize how important it is to get the paperwork done. ",
+      "subreddit": "smallbusiness",
+      "title": "What will happen after your business license gets pulled by the state?",
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1ydgc9x/what_will_happen_after_your_business_license_gets/"
+    },
+    {
+      "author": "whatsstore",
+      "created_utc": 1796472468,
+      "id": "1ydgbga",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "smallbusiness",
+      "title": "When do you stop accepting size changes on clothing orders?",
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1ydgbga/when_do_you_stop_accepting_size_changes_on/"
+    },
+    {
+      "author": "swisoftware",
+      "created_utc": 1796471857,
+      "id": "1ydg4j1",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "smallbusiness",
+      "title": "Small Business Owners: What Software Do You Use to Manage Your Daily Operations?",
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1ydg4j1/small_business_owners_what_software_do_you_use_to/"
+    },
+    {
+      "author": "Prize_Scientist_6720",
+      "created_utc": 1796471480,
+      "id": "1ydg0uy",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "Hi everyone! I'm researching how small online sellers manage things when they sell on more than one platform (for example Shopify + Etsy, Shopify + WooCommerce, or Shopify + eBay). I'm not selling anything — just trying to understand the real problems before building anything.\n\nIf you sell on 2+ platforms (or even just one), I'd really appreciate a quick answer to any of these:\n\n1. **Which platforms do you sell on?**\n2. **How do you keep stock numbers matching across them?** (Manually, a spreadsheet, an app? Which one?)\n3. **How often do you oversell** — sell something that's already gone on another platform?\n4. **Do you know your real profit** after product costs, fees and expenses? How do you work it out?\n5. **What annoys you most** about your current setup or tools?\n6. **Imagine a tool that automatically keeps your stock in sync across all your stores and shows your real profit in one dashboard.** What's the most you'd pay per month for it?\n   * Under $15\n   * $15–30\n   * $30–50\n   * $50+\n   * Wouldn't pay for it\n7. **What do you currently pay each month for tools** that handle stock or profit tracking (if anything)?\n\nEven a one-line answer helps a lot. Thanks!",
+      "subreddit": "smallbusiness",
+      "title": "Sellers on more than one platform: how do you keep stock and profit in sync?",
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1ydg0uy/sellers_on_more_than_one_platform_how_do_you_keep/"
+    },
+    {
+      "author": "Thunderyarkos",
+      "created_utc": 1796471008,
+      "id": "1ydfw8u",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "Hi everyone,\n\n\n\nIf you're spending hours every week manually cleaning spreadsheets, merging reports, or pulling repetitive data from files or web pages, a small custom script can often take that off your plate.\n\n\n\nI help small businesses automate repetitive tasks—like organizing Excel/CSV files, cleaning up messy data, and extracting structured information—so you can focus on higher-value work instead of manual busywork.\n\n\n\nIf you have a recurring task that eats up your time every week, feel free to share what it looks like in the comments or send me a DM to see how it can be automated.",
+      "subreddit": "smallbusiness",
+      "title": "Saving hours on repetitive spreadsheet and data tasks with simple automation scripts",
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1ydfw8u/saving_hours_on_repetitive_spreadsheet_and_data/"
+    }
+  ]
+}

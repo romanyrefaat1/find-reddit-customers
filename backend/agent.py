@@ -43,6 +43,32 @@ from html import unescape
 from pathlib import Path
 from urllib.parse import urlparse
 
+from audit_trail import RunAuditTrail
+from product_profile import (
+    detect_competitors_in_text,
+    generate_structured_queries,
+    load_editable_competitors,
+    normalize_competitor_database,
+    normalize_product_profile,
+    save_product_and_competitors,
+)
+from providers import (
+    ObservableArcticClient,
+    build_comment_candidates,
+    google_bing_reddit_search,
+    pullpush_global_search,
+    select_threads_for_comments,
+)
+from qualification import (
+    assign_priority_tier,
+    enforce_author_signal_grounding,
+    build_final_lead_record,
+    build_pass1_prompt,
+    build_pass2_prompt,
+    compute_freshness,
+    rank_qualified_leads,
+)
+
 import requests
 
 
@@ -147,6 +173,7 @@ ACTIVE_GEMINI_MODEL = GEMINI_MODEL
 _LLM_STATE_LOCK = threading.Lock()
 
 _LIVE_LOGGER = None
+_CURRENT_AUDIT = None
 
 
 class LiveRunLogger:
@@ -1098,21 +1125,53 @@ def _normalize_plan(plan):
     examples = [e for e in raw_ex if len(e) >= 20]
     raw_sq = _as_list(plan.get("subreddit_queries", []), r"[,;\n]+")
     sub_queries = [re.sub(r"[^a-z0-9 ]", "", q.lower()).strip() for q in raw_sq]
+    raw_search_q = _as_list(plan.get("search_queries", []), r"[,;\n]+")
+    search_queries = [q.strip() for q in dict.fromkeys(raw_search_q) if len(q.strip()) >= 4]
+
+    raw_profile = plan.get("product_profile") if isinstance(plan.get("product_profile"), dict) else {}
+    if not raw_profile:
+        raw_profile = {
+            "product_description": plan.get("product", ""),
+            "core_capabilities": plan.get("core_capabilities") or [],
+            "features": plan.get("features") or [],
+            "problems_by_feature": plan.get("problems_by_feature") or {},
+            "relevant_workflows": plan.get("relevant_workflows") or [],
+            "ideal_customer_profiles": plan.get("ideal_customer_profiles") or [],
+            "potential_buyer_roles": plan.get("potential_buyer_roles") or [plan.get("buyer", "")],
+            "not_buyers": _as_list(plan.get("not_buyers", []))[:6],
+        }
+    profile = normalize_product_profile(raw_profile)
+    if not profile["product_description"]:
+        profile["product_description"] = str(plan.get("product", "")).strip()
+    if not profile["not_buyers"]:
+        profile["not_buyers"] = _as_list(plan.get("not_buyers", []))[:6]
+
+    competitors = normalize_competitor_database(plan.get("competitors") or [], own_product_name=str(plan.get("product") or ""))
+    generated = generate_structured_queries(profile, competitors)
+    if not search_queries:
+        if generated["all_queries"]:
+            print("  [warning] Plan had 0 search_queries; using structured capability/competitor fallback queries.")
+            search_queries = generated["all_queries"]
+
     return {
-        "product": str(plan.get("product", "")).strip(),
+        "product": str(plan.get("product") or profile["product_description"]).strip(),
         "buyer": str(plan.get("buyer", "")).strip(),
-        "specific_problem": str(plan["specific_problem"]).strip(),
-        "not_buyers": _as_list(plan.get("not_buyers", []))[:5],
+        "specific_problem": str(plan.get("specific_problem", "")).strip(),
+        "not_buyers": profile["not_buyers"],
         "generic": truthy(plan.get("generic")),
         "subreddits": [s for s in dict.fromkeys(subs) if s],
         "subreddit_queries": [q for q in dict.fromkeys(sub_queries) if len(q) >= 3][:6],
-        "search_queries": [q for q in _as_list(plan.get("search_queries", []), r"[,;\n]+") if len(q) >= 3][:6],
+        "search_queries": search_queries[:14],
+        "query_breakdown": generated,
         "example_posts": examples[:4],
+        "product_profile": profile,
+        "competitors": competitors,
+        "_refinements": list(plan.get("_refinements") or []),
     }
 
 
 def make_plan(page_text, audience, correction=""):
-    system = "You help find people who currently have a problem a product solves. Reply with JSON only."
+    system = "You build structured B2B/B2C product intelligence, competitor lists, and Reddit search plans. Reply with JSON only."
     fix = f"\nUSER CORRECTION (follow this): {correction}" if correction else ""
     user = f"""PRODUCT PAGE:
 {page_text or '(none)'}
@@ -1120,60 +1179,74 @@ def make_plan(page_text, audience, correction=""):
 WHO IT'S FOR (user's words): {audience}{fix}
 
 Return JSON with keys:
-"product": what it does, one sentence,
-"buyer": the specific person who would pay (role + situation),
-"specific_problem": ONE common, realistic situation this buyer posts about on Reddit right before buying—include both problem complaints AND active fitment/recommendation questions (ignore any founder tech stack like Next.js, TypeScript, or Stripe),
+"product": concise product summary,
+"buyer": primary buyer role + situation,
+"specific_problem": core workflow pain this product solves,
 "not_buyers": JSON array of 4 strings describing people who would NOT buy,
-"generic": true if the problem is so broad that thousands of unrelated people would say they have it
-  (like "get more visibility" or "save money"), otherwise false,
-"subreddits": JSON array of 12 real, well-known, active subreddit names (no "r/"). Include competitor/tool
-  communities if users are fleeing a specific competitor—NEVER invent
-  compound names like AIandMemory or AIChatExperiences,
-"subreddit_queries": JSON array of 5 short 1-word search terms (e.g. "character", "companion", "replika") to
-  discover real active subreddits in Reddit's directory,
-"example_posts": JSON array of 4 realistic, natural Reddit posts (title + 2-3 casual sentences each) that a real
-  buyer in this exact situation would write—using everyday language, NOT marketing buzzwords."""
-    plan = llm_json(system, user, num_predict=900, task="plan")
+"generic": true only if the target problem is vague/unsearchable, otherwise false,
+"product_profile": {{
+  "product_description": "...",
+  "core_capabilities": [
+    {{"name": "...", "description": "...", "problems_solved": ["..."], "buyer_phrases": ["what a buyer actually types on Reddit"]}}
+  ],
+  "features": ["..."],
+  "relevant_workflows": ["..."],
+  "ideal_customer_profiles": ["..."],
+  "potential_buyer_roles": ["..."]
+}},
+"competitors": [
+  {{"name": "CompetitorName", "category": "direct"|"adjacent", "aliases": ["..."], "relevant_capabilities": ["..."]}}
+],
+"subreddits": JSON array of 12 real, active subreddit names (no "r/"). Never invent compound names,
+"subreddit_queries": JSON array of 5 short 1-word terms to discover subreddits,
+"search_queries": JSON array of 8-12 natural-language Reddit search queries covering product capabilities, buyer intent (e.g. "best <category> tools", "looking for <capability>"), and competitor alternatives (e.g. "alternatives to <competitor>", "<competitor> issues"),
+"example_posts": JSON array of 4 realistic Reddit posts (title + 2-3 casual sentences) a real buyer would write."""
+    plan = llm_json(system, user, num_predict=1400, task="plan")
     if not plan or not plan.get("subreddits") or not plan.get("specific_problem"):
         sys.exit("The model didn't return a usable plan. Try again or rephrase the audience.")
     return _normalize_plan(plan)
 
 
 def sharpen_plan(page_text, audience, plan, max_rounds=2):
-    """Agentic self-critique: if the plan is too broad/generic, automatically narrow it to a concrete trigger."""
+    """Agentic self-critique: narrow overly broad plans while preserving search_queries, profile, and competitors."""
     history = []
     for round_idx in range(1, max_rounds + 1):
-        if not plan["generic"] and len(plan["example_posts"]) >= 3:
+        if not plan["generic"] and len(plan["example_posts"]) >= 3 and len(plan.get("search_queries", [])) >= 3:
             break
-        print(f"  [agent] Plan is too broad ('{plan['specific_problem'][:65]}...'). Auto-sharpening (round {round_idx})...")
-        system = ("You are a sharp Reddit lead-gen strategist. Fix broad, unsearchable buyer problems "
-                  "into concrete, niche triggers people actually post about. JSON only.")
+        print(f"  [agent] Plan needs sharpening/queries ('{plan['specific_problem'][:65]}...'). Round {round_idx}...")
+        system = ("You are a sharp Reddit lead-gen strategist. Fix broad buyer problems into concrete triggers "
+                  "and ensure rich natural-language search_queries exist. JSON only.")
         user = f"""PRODUCT PAGE:
 {page_text or '(none)'}
 
 AUDIENCE: {audience}
 
-CURRENT PLAN (TOO BROAD / GENERIC):
+CURRENT PLAN:
 - Product: {plan['product']}
 - Buyer: {plan['buyer']}
 - Specific situation: {plan['specific_problem']}
 - Subreddits: {', '.join(plan['subreddits'])}
+- Current search_queries: {plan.get('search_queries', [])}
+- Known competitors: {[c['name'] for c in plan.get('competitors', [])]}
 
-Why this fails: people on Reddit rarely post generic wishes like "I need more visibility" or "I want to save money"
-in a way that fits a specific tool. Instead, they post about a CONCRETE trigger, workaround, competitor complaint,
-or experiment they are actively trying.
-
-Rewrite the plan so it targets a SPECIFIC, high-intent Reddit post situation that directly points to this product.
-Only list REAL, well-known active subreddits (including competitor communities where users complain or ask for
-alternatives). Never invent compound subreddit names.
-Return the exact same JSON schema:
-"product", "buyer", "specific_problem", "not_buyers", "generic", "subreddits", "subreddit_queries", "example_posts"."""
-        refined = llm_json(system, user, num_predict=900, task="critique")
+Rewrite/enrich the plan so it targets concrete high-intent buyer situations and includes 8-12 specific search_queries
+(capability queries, buyer-intent queries, and competitor-alternative queries).
+Return JSON with keys:
+"product", "buyer", "specific_problem", "not_buyers", "generic", "subreddits", "subreddit_queries", "search_queries", "example_posts"."""
+        refined = llm_json(system, user, num_predict=1100, task="critique")
         if not refined or not refined.get("subreddits") or not refined.get("specific_problem"):
             break
+        # Preserve structured product_profile & competitors from initial plan if refined omits them
+        refined.setdefault("product_profile", plan.get("product_profile"))
+        refined.setdefault("competitors", plan.get("competitors"))
+        if not refined.get("search_queries") and plan.get("search_queries"):
+            refined["search_queries"] = plan["search_queries"]
         history.append(f"Round {round_idx}: \"{plan['specific_problem']}\" -> \"{refined['specific_problem']}\"")
         plan = _normalize_plan(refined)
     plan["_refinements"] = history
+    if not plan.get("search_queries"):
+        print("  [warning] Plan still has 0 search_queries after sharpening; synthesizing fallback queries.")
+        plan["search_queries"] = generate_structured_queries(plan["product_profile"], plan["competitors"])["all_queries"]
     return plan
 
 
@@ -1191,17 +1264,21 @@ PREVIOUS ANGLE:
 - Specific situation: {plan['specific_problem']}
 - Already searched subreddits (DO NOT repeat these): {', '.join(searched_subs)}
 
-Propose a DIFFERENT concrete buyer angle or competitor-alternative angle for this exact product, and 12 NEW REAL
-active subreddits (excluding the already-searched ones) where those people ask for help, compare tools, or complain.
+Propose a DIFFERENT concrete buyer angle or competitor-alternative angle for this exact product, 12 NEW REAL
+active subreddits (excluding already-searched ones), and 6 fresh search_queries.
 Return JSON with keys:
-"product", "buyer", "specific_problem", "not_buyers", "generic", "subreddits", "subreddit_queries", "example_posts"."""
-    out = llm_json(system, user, num_predict=900, task="pivot")
-    if not out or not out.get("subreddits") or not out.get("specific_problem"):
+"product", "buyer", "specific_problem", "not_buyers", "generic", "subreddits", "subreddit_queries", "search_queries", "example_posts"."""
+    refined = llm_json(system, user, num_predict=1000, task="pivot")
+    if not refined or not refined.get("subreddits") or not refined.get("specific_problem"):
         return None
-    pivoted = _normalize_plan(out)
-    already = {s.lower() for s in searched_subs}
-    pivoted["subreddits"] = [s for s in pivoted["subreddits"] if s.lower() not in already]
-    return pivoted if (pivoted["subreddits"] or pivoted["subreddit_queries"]) else None
+    refined.setdefault("product_profile", plan.get("product_profile"))
+    refined.setdefault("competitors", plan.get("competitors"))
+    norm = _normalize_plan(refined)
+    excluded = {s.lower() for s in searched_subs}
+    norm["subreddits"] = [s for s in norm["subreddits"] if s.lower() not in excluded]
+    if not norm["subreddits"] and not norm["subreddit_queries"]:
+        return None
+    return norm
 
 
 def print_plan(plan):
@@ -1472,34 +1549,85 @@ def _google_bing_reddit_search(queries, arc, errors_set, limit_per_query=10):
     return hydrated
 
 
-def collect(arc, plan, own_host, forced, pages=2, seen_ids=None, already_searched=None):
-    """Pull recent posts from Arctic Shift subreddits + PullPush global + Google/Bing web search."""
+def collect(arc, plan, own_host, forced, pages=2, seen_ids=None, already_searched=None, fetch_comments=True):
+    """Pull recent posts from Arctic Shift + PullPush + Google/Bing, then discover comments on prioritized threads."""
     cutoff = time.time() - DAYS * 86400
     posts, searched, seen = {}, [], set(seen_ids or set())
     newly_seen = set()
+    raw_posts_all = []
+    filtered_out_count = 0
+    duplicate_count = 0
+    provider_counts = {"arctic_shift": 0, "pullpush": 0, "google_bing": 0}
 
-    def add(items):
+    def add(items, default_provider="arctic_shift"):
+        nonlocal filtered_out_count, duplicate_count
         for d in items:
+            raw_posts_all.append(d)
             pid = d.get("id")
-            if not pid or pid in seen:
+            if not pid:
+                continue
+            prov = d.get("_provider", default_provider)
+            provider_counts[prov] = provider_counts.get(prov, 0) + 1
+            if pid in seen:
+                duplicate_count += 1
+                if _CURRENT_AUDIT:
+                    _CURRENT_AUDIT.update_journey(
+                        pid, source_type="post",
+                        stage_updates={"fetched": True, "normalized": True},
+                        rejection_reason="duplicate_post",
+                    )
                 continue
             body = d.get("selftext") or ""
             title = d.get("title") or ""
-            if d.get("created_utc", 0) < cutoff or d.get("author") in (None, "[deleted]", "AutoModerator"):
-                continue
-            if body in ("[removed]", "[deleted]"):
+            if d.get("created_utc", 0) < cutoff or d.get("author") in (None, "[deleted]", "AutoModerator") or body in ("[removed]", "[deleted]"):
+                filtered_out_count += 1
+                if _CURRENT_AUDIT:
+                    _CURRENT_AUDIT.update_journey(
+                        pid, source_type="post",
+                        stage_updates={"fetched": True, "normalized": True},
+                        rejection_reason="stale_or_deleted_or_automod",
+                    )
                 continue
             if len(f"{title} {body}".strip()) < 25:
+                filtered_out_count += 1
+                if _CURRENT_AUDIT:
+                    _CURRENT_AUDIT.update_journey(
+                        pid, source_type="post",
+                        stage_updates={"fetched": True, "normalized": True},
+                        rejection_reason="post_too_short",
+                    )
                 continue
             text_l = f"{title} {body} {d.get('url', '')}".lower()
             if own_host and own_host in text_l:
+                filtered_out_count += 1
+                if _CURRENT_AUDIT:
+                    _CURRENT_AUDIT.update_journey(
+                        pid, source_type="post",
+                        stage_updates={"fetched": True, "normalized": True},
+                        rejection_reason="own_host_mention",
+                    )
                 continue
-            posts.setdefault(pid, {
-                "id": pid, "title": title, "body": body,
-                "subreddit": d.get("subreddit", ""), "author": d.get("author", ""),
-                "created": d.get("created_utc", 0), "sim": 0.0,
+            norm = {
+                "id": pid,
+                "source_id": pid,
+                "source_type": "post",
+                "title": title,
+                "body": body,
+                "subreddit": d.get("subreddit", ""),
+                "author": d.get("author", ""),
+                "created": float(d.get("created_utc", 0) or 0),
+                "num_comments": int(d.get("num_comments") or 0),
+                "post_score": int(d.get("score") or 0),
+                "sim": 0.0,
                 "url": f"https://www.reddit.com/comments/{pid}/",
-            })
+                "source_provider": prov,
+            }
+            posts[pid] = norm
+            if _CURRENT_AUDIT:
+                _CURRENT_AUDIT.update_journey(
+                    pid, source_type="post",
+                    stage_updates={"fetched": True, "normalized": True, "deduplicated": True},
+                )
 
     print("\nChecking & discovering active subreddits in the archive...")
     targets = discover_subreddits(arc, plan, forced, already_searched=already_searched)
@@ -1508,7 +1636,7 @@ def collect(arc, plan, own_host, forced, pages=2, seen_ids=None, already_searche
         fetched = arc.posts_paginated(sub, pages=pages)
         newly_seen.update(d.get("id") for d in fetched if d.get("id"))
         before = len(posts)
-        add(fetched)
+        add(fetched, default_provider="arctic_shift")
         seen.update(newly_seen)
         searched.append(sub)
         added = len(posts) - before
@@ -1516,36 +1644,73 @@ def collect(arc, plan, own_host, forced, pages=2, seen_ids=None, already_searche
         if _LIVE_LOGGER:
             _LIVE_LOGGER.append(f"Discovery `r/{sub}`: **{added}** valid posts ({len(fetched)} fetched)")
 
-    # Global Reddit search via PullPush + Google/Bing (always run both; don't skip when PullPush returns 0)
     global_queries = list(dict.fromkeys(
-        (plan.get("search_queries") or [])
-        + (plan.get("subreddit_queries") or [])
-    ))[:6]
+        (plan.get("search_queries") or []) + (plan.get("subreddit_queries") or [])
+    ))[:8]
     if global_queries:
         print(f"\nRunning global Reddit search (PullPush + Google/Bing) for {len(global_queries)} queries...")
-        pp_items = _pullpush_search(global_queries, arc.errors)
+        pp_items = pullpush_global_search(global_queries, DAYS, arc.errors, audit=_CURRENT_AUDIT)
         newly_seen.update(d.get("id") for d in pp_items if d.get("id"))
         before_pp = len(posts)
-        add(pp_items)
+        add(pp_items, default_provider="pullpush")
         seen.update(newly_seen)
         pp_added = len(posts) - before_pp
         print(f"  PullPush global: {pp_added} new posts ({len(pp_items)} raw)")
         if _LIVE_LOGGER:
             _LIVE_LOGGER.append(f"Discovery `PullPush global`: **{pp_added}** new posts ({len(pp_items)} raw)")
 
-        gb_items = _google_bing_reddit_search(global_queries, arc, arc.errors)
+        gb_items = google_bing_reddit_search(global_queries, arc, arc.errors, audit=_CURRENT_AUDIT)
         newly_seen.update(d.get("id") for d in gb_items if d.get("id"))
         before_gb = len(posts)
-        add(gb_items)
+        add(gb_items, default_provider="google_bing")
         seen.update(newly_seen)
         gb_added = len(posts) - before_gb
         print(f"  Google/Bing Reddit search: {gb_added} new posts ({len(gb_items)} hydrated)")
         if _LIVE_LOGGER:
             _LIVE_LOGGER.append(f"Discovery `Google/Bing`: **{gb_added}** new posts ({len(gb_items)} hydrated)")
 
+    post_list = list(posts.values())
+    raw_comments, comment_list = [], []
+    if fetch_comments and post_list:
+        comp_db = plan.get("competitors") or []
+        threads = select_threads_for_comments(post_list, comp_db, max_threads=30)
+        if threads:
+            print(f"\nRetrieving comments from {len(threads)} prioritized discussion threads...")
+            raw_comments, comment_list = build_comment_candidates(
+                arc, threads, own_host=own_host, audit=_CURRENT_AUDIT, pages_per_thread=1
+            )
+            print(f"  Comments collected: {len(comment_list)} valid ({len(raw_comments)} raw)")
+            if _LIVE_LOGGER:
+                _LIVE_LOGGER.append(f"Discovery `Comments`: **{len(comment_list)}** valid comments from {len(threads)} threads")
+
+    if _CURRENT_AUDIT:
+        _CURRENT_AUDIT.append_jsonl_many("retrieval/raw_posts.jsonl", raw_posts_all)
+        _CURRENT_AUDIT.append_jsonl_many("retrieval/fetched_posts.jsonl", raw_posts_all)
+        _CURRENT_AUDIT.append_jsonl_many("processing/normalized_posts.jsonl", post_list)
+        _CURRENT_AUDIT.append_jsonl_many("retrieval/raw_comments.jsonl", raw_comments)
+        _CURRENT_AUDIT.append_jsonl_many("retrieval/fetched_comments.jsonl", raw_comments)
+        _CURRENT_AUDIT.append_jsonl_many("processing/normalized_comments.jsonl", comment_list)
+        combined = post_list + comment_list
+        _CURRENT_AUDIT.append_jsonl_many("processing/deduplicated_records.jsonl", combined)
+        _CURRENT_AUDIT.log_event("retrieval_completed", {
+            "posts_fetched": len(raw_posts_all),
+            "posts_valid": len(post_list),
+            "comments_fetched": len(raw_comments),
+            "comments_valid": len(comment_list),
+            "duplicates": duplicate_count,
+            "filtered_out": filtered_out_count,
+        })
+
     plan["_searched"], plan["_seen"] = searched, len(newly_seen)
     plan["_seen_ids"] = seen
-    return list(posts.values())
+    plan["_retrieval_stats"] = {
+        "posts_fetched": len(raw_posts_all),
+        "comments_fetched": len(raw_comments),
+        "duplicates": duplicate_count,
+        "filtered_out": filtered_out_count,
+        "provider_counts": provider_counts,
+    }
+    return post_list + comment_list
 
 
 # --------------------------------------------------- semantic & judging ----
@@ -1624,37 +1789,44 @@ def rank_semantic(plan, posts, embed_model, max_posts):
         return None
 
     if len(partitions) == 1:
-        return partitions[0][:max_posts]
-
-    # Proportional merge across separate embedding-space rankings (never compares raw cross-model sims)
-    total_embedded = sum(len(part) for part in partitions)
-    shortlist = []
-    seen_ids = set()
-    allocations = []
-    remaining_slots = max_posts
-    for idx, part in enumerate(partitions):
-        if idx == len(partitions) - 1:
-            take = remaining_slots
-        else:
-            take = max(1, min(len(part), round(max_posts * len(part) / total_embedded)))
-            remaining_slots -= take
-        allocations.append(take)
-        for p in part[:take]:
-            if p["id"] not in seen_ids:
-                seen_ids.add(p["id"])
-                shortlist.append(p)
-
-    # Top up if one partition had fewer posts than its proportional allocation
-    if len(shortlist) < max_posts:
-        for part in partitions:
-            for p in part:
-                if len(shortlist) >= max_posts:
-                    break
+        ranked = partitions[0][:max_posts] if max_posts else partitions[0]
+    else:
+        total_embedded = sum(len(part) for part in partitions)
+        ranked = []
+        seen_ids = set()
+        remaining_slots = max_posts or total_embedded
+        for idx, part in enumerate(partitions):
+            if idx == len(partitions) - 1:
+                take = remaining_slots
+            else:
+                take = max(1, min(len(part), round((max_posts or total_embedded) * len(part) / total_embedded)))
+                remaining_slots -= take
+            for p in part[:take]:
                 if p["id"] not in seen_ids:
                     seen_ids.add(p["id"])
-                    shortlist.append(p)
+                    ranked.append(p)
+        if len(ranked) < (max_posts or total_embedded):
+            for part in partitions:
+                for p in part:
+                    if len(ranked) >= (max_posts or total_embedded):
+                        break
+                    if p["id"] not in seen_ids:
+                        seen_ids.add(p["id"])
+                        ranked.append(p)
 
-    return shortlist[:max_posts]
+    if _CURRENT_AUDIT:
+        _CURRENT_AUDIT.write_json("embeddings/embedding_manifest.json", {
+            "total_candidates": len(posts),
+            "partitions": [{"partition": idx, "count": len(part)} for idx, part in enumerate(partitions)],
+        })
+        _CURRENT_AUDIT.write_json("embeddings/ranking_partitions.json", {
+            f"partition_{idx}": [p["id"] for p in part] for idx, part in enumerate(partitions)
+        })
+        _CURRENT_AUDIT.append_jsonl_many("embeddings/semantic_rankings.jsonl", [
+            {"rank": i + 1, "id": p["id"], "source_type": p.get("source_type", "post"), "sim": round(float(p.get("sim", 0.0)), 4)}
+            for i, p in enumerate(ranked)
+        ])
+    return ranked
 
 
 def _parse_pass1_batch_response(out, expected_ids):
@@ -1686,92 +1858,66 @@ def _parse_pass1_batch_response(out, expected_ids):
 
 
 def _call_pass1_batch(plan, audience, batch):
-    """Execute one Pass 1 batch request with inclusive recall rules."""
-    expected_ids = {str(p["id"]) for p in batch}
-    posts_block = "\n\n".join(
-        f"ID: {p['id']}\nSUBREDDIT: r/{p['subreddit']}\nTITLE: {p['title']}\nBODY: {p['body'][:600] or '(no body)'}"
-        for p in batch
-    )
-    system = (
-        "You perform broad Pass 1 relevance screening of Reddit posts. "
-        "Your job is to avoid missing potential buyers—Pass 2 will handle strict verification. "
-        "Evaluate each post completely independently; never let one post influence another post's decision. "
-        "Reply with JSON only."
-    )
-    user = (
-        f"{profile_block(plan, audience)}\n\n"
-        f"POSTS TO EVALUATE ({len(batch)} independent posts):\n\n{posts_block}\n\n"
-        "Rules for each post:\n"
-        "- Return match: true if the post plausibly matches the buyer's problem, asks for recommendations/fitment for PRODUCT, or fits AUDIENCE.\n"
-        "- Return match: false only if clearly unrelated or clearly in NOT BUYERS.\n"
-        "- When uncertain but plausibly relevant, return match: true.\n"
-        "- Return EXACTLY one result per post, preserving the exact original post \"id\".\n\n"
-        'Return JSON: {"results": [{"id": "<post_id>", "match": true}, ...]}'
-    )
-    max_tok = max(120, len(batch) * 45)
-    out = llm_json(system, user, retries=1, num_predict=max_tok, task="pass1")
-    if out is None:
-        return None, "provider_unavailable"
-    parsed = _parse_pass1_batch_response(out, expected_ids)
-    if parsed is None:
-        return None, "malformed_batch"
-    return parsed, None
+    profile = plan.get("product_profile") or normalize_product_profile({"product": plan.get("product", "")})
+    comp_db = plan.get("competitors") or []
+    system, user = build_pass1_prompt(profile, comp_db, audience, batch)
+    expected = [str(p["id"]) for p in batch]
+    out = llm_json(system, user, num_predict=1400, task="pass1")
+    parsed = _parse_pass1_batch_response(out, expected)
+    if _CURRENT_AUDIT:
+        _CURRENT_AUDIT.log_model_usage(
+            stage="pass1",
+            provider=ACTIVE_BRAIN,
+            model=ACTIVE_GEMINI_MODEL if ACTIVE_BRAIN == "gemini" else CF_MODEL_PASS1,
+            record_id=",".join(expected[:5]),
+            prompt_preview=user[:400],
+            raw_response=out,
+            parsed_ok=(parsed is not None),
+            parse_error="" if parsed is not None else "invalid_or_missing_batch_json",
+            outcome="ok" if parsed is not None else "failed",
+        )
+    return parsed
 
 
 def stage1_batch_with_recovery(plan, audience, batch):
-    """
-    Screen a batch of posts in Pass 1.
-    If malformed, retries once, then splits recursively into smaller batches.
-    Never silently discards missing results.
-    Returns (decisions_dict, failed_bool).
-    """
-    if not batch:
-        return {}, False
+    """Run Pass 1 batch with automatic bisection on truncation/parse failure."""
+    decisions = _call_pass1_batch(plan, audience, batch)
+    if decisions is not None:
+        return decisions, False
 
-    parsed, err = _call_pass1_batch(plan, audience, batch)
-    if parsed is not None:
-        return parsed, False
-
-    if err == "malformed_batch":
-        parsed_retry, err_retry = _call_pass1_batch(plan, audience, batch)
-        if parsed_retry is not None:
-            return parsed_retry, False
-        err = err_retry
-
-    if err == "malformed_batch" and len(batch) > 1:
+    if len(batch) > 1:
         mid = len(batch) // 2
-        left_res, left_fail = stage1_batch_with_recovery(plan, audience, batch[:mid])
-        right_res, right_fail = stage1_batch_with_recovery(plan, audience, batch[mid:])
-        merged = {**left_res, **right_res}
-        return merged, (left_fail or right_fail)
+        d_left, f_left = stage1_batch_with_recovery(plan, audience, batch[:mid])
+        d_right, f_right = stage1_batch_with_recovery(plan, audience, batch[mid:])
+        merged = {}
+        merged.update(d_left)
+        merged.update(d_right)
+        return merged, (f_left or f_right)
 
-    return {}, True
+    pid = str(batch[0]["id"])
+    print(f"\n  [warning] Pass 1 failed for post {pid} even after single-item recovery.")
+    return {pid: False}, True
 
 
 def stage2(plan, audience, post):
-    user = f"""{profile_block(plan, audience)}
-
-POST in r/{post['subreddit']}
-TITLE: {post['title']}
-BODY: {post['body'][:1800] or '(no body)'}
-
-Judge this post fairly. Return JSON with keys:
-"intent": one of "asking_for_help", "complaining", "comparing_tools", "promoting", "discussion", "unrelated",
-"matches_specific_problem": true if the poster describes the core pain or need in SPECIFIC SITUATION (even if they don't hit every single detail),
-"is_buyer": true ONLY if the poster has an unsolved need/frustration and would plausibly try a new tool. False for users praising/happy with their current tool, subreddit meta posts ("why was my post removed"), people selling, advising, recruiting, or in NOT BUYERS,
-"sensitive": true if the post involves severe medical crisis, self-harm, abuse, or addiction,
-"evidence": an exact verbatim substring copied from the post (5-18 words) that shows their need or pain, or "" if none,
-"who": who the poster is, max 12 words,
-"reason": one sentence,
-"outreach_angle": one sentence on how to reply helpfully without sounding spammy,
-"score": 0-10. 9-10 = states the exact problem AND is actively looking for a tool/alternative. 7-8 = clearly has the problem or frustration with a competitor. 6 = strong indirect fit. 5 or less = weak/unrelated."""
-    out = llm_json("You judge whether a Reddit post shows a real potential buyer. JSON only.", user, num_predict=350, task="pass2")
-    if not out:
+    profile = plan.get("product_profile") or normalize_product_profile({"product": plan.get("product", "")})
+    comp_db = plan.get("competitors") or []
+    system, user = build_pass2_prompt(profile, comp_db, audience, post)
+    out = llm_json(system, user, num_predict=550, task="pass2")
+    if _CURRENT_AUDIT:
+        _CURRENT_AUDIT.log_model_usage(
+            stage="pass2",
+            provider=ACTIVE_BRAIN,
+            model=ACTIVE_GEMINI_MODEL if ACTIVE_BRAIN == "gemini" else CF_MODEL_PASS2,
+            record_id=str(post["id"]),
+            prompt_preview=user[:400],
+            raw_response=out,
+            parsed_ok=isinstance(out, dict),
+            parse_error="" if isinstance(out, dict) else "empty_or_malformed_json",
+            outcome="ok" if isinstance(out, dict) else "unavailable",
+        )
+    if not isinstance(out, dict):
         return None
-    try:
-        out["score"] = int(out.get("score", 0))
-    except (TypeError, ValueError):
-        out["score"] = 0
     return out
 
 
@@ -1788,18 +1934,22 @@ def _tokens(s):
 
 
 def evidence_ok(evidence, post):
-    """Verify the quoted evidence is a genuine >=5-word contiguous phrase in title OR body (never crossing boundary)."""
+    """
+    Verify quoted evidence comes from the candidate's OWN text (never parent post text for comments).
+    Accepts exact >=4-word contiguous match in title or body.
+    """
     raw_ev = (evidence or "").strip().strip('"').strip("'")
     if not raw_ev:
         return False
 
     norm_ev = _normalize_quote_text(raw_ev)
     ev_tokens = _tokens(raw_ev)
-    if len(ev_tokens) < 5:
+    if len(ev_tokens) < 4:
         return False
 
     ev_tokens_str = " ".join(ev_tokens)
-    for field in (post.get("title", ""), post.get("body", "")):
+    fields = (post.get("body", ""),) if post.get("source_type") == "comment" else (post.get("title", ""), post.get("body", ""))
+    for field in fields:
         if norm_ev and norm_ev in _normalize_quote_text(field):
             return True
         if ev_tokens_str and ev_tokens_str in " ".join(_tokens(field)):
@@ -1807,24 +1957,66 @@ def evidence_ok(evidence, post):
     return False
 
 
-def screen_candidates(plan, audience, candidates, max_posts, embed_model, label=""):
-    safe = [p for p in candidates if not SENSITIVE.search(p["title"] + " " + p["body"][:1500])]
-    n_sensitive = len(candidates) - len(safe)
+def screen_candidates(plan, audience, candidates, max_posts, embed_model, label="", pass1_limit=None):
+    """
+    Phase 4 & 7:
+    - Embeddings compute relevance signals across ALL candidates without a top-100 hard cutoff.
+    - All eligible, deduplicated posts & comments go through cheap Pass 1 qualification.
+    - Pass 2 extracts structured buying signals and deterministic P1/P2/P3 priority tiers.
+    """
+    safe = []
+    n_sensitive = 0
+    for p in candidates:
+        if SENSITIVE.search(p.get("title", "") + " " + p.get("body", "")[:1500]):
+            n_sensitive += 1
+            if _CURRENT_AUDIT:
+                _CURRENT_AUDIT.update_journey(
+                    p["id"], source_type=p.get("source_type", "post"),
+                    rejection_reason="sensitive_content_excluded",
+                )
+        else:
+            safe.append(p)
 
-    shortlist = rank_semantic(plan, safe, embed_model, max_posts)
-    if shortlist is None:
-        return [], n_sensitive, 0, 0, 0, True
+    # Run dual-partition embeddings as relevance signals across ALL eligible candidates (no top-100 gate!)
+    ranked_all = rank_semantic(plan, safe, embed_model, max_posts=len(safe))
+    if ranked_all is None:
+        # Preserve all eligible candidates for Pass 1 even if embedding providers failed
+        ranked_all = list(safe)
+    else:
+        for p in ranked_all:
+            if _CURRENT_AUDIT:
+                _CURRENT_AUDIT.update_journey(p["id"], source_type=p.get("source_type", "post"), stage_updates={"embedded": True})
+
+    # Optional explicit budget cap (never silent!)
+    eligible = ranked_all
+    if pass1_limit and pass1_limit > 0 and len(ranked_all) > pass1_limit:
+        eligible = ranked_all[:pass1_limit]
+        for excluded in ranked_all[pass1_limit:]:
+            if _CURRENT_AUDIT:
+                _CURRENT_AUDIT.update_journey(
+                    excluded["id"], source_type=excluded.get("source_type", "post"),
+                    rejection_reason="pass1_budget_cap",
+                )
+
+    if _CURRENT_AUDIT:
+        _CURRENT_AUDIT.append_jsonl_many("processing/candidate_records.jsonl", eligible)
+        _CURRENT_AUDIT.append_jsonl_many("qualification/pass1_input.jsonl", [
+            {"id": c["id"], "source_type": c.get("source_type", "post"), "sim": c.get("sim", 0.0), "title": c.get("title", "")}
+            for c in eligible
+        ])
 
     batches = [
-        shortlist[i:i + PASS1_BATCH_SIZE]
-        for i in range(0, len(shortlist), PASS1_BATCH_SIZE)
+        eligible[i:i + PASS1_BATCH_SIZE]
+        for i in range(0, len(eligible), PASS1_BATCH_SIZE)
     ]
     tag = f" ({label})" if label else ""
     p1_label = "gemini-3.5-flash-lite" if ACTIVE_BRAIN == "gemini" else CF_MODEL_PASS1
     print(
-        f"\nPass 1{tag}: screening {len(shortlist)} semantic matches in {len(batches)} batch(es) "
+        f"\nPass 1{tag}: screening ALL {len(eligible)} eligible candidates in {len(batches)} batch(es) "
         f"({PASS1_BATCH_SIZE}/batch, concurrency={PASS1_CONCURRENCY}, primary: {p1_label}) ..."
     )
+    if _CURRENT_AUDIT:
+        _CURRENT_AUDIT.log_event("pass1_started", {"eligible_count": len(eligible), "batches": len(batches)})
 
     decisions = {}
     screening_failed = False
@@ -1843,30 +2035,91 @@ def screen_candidates(plan, audience, candidates, max_posts, embed_model, label=
                     screening_failed = True
                 print(f"\r  batch {done_count}/{len(batches)}", end="", flush=True)
 
-    if screening_failed:
-        print("\n  [warning] Pass 1 encountered provider/budget errors on one or more batches.")
+    passed = []
+    for p in eligible:
+        ok = decisions.get(str(p["id"])) is True
+        if _CURRENT_AUDIT:
+            _CURRENT_AUDIT.update_journey(
+                p["id"], source_type=p.get("source_type", "post"),
+                stage_updates={"pass1_evaluated": True, "pass1_accepted": ok},
+                rejection_reason=None if ok else "pass1_no_buying_signal",
+            )
+            _CURRENT_AUDIT.append_jsonl("qualification/pass1_output.jsonl", {"id": p["id"], "accepted": ok})
+            _CURRENT_AUDIT.append_all_log("pass1_decision", {"id": p["id"], "accepted": ok})
+            if not ok:
+                _CURRENT_AUDIT.append_jsonl("qualification/pass1_rejections.jsonl", {"id": p["id"], "reason": "pass1_no_buying_signal"})
+        if ok:
+            passed.append(p)
 
-    passed = [p for p in shortlist if decisions.get(str(p["id"])) is True]
-    print(f"\n  {len(passed)} plausibly match your specific situation")
-
+    print(f"\n  {len(passed)}/{len(eligible)} showed potential buying signals")
     if _LIVE_LOGGER:
-        _LIVE_LOGGER.append(f"Pass 1{tag} complete: **{len(passed)}/{len(shortlist)}** passed to Pass 2")
+        _LIVE_LOGGER.append(f"Pass 1{tag} complete: **{len(passed)}/{len(eligible)}** passed to Pass 2")
+    if _CURRENT_AUDIT:
+        _CURRENT_AUDIT.log_event("pass1_completed", {"evaluated": len(eligible), "accepted": len(passed)})
+        _CURRENT_AUDIT.append_jsonl_many("qualification/pass2_input.jsonl", [
+            {"id": c["id"], "source_type": c.get("source_type", "post"), "title": c.get("title", "")}
+            for c in passed
+        ])
 
     p2_label = ACTIVE_GEMINI_MODEL if ACTIVE_BRAIN == "gemini" else CF_MODEL_PASS2
-    print(f"Pass 2{tag}: strict individual check of {len(passed)} posts (primary: {p2_label}) ...")
-    leads, n_unverified = [], 0
-    unavailable = []
+    print(f"Pass 2{tag}: structured buying-signal extraction on {len(passed)} candidates (primary: {p2_label}) ...")
+    if _CURRENT_AUDIT:
+        _CURRENT_AUDIT.log_event("pass2_started", {"count": len(passed)})
 
-    def _process_pass2_result(post_obj, verdict):
+    leads, n_unverified, unavailable = [], 0, []
+    comp_db = plan.get("competitors") or []
+
+    def _evaluate_verdict(post_obj, verdict):
         nonlocal n_unverified
-        if verdict.get("intent") not in GOOD_INTENTS or verdict["score"] < MIN_SCORE:
+        if truthy(verdict.get("sensitive")):
+            if _CURRENT_AUDIT:
+                _CURRENT_AUDIT.update_journey(post_obj["id"], source_type=post_obj.get("source_type", "post"), stage_updates={"pass2_evaluated": True, "pass2_accepted": False}, rejection_reason="sensitive_in_pass2")
+                _CURRENT_AUDIT.append_jsonl("qualification/pass2_rejections.jsonl", {"id": post_obj["id"], "reason": "sensitive_in_pass2"})
             return
-        if not (truthy(verdict.get("matches_specific_problem")) and truthy(verdict.get("is_buyer"))) or truthy(verdict.get("sensitive")):
+
+        # Enforce author-level attribution & self-brand exclusion before tiering
+        verdict = enforce_author_signal_grounding(
+            post_obj, verdict, comp_db,
+            own_product_name=plan.get("product", ""),
+        )
+        # Deterministic competitor fallback detection strictly on author's own text
+        if not verdict.get("competitor_name"):
+            author_own_text = post_obj.get("body", "") if post_obj.get("source_type") == "comment" else f"{post_obj.get('title', '')} {post_obj.get('body', '')}"
+            found_comps = detect_competitors_in_text(author_own_text, comp_db)
+            if found_comps:
+                verdict["competitor_name"] = found_comps[0]["name"]
+                verdict["competitor_usage"] = True
+
+        tier, signals_detected, rule_reason = assign_priority_tier(verdict)
+        if _CURRENT_AUDIT:
+            _CURRENT_AUDIT.append_jsonl("ranking/extracted_signals.jsonl", {"id": post_obj["id"], "signals": verdict})
+            _CURRENT_AUDIT.append_all_log("pass2_extracted_signals", {"id": post_obj["id"], "signals": verdict})
+            _CURRENT_AUDIT.append_jsonl("ranking/priority_assignments.jsonl", {"id": post_obj["id"], "priority_tier": tier, "signals_detected": signals_detected, "rule_reason": rule_reason})
+
+        if tier == "Rejected":
+            rej = verdict.get("rejection_reason") or rule_reason
+            if _CURRENT_AUDIT:
+                _CURRENT_AUDIT.update_journey(post_obj["id"], source_type=post_obj.get("source_type", "post"), stage_updates={"pass2_evaluated": True, "pass2_accepted": False}, rejection_reason=rej)
+                _CURRENT_AUDIT.append_jsonl("qualification/pass2_rejections.jsonl", {"id": post_obj["id"], "reason": rej})
             return
-        if not evidence_ok(verdict.get("evidence"), post_obj):
+
+        ev_valid = evidence_ok(verdict.get("evidence"), post_obj)
+        if not ev_valid:
             n_unverified += 1
+            if _CURRENT_AUDIT:
+                _CURRENT_AUDIT.update_journey(post_obj["id"], source_type=post_obj.get("source_type", "post"), stage_updates={"pass2_evaluated": True, "pass2_accepted": False}, rejection_reason="unverified_quote")
+                _CURRENT_AUDIT.append_jsonl("qualification/pass2_rejections.jsonl", {"id": post_obj["id"], "reason": "unverified_quote", "evidence": verdict.get("evidence", "")})
             return
-        leads.append({**post_obj, **verdict})
+
+        freshness = compute_freshness(post_obj.get("created", 0))
+        lead_rec = build_final_lead_record(
+            post_obj, verdict, tier, signals_detected, freshness, validation_status="verified_verbatim"
+        )
+        leads.append(lead_rec)
+        if _CURRENT_AUDIT:
+            _CURRENT_AUDIT.update_journey(post_obj["id"], source_type=post_obj.get("source_type", "post"), stage_updates={"pass2_evaluated": True, "pass2_accepted": True, "final_lead": True}, priority_tier=tier)
+            _CURRENT_AUDIT.append_jsonl("qualification/pass2_output.jsonl", lead_rec)
+            _CURRENT_AUDIT.append_jsonl("ranking/freshness_rankings.jsonl", {"id": post_obj["id"], **freshness, "priority_tier": tier})
 
     for i, p in enumerate(passed, 1):
         print(f"\r  {i}/{len(passed)}", end="", flush=True)
@@ -1882,12 +2135,12 @@ def screen_candidates(plan, audience, candidates, max_posts, embed_model, label=
                 break
             unavailable.append(p)
             continue
-        _process_pass2_result(p, v)
+        _evaluate_verdict(p, v)
 
     if unavailable and not _CF_BUDGET.circuit_open:
-        print(f"\n  [retry] Waiting {PASS2_RETRY_WAIT_SEC:.0f}s before retrying {len(unavailable)} Pass 2 provider_unavailable posts...")
+        print(f"\n  [retry] Waiting {PASS2_RETRY_WAIT_SEC:.0f}s before retrying {len(unavailable)} Pass 2 provider_unavailable candidates...")
         if _LIVE_LOGGER:
-            _LIVE_LOGGER.append(f"Pass 2{tag}: waiting **{PASS2_RETRY_WAIT_SEC:.0f}s** to retry **{len(unavailable)}** `provider_unavailable` posts")
+            _LIVE_LOGGER.append(f"Pass 2{tag}: waiting **{PASS2_RETRY_WAIT_SEC:.0f}s** to retry **{len(unavailable)}** `provider_unavailable` candidates")
         time.sleep(PASS2_RETRY_WAIT_SEC)
         still_unavailable = 0
         for j, p in enumerate(unavailable, 1):
@@ -1900,15 +2153,21 @@ def screen_candidates(plan, audience, candidates, max_posts, embed_model, label=
             v = stage2(plan, audience, p)
             if v is None:
                 still_unavailable += 1
+                if _CURRENT_AUDIT:
+                    _CURRENT_AUDIT.update_journey(p["id"], source_type=p.get("source_type", "post"), stage_updates={"pass2_evaluated": True, "pass2_accepted": False}, rejection_reason="pass2_provider_unavailable")
                 continue
-            _process_pass2_result(p, v)
+            _evaluate_verdict(p, v)
         recovered = len(unavailable) - still_unavailable
-        print(f"  [retry] Recovered {recovered}/{len(unavailable)} Pass 2 posts.")
+        print(f"  [retry] Recovered {recovered}/{len(unavailable)} Pass 2 candidates.")
         if _LIVE_LOGGER:
             _LIVE_LOGGER.append(f"Pass 2{tag} retry complete: recovered **{recovered}/{len(unavailable)}**")
 
+    leads = rank_qualified_leads(leads)
+    if _CURRENT_AUDIT:
+        _CURRENT_AUDIT.append_jsonl_many("ranking/final_rankings.jsonl", leads)
+        _CURRENT_AUDIT.log_event("pass2_completed", {"evaluated": len(passed), "qualified": len(leads), "unverified": n_unverified})
     print()
-    return leads, n_sensitive, len(shortlist), len(passed), n_unverified, screening_failed
+    return leads, n_sensitive, len(eligible), len(passed), n_unverified, screening_failed
 
 
 # ---------------------------------------------------------- markdown I/O ---
@@ -1927,17 +2186,17 @@ def lead_tier(score):
 
 
 def overall_demand_tier(leads, seen_count=0):
-    """Honest end-of-run assessment: high, medium, low, or none."""
-    n = len(leads)
+    """Honest end-of-run assessment based strictly on P1/P2 buyers (never low-priority/adjacent noise)."""
+    qualified = [l for l in (leads or []) if l.get("priority_tier") in ("P1", "P2") or l.get("score", 0) >= 7]
+    n = len(qualified)
     if n == 0:
-        return "none", "0 confirmed buyers found in the scanned subreddits."
-    high_cnt = sum(1 for l in leads if l["score"] >= 9)
-    strong_cnt = sum(1 for l in leads if l["score"] >= 8)
-    if n >= 8 or (n >= 5 and strong_cnt >= 3):
-        return "high", f"{n} confirmed buyers ({strong_cnt} scoring 8+/10) — strong active Reddit demand."
-    if n >= 3 or (n >= 2 and high_cnt >= 1) or strong_cnt >= 2:
-        return "medium", f"{n} confirmed buyers ({strong_cnt} scoring 8+/10) — real but moderate Reddit demand."
-    return "low", f"Only {n} confirmed buyer(s) across {seen_count} scanned posts — sparse Reddit demand for this angle."
+        return "none", "0 high/medium-priority (P1/P2) buyers found in the scanned subreddits."
+    p1_cnt = sum(1 for l in qualified if l.get("priority_tier") == "P1" or l.get("score", 0) >= 9)
+    if p1_cnt >= 3 or n >= 8:
+        return "high", f"{n} P1/P2 buyers ({p1_cnt} P1 strong buyers) — strong active Reddit demand."
+    if p1_cnt >= 1 or n >= 3:
+        return "medium", f"{n} P1/P2 buyers ({p1_cnt} P1 strong buyers) — real but moderate Reddit demand."
+    return "low", f"Only {n} P1/P2 buyer(s) across {seen_count} scanned posts — sparse Reddit demand for this angle."
 
 
 def _format_lead_md(lead, rank=None):
@@ -2103,7 +2362,19 @@ def run(text, max_posts, extra_subs, embed_model, page_file=None, interactive=Tr
     plan = confirm_plan(page_text, audience, plan, interactive)
     _LIVE_LOGGER.append(f"Search plan ready: **{len(plan.get('subreddits', []))}** subreddits, **{len(plan.get('search_queries', []))}** queries")
 
-    arc = Archive()
+    global _CURRENT_AUDIT
+    run_out_dir = Path(data_dir) / sname
+    _CURRENT_AUDIT = RunAuditTrail(Path(data_dir), sname, url=url, audience=audience, all_log_mirror=run_out_dir / "all.log", exact_run_dir=run_out_dir)
+    _CURRENT_AUDIT.write_json("planning/product_profile.json", plan.get("product_profile", {}))
+    _CURRENT_AUDIT.write_json("planning/competitor_database.json", plan.get("competitors", []))
+    _CURRENT_AUDIT.write_json("planning/search_plan.json", {k: v for k, v in plan.items() if not k.startswith("_")})
+    _CURRENT_AUDIT.write_json("planning/generated_queries.json", {
+        "search_queries": plan.get("search_queries", []),
+        "subreddit_queries": plan.get("subreddit_queries", []),
+        "query_breakdown": plan.get("query_breakdown", {}),
+    })
+    _CURRENT_AUDIT.log_event("plan_generated", {"subreddits": len(plan.get("subreddits", [])), "search_queries": len(plan.get("search_queries", []))})
+    arc = ObservableArcticClient(audit=_CURRENT_AUDIT, lookback_days=DAYS, min_members=MIN_MEMBERS)
     candidates = collect(arc, plan, own_host, subs, pages=pages)
     searched = list(plan.get("_searched", []))
     total_seen = plan.get("_seen", 0)
@@ -2152,7 +2423,7 @@ def run(text, max_posts, extra_subs, embed_model, page_file=None, interactive=Tr
     elif screening_failed:
         print("\n  [agent] Skipping automatic pivot because screening failed or hit quota limits.")
 
-    leads.sort(key=lambda l: (-l["score"], -l.get("sim", 0.0), -l["created"]))
+    leads = rank_qualified_leads(leads)
     print("\n" + "=" * 64)
     print(f"Scanned {total_seen} recent posts in {len(searched)} subreddits ({', '.join('r/' + s for s in searched)})")
     print(f"  -> {total_candidates} valid posts  ({n_sensitive} skipped as sensitive)")
@@ -2210,11 +2481,62 @@ def run(text, max_posts, extra_subs, embed_model, page_file=None, interactive=Tr
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(
             f,
-            fieldnames=["lead_tier", "overall_tier", "score", "sim", "date", "subreddit", "author", "intent", "title", "evidence", "who", "reason", "outreach_angle", "url"],
+            fieldnames=[
+                "rank", "priority_tier", "lead_tier", "overall_tier", "score", "sim",
+                "date", "age_days", "freshness_category", "source_type", "subreddit", "author",
+                "intent", "title", "body", "competitor_usage", "competitor_name", "frustration_severity",
+                "switching_intent", "explicit_product_demand", "active_tool_evaluation",
+                "matched_feature", "buying_signals_detected", "evidence_quality",
+                "evidence", "who", "reason", "qualification_note", "outreach_angle", "url", "parent_post_url",
+            ],
             extrasaction="ignore",
         )
         w.writeheader()
         w.writerows(csv_rows)
+    if _CURRENT_AUDIT:
+        rstats = plan.get("_retrieval_stats", {})
+        tier_counts = {
+            "P1": sum(1 for l in leads if l.get("priority_tier") == "P1"),
+            "P2": sum(1 for l in leads if l.get("priority_tier") == "P2"),
+            "P3": sum(1 for l in leads if l.get("priority_tier") == "P3"),
+        }
+        _CURRENT_AUDIT.write_csv("exports/all_fetched_posts.csv", [c for c in candidates if c.get("source_type") == "post"])
+        _CURRENT_AUDIT.write_csv("exports/all_fetched_comments.csv", [c for c in candidates if c.get("source_type") == "comment"])
+        _CURRENT_AUDIT.write_csv("exports/all_candidates.csv", candidates)
+        _CURRENT_AUDIT.write_csv("exports/all_evaluations.csv", list(_CURRENT_AUDIT.journeys.values()))
+        _CURRENT_AUDIT.write_csv(
+            "exports/rejected_records.csv",
+            [j for j in _CURRENT_AUDIT.journeys.values() if not j["stages"].get("final_lead")],
+        )
+        _CURRENT_AUDIT.write_csv("exports/final_leads.csv", leads)
+        _CURRENT_AUDIT.write_json("exports/final_leads.json", leads)
+        summary_p = _CURRENT_AUDIT.finalize(
+            status="completed",
+            product_name=plan.get("product", sname),
+            search_queries=plan.get("search_queries", []),
+            subreddits=searched,
+            provider_counts=rstats.get("provider_counts", {}),
+            funnel={
+                "posts_fetched": rstats.get("posts_fetched", total_seen),
+                "comments_fetched": rstats.get("comments_fetched", 0),
+                "unique_records": total_candidates,
+                "duplicates": rstats.get("duplicates", 0),
+                "filtered_out": rstats.get("filtered_out", 0) + n_sensitive,
+                "eligible_candidates": n_shortlisted,
+                "pass1_evaluated": n_shortlisted,
+                "pass1_accepted": n_passed,
+                "pass1_rejected": max(0, n_shortlisted - n_passed),
+                "pass2_evaluated": n_passed,
+                "pass2_accepted": len(leads),
+                "pass2_rejected": max(0, n_passed - len(leads)),
+            },
+            embedding_counts={"total_eligible": n_shortlisted},
+            tier_counts=tier_counts,
+            errors=sorted(arc.errors),
+            telemetry_summary=t_sum,
+        )
+        print(f"Audit trail & exports saved to {_CURRENT_AUDIT.run_dir} ({summary_p.name})")
+
     _print_telemetry_summary(t_sum)
     print(f"Saved {csv_path}, {results_path}, and {log_path}")
     print("\nThe count only covers the subreddits above, so it's a lower bound. "

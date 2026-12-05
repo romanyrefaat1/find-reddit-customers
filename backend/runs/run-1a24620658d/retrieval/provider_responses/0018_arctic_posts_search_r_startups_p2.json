@@ -1,0 +1,68 @@
+{
+  "params": {
+    "subreddit": "startups",
+    "after": 1793880940,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url",
+    "before": 1796213215
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "Nunoel",
+      "created_utc": 1796207484,
+      "id": "1yava08",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "Hey everyone!\n\n\n\nI run a web development agency, and we’re currently struggling quite a bit to land our first clients.\n\n\n\nWe only started the agency recently, so we’re still at the very beginning of our journey. So far, we haven’t managed to land a client outside of our personal circle of friends and family, and we’re finding it harder than expected to get our first real customers.\n\n\n\nI’d really appreciate some advice because I feel like we’re doing something wrong, but I can’t quite figure out what.\n\n\n\nOur main target is local businesses that either don’t have a website at all or have a very outdated one. Before reaching out to each potential client, I actually take the time to create a custom PDF mockup showing what their new website could look like.\n\n\n\nMy current approach is to cold call the business and ask to speak to the owner or whoever is in charge. I then introduce myself, mention my agency, explain that we build custom websites, and tell them we’ve put together a visual mockup of what their website could look like, specifically for their business.\n\n\n\nAt this point, some business owners tell me they don’t need a website because they’re happy with just having social media. However, most of them seem interested and agree to let me send them the mockup.\n\n\n\nAfter the call, I follow up with a WhatsApp message summarizing our conversation. I also include a little more information about our services, links to our Instagram and website (where they can check out our portfolio and pricing), and attach the PDF mockup I created for them.\n\n\n\nThe problem is that this approach doesn’t seem to be working at all. Most people say they’ll take a look and get back to me, but I rarely hear from them again.\n\n\n\nI’m starting to wonder whether my sales approach is wrong, whether I’m giving away too much upfront, or whether there’s something fundamentally flawed in the way I’m presenting my offer.\n\n\n\nFor those of you who run web design agencies or have experience with cold outreach, how would you approach these businesses? Would you change anything about the initial phone call? Do you think creating a custom mockup before even speaking to a potential client is a good strategy? And how would you follow up after sending the mockup?\n\n\n\nI’m genuinely trying to figure out how to make this work. Sometimes it’s honestly quite discouraging, and I even find myself wondering whether we’re cut out for this.\n\n\n\nAny advice, criticism or personal experiences would be massively appreciated.\n\n\n\nThanks in advance!",
+      "subreddit": "startups",
+      "title": "I’m struggling to get my first clients for my web design agency. What am I doing wrong? i will not promote",
+      "url": "https://www.reddit.com/r/startups/comments/1yava08/im_struggling_to_get_my_first_clients_for_my_web/"
+    },
+    {
+      "author": "Nunoel",
+      "created_utc": 1796207324,
+      "id": "1yav8dq",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "Hey everyone!\n\n\n\nI run a web development agency, and we’re currently struggling quite a bit to land our first clients.\n\n\n\nWe only started the agency recently, so we’re still at the very beginning of our journey. So far, we haven’t managed to land a client outside of our personal circle of friends and family, and we’re finding it harder than expected to get our first real customers.\n\n\n\nI’d really appreciate some advice because I feel like we’re doing something wrong, but I can’t quite figure out what.\n\n\n\nOur main target is local businesses that either don’t have a website at all or have a very outdated one. Before reaching out to each potential client, I actually take the time to create a custom PDF mockup showing what their new website could look like.\n\n\n\nMy current approach is to cold call the business and ask to speak to the owner or whoever is in charge. I then introduce myself, mention my agency, explain that we build custom websites, and tell them we’ve put together a visual mockup of what their website could look like, specifically for their business.\n\n\n\nAt this point, some business owners tell me they don’t need a website because they’re happy with just having social media. However, most of them seem interested and agree to let me send them the mockup.\n\n\n\nAfter the call, I follow up with a WhatsApp message summarizing our conversation. I also include a little more information about our services, links to our Instagram and website (where they can check out our portfolio and pricing), and attach the PDF mockup I created for them.\n\n\n\nThe problem is that this approach doesn’t seem to be working at all. Most people say they’ll take a look and get back to me, but I rarely hear from them again.\n\n\n\nI’m starting to wonder whether my sales approach is wrong, whether I’m giving away too much upfront, or whether there’s something fundamentally flawed in the way I’m presenting my offer.\n\n\n\nFor those of you who run web design agencies or have experience with cold outreach, how would you approach these businesses? Would you change anything about the initial phone call? Do you think creating a custom mockup before even speaking to a potential client is a good strategy? And how would you follow up after sending the mockup?\n\n\n\nI’m genuinely trying to figure out how to make this work. Sometimes it’s honestly quite discouraging, and I even find myself wondering whether we’re cut out for this.\n\n\n\nAny advice, criticism or personal experiences would be massively appreciated.\n\n\n\nThanks in advance!",
+      "subreddit": "startups",
+      "title": "I’m struggling to get my first clients for my web design agency. What am I doing wrong? i will not promote",
+      "url": "https://www.reddit.com/r/startups/comments/1yav8dq/im_struggling_to_get_my_first_clients_for_my_web/"
+    },
+    {
+      "author": "Britlantine",
+      "created_utc": 1796205891,
+      "id": "1yauuby",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "Hi, I'm looking at building another startup (long story on the others) and one thing I'm looking at is the problem of getting the right participants to validate MVPs, designs, products etc. \n\nI'm doing a Discovery around this (chatting to a lot of people as well as running a survey, but rules mean I can't post). \n\nHowever I am interested in general experiences and hope this doesn't fall foul of rule 4 around feedback, such as:\n\n- have you tried synthetic users? Are they any good?\n- what stages have you tried getting feedback - before MVP, after you've built something, do you keep on testing with users?\n- do you have your own list or do you look for a recruiter? What are the biggest pain points?\n\nFor me this has come about because we (my day job) were let down by an agency who also had terrible comms. Even then they didn't really supply the users we want, nor could we get users with different digital confidence or accessibility needs. We had been using Askable until they jacked up the price. Even then we weren't too impressed with their screener forms. And having been a respondent on those too they were quite a pain with a lot of repetition.\n\nI think there is a niche for a startup helping startups get participants, first in Australia but then looking elsewhere. Particularly as my background is in user research and I know the problems of getting people who can say more than 'yeah it's good/no I hate it'. Very few agencies are researcher led, or seem to have researchers in mind.\n\nBased on my past startup experience, while books such as Lean Startup, courses, 'thought leaders' tell us to test early and test often with 'real people', I find it is often a massive barrier for people who are trying to launch a business.",
+      "subreddit": "startups",
+      "title": "What is your experience of trying to get participants for MVP research? (I will not promote)",
+      "url": "https://www.reddit.com/r/startups/comments/1yauuby/what_is_your_experience_of_trying_to_get/"
+    },
+    {
+      "author": "SadDelay4729",
+      "created_utc": 1796204794,
+      "id": "1yaujrp",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "startups",
+      "title": "I spent 6 months building a product. Here’s what I got wrong (I will not promote)",
+      "url": "https://www.reddit.com/r/startups/comments/1yaujrp/i_spent_6_months_building_a_product_heres_what_i/"
+    },
+    {
+      "author": "SadDelay4729",
+      "created_utc": 1796203962,
+      "id": "1yaubyn",
+      "num_comments": 2,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "startups",
+      "title": "I spent 6 months building a furniture assembly tool. Here’s what I got wrong （I will not promote)",
+      "url": "https://www.reddit.com/r/startups/comments/1yaubyn/i_spent_6_months_building_a_furniture_assembly/"
+    }
+  ]
+}

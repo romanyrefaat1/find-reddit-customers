@@ -1,0 +1,63 @@
+{
+  "product_name": "",
+  "product_description": "An all-in-one GTM platform that unifies LinkedIn automation and cold email into a single, signal-driven workflow for teams.",
+  "core_capabilities": [
+    {
+      "name": "Multi-channel Sequencing",
+      "description": "Orchestrates LinkedIn connection requests, messages, and email follow-ups in one unified sequence.",
+      "problems_solved": [
+        "Fragmented outreach",
+        "Manual channel switching"
+      ],
+      "buyer_phrases": [
+        "how to combine linkedin and email outreach",
+        "best multi-channel sales automation"
+      ]
+    },
+    {
+      "name": "Global Inbox",
+      "description": "Centralized dashboard to manage all prospect conversations across LinkedIn and email.",
+      "problems_solved": [
+        "Lost warm leads",
+        "Communication silos"
+      ],
+      "buyer_phrases": [
+        "unified inbox for sales outreach",
+        "manage linkedin and email replies in one place"
+      ]
+    }
+  ],
+  "features": [
+    "LinkedIn automation",
+    "Cold email integration",
+    "Shared workspace",
+    "Signal-based lead generation",
+    "AI-driven personalization",
+    "CRM integrations"
+  ],
+  "problems_by_feature": {},
+  "relevant_workflows": [
+    "Automated prospecting",
+    "Multi-channel follow-up sequences",
+    "Team-based lead management",
+    "Signal-based outreach"
+  ],
+  "ideal_customer_profiles": [
+    "B2B Sales Teams",
+    "Lead Generation Agencies",
+    "Startup Founders",
+    "Recruitment Agencies"
+  ],
+  "potential_buyer_roles": [
+    "Head of Sales",
+    "Sales Operations Manager",
+    "Founder/CEO",
+    "SDR Manager"
+  ],
+  "not_buyers": [
+    "B2C e-commerce store owners",
+    "Small business owners with no outbound sales strategy",
+    "Individuals looking for personal social media growth tools",
+    "Companies relying exclusively on inbound marketing"
+  ]
+}

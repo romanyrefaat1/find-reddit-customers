@@ -1,0 +1,67 @@
+{
+  "params": {
+    "subreddit": "salesdevelopment",
+    "after": 1793880936,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url"
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "Stunning-Extension80",
+      "created_utc": 1796469803,
+      "id": "1ydfkuf",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "To all the sales development agency founders, I wanted to ask something.\n\nI'm researching how sales development agencies approach outbound and client acquisition, and wanted to understand whether there's a genuine need for something like this.\n\nDo you find it challenging to identify real-time buying or hiring signals from companies that might need your services, and turn those signals into relevant, personalized outreach?\n\nI'm exploring the idea of building customized systems for agencies that combine real-time signal/intent detection with personalized, signal-based outbound automation, tailored to their specific business and ICP.\n\nIf you needed something like this, would you consider outsourcing the development of a customized system to an external service provider, rather than buying existing tools and integrating them, or building and maintaining it in-house?\n\nWould be interested in hearing how sales development agencies currently approach this.",
+      "subreddit": "salesdevelopment",
+      "title": "Question for sales development agency founders",
+      "url": "https://www.reddit.com/r/salesdevelopment/comments/1ydfkuf/question_for_sales_development_agency_founders/"
+    },
+    {
+      "author": "Stunning-Extension80",
+      "created_utc": 1796467480,
+      "id": "1ydeyq0",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "To all the sales development agency founders, I wanted to ask something.\n\nI'm researching how sales development agencies approach outbound and client acquisition, and wanted to understand whether there's a genuine need for something like this.\n\nDo you find it challenging to identify real-time buying or hiring signals from companies that might need your services, and turn those signals into relevant, personalized outreach?\n\nI'm exploring the idea of building customized systems for agencies that combine real-time signal/intent detection with personalized, signal-based outbound automation, tailored to their specific business and ICP.\n\nIf you needed something like this, would you consider outsourcing the development of a customized system to an external service provider, rather than buying existing tools and integrating them, or building and maintaining it in-house?\n\nWould be interested in hearing how sales development agencies currently approach this.",
+      "subreddit": "salesdevelopment",
+      "title": "Question for sales development agency founders",
+      "url": "https://www.reddit.com/r/salesdevelopment/comments/1ydeyq0/question_for_sales_development_agency_founders/"
+    },
+    {
+      "author": "Defiant-Item2832",
+      "created_utc": 1796463093,
+      "id": "1yddu1r",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "I got ghosted due to no agreement work with people doing appointment setting or closing. I heard that there is not agreement thing in this space. Is that true? if not, how should that be structured? I am from foreign country. I will sell for UK, US, or Canada.",
+      "subreddit": "salesdevelopment",
+      "title": "Agreement with prospect in appointment setting.",
+      "url": "https://www.reddit.com/r/salesdevelopment/comments/1yddu1r/agreement_with_prospect_in_appointment_setting/"
+    },
+    {
+      "author": "ramjan_sk",
+      "created_utc": 1796446862,
+      "id": "1yd98p7",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "salesdevelopment",
+      "title": "For Cloud & AI Credits",
+      "url": "https://i.redd.it/jbohw0snao5i1.png"
+    },
+    {
+      "author": "calamaresgames",
+      "created_utc": 1796421936,
+      "id": "1yd0t60",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "Hey everyone! Looking for some advice from people in B2B sales.\n\nI'm currently handling two product lines in the printing industry:\n\n* **Printing services:** Following up with inbound inquiries and prospecting businesses with recurring printing needs.\n* **Marketing services:** Reaching out to print shops to offer marketing, lead generation, and automation services.\n\nIt's been three weeks, and I've only booked 3 appointments, all rescheduled from previous no-shows. No entirely new bookings yet.\n\nMy biggest challenge is getting people to answer calls, even when they've submitted an inquiry or requested information.\n\nI've been experimenting with calling windows, scripts, follow-ups, and outbound prospecting, but I'm starting to feel discouraged.\n\nMy boss has been supportive and given me room to experiment, so I really want to make this work.\n\nFor experienced SDRs/BDRs:\n\n* How long did it take you to start consistently booking appointments?\n* How do you improve contact rates with unresponsive inbound leads?\n* What outbound strategies have worked for you?\n* How do you stay motivated when the numbers aren't there yet?\n\nOpen to any advice, experiences, or tough love. Thanks!",
+      "subreddit": "salesdevelopment",
+      "title": "3 weeks into a B2B appointment-setting role and struggling with results. Looking for advice.",
+      "url": "https://www.reddit.com/r/salesdevelopment/comments/1yd0t60/3_weeks_into_a_b2b_appointmentsetting_role_and/"
+    }
+  ]
+}

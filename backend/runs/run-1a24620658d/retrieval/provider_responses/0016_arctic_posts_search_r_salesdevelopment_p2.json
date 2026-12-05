@@ -1,0 +1,68 @@
+{
+  "params": {
+    "subreddit": "salesdevelopment",
+    "after": 1793880936,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url",
+    "before": 1795542217
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "JebbRuff",
+      "created_utc": 1795537111,
+      "id": "1y4hf4x",
+      "num_comments": 1,
+      "score": 0,
+      "selftext": "Early in my biotech sales career, it took me 10 months to earn access to one academic medical center. I kept showing up with something useful, but the bigger lesson was learning who needed to be part of the conversation and what mattered to each of them. A physician’s interest didn’t mean the rest of the account was ready to move.\n\nIf you’re interviewing for a hospital role and most of your experience is in physician offices, I’d bring one story about an account you couldn’t move on your own. Explain who else you had to bring in, what you did when the first approach didn’t work, and what changed. That tells a hiring manager more about how you’d handle a hospital territory than your quota number alone.\n\nFor reps who made that move, what did you have to change first to earn access in a hospital account?",
+      "subreddit": "salesdevelopment",
+      "title": "What changes when you go from calling on physician offices to selling into hospitals?",
+      "url": "https://www.reddit.com/r/salesdevelopment/comments/1y4hf4x/what_changes_when_you_go_from_calling_on/"
+    },
+    {
+      "author": "NewspaperTough5842",
+      "created_utc": 1795536907,
+      "id": "1y4hbxm",
+      "num_comments": 5,
+      "score": 2,
+      "selftext": "I’ve recently started at an org selling essentially HR consulting (strategy, tools,research etc).\n\nIn my past, I’ve only sold to SMBs and now for life the life of me I cannot get in contact with anyone. Every call seems to go to voicemail, iPhone screen, or the company’s general inbox.\n\nFor reference, I’d say the average company size for the the service is anywhere between 500-10000 employees. We are mostly trying to get in contact with CHROs, HR directors etc.\n\nCan anyone in a similar role/selling to a similar company size please let me know how you’re doing it, or best practices for cadences?",
+      "subreddit": "salesdevelopment",
+      "title": "Need help with large org reach out",
+      "url": "https://www.reddit.com/r/salesdevelopment/comments/1y4hbxm/need_help_with_large_org_reach_out/"
+    },
+    {
+      "author": "Powerful_Art2405",
+      "created_utc": 1795530800,
+      "id": "1y4ers4",
+      "num_comments": 5,
+      "score": 1,
+      "selftext": "What do you send after a demo that went well?\n\nWhat's in yours? A recap, a next-step date, a mutual plan, something else? What gets a reply for you? ",
+      "subreddit": "salesdevelopment",
+      "title": "Follow-up after a good demo",
+      "url": "https://www.reddit.com/r/salesdevelopment/comments/1y4ers4/followup_after_a_good_demo/"
+    },
+    {
+      "author": "Money_Time3930",
+      "created_utc": 1795529494,
+      "id": "1y4e9cs",
+      "num_comments": 14,
+      "score": 8,
+      "selftext": "I'm 20 biggest introvert, I'm in the process of building marketing agency and i do sms outreach, i've booked 5 meetings and i didn't show up no one of them because i'm so anxious feels like i have a panic attack. I did marketing before for another niche and i did actually call and close some. I know logically it's nothing to be scared of but feels like i just can't do it, and if i keep no showing on my own meetings it'll just get harded. What can actually help and ease the calls",
+      "subreddit": "salesdevelopment",
+      "title": "Really anxious about calls",
+      "url": "https://www.reddit.com/r/salesdevelopment/comments/1y4e9cs/really_anxious_about_calls/"
+    },
+    {
+      "author": "Puzzleheaded_Wind433",
+      "created_utc": 1795519105,
+      "id": "1y4arwq",
+      "num_comments": 10,
+      "score": 3,
+      "selftext": "24, working in the UK for a telecoms + IT company, I have a background in IT and Cyber Security (a couple of certs under my belt and a university degree) \n\nI’ve been a BDR for 1.5 years and I’m sick of the company I work for, I’ve just got an offer for a more IT/Cyber focused company, better base and hybrid options, also the leads sound a lot more warm, most of them being marketing qualified leads, the team seem nice and the office is lovely - so a massive step up for me.\n\nHOWEVER - ideally I want to lean more towards account management, I’m due to be promoted in the company I currently work for, but my profession has been a bit hazy (hiring externally, not really having a plan for me) \n\nJust wondering how I should proceed, shall I speak with my current job management and discuss options even if I don’t really like working here? Shall I take the offer and see how I get on in 6 months? Shall I keep searching? Stuck for options. ",
+      "subreddit": "salesdevelopment",
+      "title": "Stick out BDR or look for Account Management?",
+      "url": "https://www.reddit.com/r/salesdevelopment/comments/1y4arwq/stick_out_bdr_or_look_for_account_management/"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "params": {
+    "subreddit": "salesforce",
+    "after": 1793883144,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url"
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "Mayor_of_Guantanamo",
+      "created_utc": 1796430414,
+      "id": "1yd3yvt",
+      "num_comments": 20,
+      "score": 0,
+      "selftext": "I recently started panicking about the future of my \\[remote\\] Salesforce consulting career, given my recent work with Claude CLI.  I'm strongly considering a pivot to blue collar work after a decade in this industry.  In fact, I'm thinking of buying a tow truck and partnering up with my mechanic friend for a completely new career, using some of the capital I've saved up.  It seems to me that this line of work would be resilient in the coming storm.\n\n  \nIs it too soon to give up on this comfy white collar lifestyle, or is going blue collar ahead of time the wisest move?  Curious to hear your thoughts.",
+      "subreddit": "salesforce",
+      "title": "Anyone else switching collar colors in 2027?",
+      "url": "https://www.reddit.com/r/salesforce/comments/1yd3yvt/anyone_else_switching_collar_colors_in_2027/"
+    },
+    {
+      "author": "Open-Rooster1474",
+      "created_utc": 1796428030,
+      "id": "1yd326j",
+      "num_comments": 20,
+      "score": 1,
+      "selftext": "I'm fearful this will play out too often...  \n  \n**Business Owner:** “Huge win getting our contract system back up. How’d you pull it off?”\n\n**Admin Johnny:** “Pulled some FREE code off GitHub and spent the weekend vibe-coding it. Only cost us a few Claude credits.”\n\n**Business Owner:** “Love the hustle, Johnny!”\n\n*3 days later...*\n\n**Salesman Joe:** “Uh, we have a problem. My prospect just received another client’s contract—and they’re now furious about their pricing.”\n\n**Admin Johnny:** “Relax, I just vibe-coded a patch. Should be fine now. No harm done, right?”\n\n*2 days later...*\n\n**Salesman Joe:** “My client is trying to close, and the e-signature is completely broken on mobile.”\n\n**Salesman Joe:** “Johnny?? You there? I’m losing this deal.”\n\n**Johnny’s Out-of-Office Reply:** “I’m currently OOO with no email access. For urgent support, please ask Claude. Please note that Claude assumes no liability for production issues, data breaches, lost deals, or customer dissatisfaction.”",
+      "subreddit": "salesforce",
+      "title": "Replacing Conga with a Claude session this weekend?",
+      "url": "https://www.reddit.com/r/salesforce/comments/1yd326j/replacing_conga_with_a_claude_session_this_weekend/"
+    },
+    {
+      "author": "Financial_Drop8244",
+      "created_utc": 1796425827,
+      "id": "1yd29p1",
+      "num_comments": 1,
+      "score": 3,
+      "selftext": "Full disclosure: even though we don’t make any money on it, I'm the founder of Xappex, so this is self-promotion, and I'll keep it short.  \nAfter last week's Conga outage, a lot of you were asking for a backup plan for quotes and invoices, and several threads pointed out that brand-new AppExchange apps are a risk. So here's one that isn't new: Excel Merge has been on AppExchange since 2020, and it's free with unlimited documents and no credit card.  \nHow it works:\n\n* You upload an XLSX template with {{Field\\_Name}} merge fields as a Salesforce File and attach it to an object.\n* Users click a button or Lightning action on the record page and get a populated Excel file, including parent fields and child related lists (for example, opportunity line items).\n* It runs inside Salesforce, in both Lightning and Classic.\n\nTo be upfront: it outputs Excel, not Word or PDF, so it isn't a 1:1 Composer replacement. But if your quotes, invoices, or price sheets can live in a spreadsheet, it's a solid free fallback, or even a permanent one.  \nLink: [https://www.xappex.com/excel-merge-for-salesforce/](https://www.xappex.com/excel-merge-for-salesforce/)  \nHappy to answer questions here, including where it won't fit.  \nWe are open to extend the functionality to downloading pdfs and other features if there is interest.",
+      "subreddit": "salesforce",
+      "title": "After the Conga outage: a free, long-standing Excel-based doc gen option (not a new app)",
+      "url": "https://www.reddit.com/r/salesforce/comments/1yd29p1/after_the_conga_outage_a_free_longstanding/"
+    },
+    {
+      "author": "026ad9",
+      "created_utc": 1796421895,
+      "id": "1yd0slo",
+      "num_comments": 1,
+      "score": 0,
+      "selftext": "&#x200B;\n\nHi everyone,\n\nI'm currently working on the Agentforce Service Assistant module on Salesforce Trailhead, and I've been stuck on a few steps despite following the instructions correctly. I'm sharing screenshots of all three issues. Any help would be greatly appreciated!\n\n1. Unable to delete the existing Agent Action\n\nIn the General FAQ subagent, there's an existing action called \"Answer Questions with Knowledge.\" The Trailhead instructions require me to delete this action and create a new one. However, I cannot find any delete option for this action. I've tried looking through the available settings, but there doesn't seem to be an option to remove it.\n\nHas anyone faced this issue? How can I delete this action?\n\n2. Trailhead challenge not recognizing the Company Description\n\nI've completed the Agentforce Service Assistant setup and configured the required details, but when I click \"Check Challenge to Earn 500 Points,\" Trailhead keeps displaying this error:\n\n\"In the Agentforce Service Assistant, we can't find the expected company description.\"\n\nI've checked my configuration and believe I've followed all the steps correctly, but the challenge still doesn't recognize the company description.\n\nIs there any specific field or format in which the company description needs to be entered?\n\n3. Unable to close the field mapping popup in Data Import Wizard\n\nWhile importing data through the Data Import Wizard, I'm trying to map the CSV headers (such as FNAME, LNAME, CELL, etc.) to the corresponding Salesforce fields.\n\nHowever, when I click on the mapping options, the field selection popup opens, and I cannot find a way to close or dismiss it properly. This prevents me from selecting the other mapping options and completing the process smoothly.\n\nIs this a UI issue, or am I missing something?\n\nI've attached screenshots of all three problems for reference.\n\nI'd really appreciate it if someone could guide me through these issues. I've been trying to complete this Trailhead module for a while, and getting stuck on these steps is quite frustrating.\n\nThanks in advance for your help!",
+      "subreddit": "salesforce",
+      "title": "Facing 3 issues while completing Salesforce Trailhead Agentforce Service Assistant module – Need Help!",
+      "url": "https://www.reddit.com/gallery/1yd0slo"
+    },
+    {
+      "author": "Open-Rooster1474",
+      "created_utc": 1796414653,
+      "id": "1ycxx6t",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "",
+      "subreddit": "salesforce",
+      "title": "How to replace Conga for FREE!",
+      "url": "https://i.redd.it/9t16trz0nl5i1.png"
+    }
+  ]
+}

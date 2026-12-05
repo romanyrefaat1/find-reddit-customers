@@ -1,0 +1,67 @@
+{
+  "params": {
+    "subreddit": "leadgeneration",
+    "after": 1793880957,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url"
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "LilSquirt00",
+      "created_utc": 1796429387,
+      "id": "1yd3lmi",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "Hypothetically, if you had thousands of customer phone numbers, emails and some addresses from a beauty business across all 50 states, mostly women ages 30–65 who regularly buy beauty products, how would you profit from it? Assuming you have marketing consent, what industries would you target for lead generation?",
+      "subreddit": "LeadGeneration",
+      "title": "How would you go about selling this information?",
+      "url": "https://www.reddit.com/r/LeadGeneration/comments/1yd3lmi/how_would_you_go_about_selling_this_information/"
+    },
+    {
+      "author": "umairfarooq077",
+      "created_utc": 1796390315,
+      "id": "1ycnxi6",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "I run paid media for a UAE exporter of brand-new vehicles (traders, fleets, NGOs). We're testing TikTok with one Upgraded Smart+ Lead Gen campaign and one Instant Form ad group: Kenya, men 25–54, broad, lowest cost, AED 75/day (about USD 20), 22 videos, automatic placements. After 6 days we have 43 form leads at about AED 9.8 each, but only 1 marked qualified by sales. Our test budget allows only about 20 days of one ad group.\n\n \n\nQuestions:\n\nWith a fixed small budget, is it better to renew the winning country or test a second country? What would make you add one?\n\nFor a new country, do you add an ad group in the same Smart+ campaign or run a separate campaign? Or should after every week I pause previous AG? How do you handle the form, since the phone field is country-locked?\n\nWe sell two trims, right-hand and left-hand drive, to different countries and languages. Should they run in parallel or one after the other?\n\nDoes Pangle or automatic placement hurt lead quality in African markets? Can it be limited in Smart+?\n\nDoes adding creatives in week 1, or letting auto-added variants in, reset learning?",
+      "subreddit": "LeadGeneration",
+      "title": "One Smart+ Lead Gen ad group in Kenya for new vehicle exports: when to add countries and a separate LHD campaign?",
+      "url": "https://www.reddit.com/r/LeadGeneration/comments/1ycnxi6/one_smart_lead_gen_ad_group_in_kenya_for_new/"
+    },
+    {
+      "author": "DarrensGood",
+      "created_utc": 1796376065,
+      "id": "1ycjw1r",
+      "num_comments": 4,
+      "score": 1,
+      "selftext": "AI has become a pretty big part of lead generation over the past year, but I’m starting to wonder how much of it is actually making a difference versus just adding another layer of tools to the process.\n\nThere are loads of platforms promising to automate prospecting, find decision-makers, write personalised emails and fill your pipeline. Some are genuinely useful, while others seem to create more work than they save.\n\nFrom what I’ve seen, a few applications are worth exploring:\n\n**Lead research and enrichment:** Using AI to find relevant companies, identify decision-makers and enrich prospect data can save hours of manual research. Particularly useful when you’re working with a fairly specific ICP.\n\n**Personalising outreach:** AI can help analyse company websites, recent news and LinkedIn activity to give you better starting points for personalised messages. I’d still want a human reviewing the final copy, though.\n\n**Lead qualification:** Scoring prospects against your ICP, identifying buying signals and prioritising leads based on intent can help sales teams focus their time where it matters.\n\n**Automating repetitive tasks:** CRM updates, data cleaning, follow-up reminders and basic prospect segmentation are all areas where automation can make a noticeable difference.\n\nWhere you lose me is fully automated outreach - generating thousands of AI-written emails isn’t particularly useful if the targeting is poor or the messaging doesn’t give anyone a reason to respond.\n\nI’d rather have 100 well-researched prospects than 5,000 contacts pulled from a database with no real qualification.\n\nInterested to hear what others are gaining or losing because of AI. It would be good to hear some real-world experiences from people running lead generation campaigns.",
+      "subreddit": "LeadGeneration",
+      "title": "Lead generation with AI - what's worth your time and what isn't?",
+      "url": "https://www.reddit.com/r/LeadGeneration/comments/1ycjw1r/lead_generation_with_ai_whats_worth_your_time_and/"
+    },
+    {
+      "author": "No_Ad_7529",
+      "created_utc": 1796364300,
+      "id": "1ycgrxt",
+      "num_comments": 4,
+      "score": 1,
+      "selftext": "I run lead gen for home service companies (exterior remodeling: roofing, windows, siding, painting). Since around August, Meta has gone the wrong direction for me. The more I spend, the less revenue comes out the other end. CPLs are up, and the bigger problem is lead quality: more junk, fewer people who answer the phone, and lower set and close rates. Scaling only makes it worse. I've seen a lot of people saying the same thing over the last \\~3 months.\n\nI'm not here to vent. I want to know what's actually working:\n\n* **Still on Meta?** What changed for you: instant forms vs. landing pages, higher-intent forms (more questions, qualifiers, SMS verification), CAPI with offline conversions sent back from the CRM, creative style, offer?\n* **Other platforms:** Where are you getting leads that close? Google Search/LSAs, YouTube/Demand Gen, TikTok, native (Taboola/Outbrain), Nextdoor, direct mail, buying from aggregators?\n* **Lead arbitrage / pay-per-lead people:** What traffic sources are you running now, and are your buyers happy with quality?\n* **Speed to lead / follow-up:** Has anyone fixed falling close rates on the back end instead of the ad side, with AI callers, faster dialing or SMS sequences?\n* Has anyone moved off Meta entirely for home services and not regretted it?\n\nI'm happy to share what I've tested if it helps anyone. Tell me what's working and what isn't.",
+      "subreddit": "LeadGeneration",
+      "title": "Meta lead gen has fallen off a cliff since August. Where are you getting leads now?",
+      "url": "https://www.reddit.com/r/LeadGeneration/comments/1ycgrxt/meta_lead_gen_has_fallen_off_a_cliff_since_august/"
+    },
+    {
+      "author": "dots_lab",
+      "created_utc": 1796363827,
+      "id": "1ycgmqf",
+      "num_comments": 10,
+      "score": 4,
+      "selftext": "Hey everyone!\n\nI'm looking for someone interested in building a small international creative design agency together.\n\nHere's the idea.\n\nI'm a graphic designer specializing in social media designs, advertising creatives, promotional graphics and visual content for businesses.\n\nI can take responsibility for the creative side of the business, including design production, revisions, quality control and final delivery.\n\nHowever, rather than trying to manage everything myself, I'd like to partner with someone who genuinely enjoys the business development and client acquisition side.\n\n# What I'm looking for\n\nSomeone who has experience or a genuine interest in:\n\n* Finding potential international clients.\n* Lead generation and prospect research.\n* Cold outreach and business communication.\n* Building relationships with businesses.\n* Managing client conversations and follow-ups.\n* Developing long-term client relationships.\n\nExperience in digital marketing, sales, business development or running a small agency would be valuable.",
+      "subreddit": "LeadGeneration",
+      "title": "Looking for a Marketing & Business Development Partner to Build a Creative Design Agency Together",
+      "url": "https://www.reddit.com/r/LeadGeneration/comments/1ycgmqf/looking_for_a_marketing_business_development/"
+    }
+  ]
+}

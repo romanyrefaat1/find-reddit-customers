@@ -1,0 +1,68 @@
+{
+  "params": {
+    "subreddit": "sales",
+    "after": 1793883089,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url",
+    "before": 1796291681
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "Significant-Rip-4979",
+      "created_utc": 1796280303,
+      "id": "1ybn7ds",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "sales",
+      "title": "Laid off in August, curious about going to competition…",
+      "url": "https://www.reddit.com/r/sales/comments/1ybn7ds/laid_off_in_august_curious_about_going_to/"
+    },
+    {
+      "author": "RedditLoungue",
+      "created_utc": 1796276607,
+      "id": "1ybm480",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "sales",
+      "title": "What would you do ??",
+      "url": "https://www.reddit.com/r/sales/comments/1ybm480/what_would_you_do/"
+    },
+    {
+      "author": "RedditLoungue",
+      "created_utc": 1796276332,
+      "id": "1ybm15r",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "sales",
+      "title": "What would you do?",
+      "url": "https://www.reddit.com/r/sales/comments/1ybm15r/what_would_you_do/"
+    },
+    {
+      "author": "Visible_Audience_606",
+      "created_utc": 1796270087,
+      "id": "1ybk0it",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "sales",
+      "title": "Best 1st Sales Job?",
+      "url": "https://www.reddit.com/r/sales/comments/1ybk0it/best_1st_sales_job/"
+    },
+    {
+      "author": "Jelly_Jess_NW",
+      "created_utc": 1796269946,
+      "id": "1ybjyqy",
+      "num_comments": 4,
+      "score": 3,
+      "selftext": "\\*sigh\\*   \nI would have made about 40k less in commission this year on this new plan. \n\n  \nso annoying. ",
+      "subreddit": "sales",
+      "title": "Our comp plan is changing.",
+      "url": "https://www.reddit.com/r/sales/comments/1ybjyqy/our_comp_plan_is_changing/"
+    }
+  ]
+}

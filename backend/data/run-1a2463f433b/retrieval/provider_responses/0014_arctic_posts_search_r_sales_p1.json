@@ -1,0 +1,67 @@
+{
+  "params": {
+    "subreddit": "sales",
+    "after": 1793883089,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url"
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "Main_Tension2201",
+      "created_utc": 1796473974,
+      "id": "1ydgr2x",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "sales",
+      "title": "Is there anyone here who has history making good money selling tiny homes/modular homes?",
+      "url": "https://www.reddit.com/r/sales/comments/1ydgr2x/is_there_anyone_here_who_has_history_making_good/"
+    },
+    {
+      "author": "Studioaura2",
+      "created_utc": 1796472882,
+      "id": "1ydgfst",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "sales",
+      "title": "[Hiring] Remote B2B Outbound Closer — 15% Uncapped Commission ($600+ Per $4K Deal | Instant Payouts | Start Monday)",
+      "url": "https://www.reddit.com/r/sales/comments/1ydgfst/hiring_remote_b2b_outbound_closer_15_uncapped/"
+    },
+    {
+      "author": "Straight-Village-710",
+      "created_utc": 1796472537,
+      "id": "1ydgc67",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "Do you personally know anyone who became a millionaire purely through selling?\n\nI'm not talking about people in leadership roles, as that involves purely different skillset and day to day work.\n\nI'm looking for stories of people who started at the botoom, and rose through to become a millionaire purely through their selling abilities.\n\nWhat skills set them apart from others? ",
+      "subreddit": "sales",
+      "title": "Can you become a millionaire through sales?",
+      "url": "https://www.reddit.com/r/sales/comments/1ydgc67/can_you_become_a_millionaire_through_sales/"
+    },
+    {
+      "author": "Z_7I_Z",
+      "created_utc": 1796471449,
+      "id": "1ydg0jk",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "sales",
+      "title": "Sales Manager or Marketing Supervisor",
+      "url": "https://www.reddit.com/r/sales/comments/1ydg0jk/sales_manager_or_marketing_supervisor/"
+    },
+    {
+      "author": "HalogenHaze",
+      "created_utc": 1796470498,
+      "id": "1ydfrhj",
+      "num_comments": 2,
+      "score": 3,
+      "selftext": "I'm unemployed for 2 months now, and open positions are quite rare nowadays.\n\nSo there is this position in my industry in my home territory. I'll never have to drive more than 2 hours which would be quite an upgrade for me. \n\nPay would be ok-ish i believe, company is ok-ish (the solutions are fine, but it's like a lesser known dumber company in an enterprise, with a mainline company that sells exactly the same. that bugs me aswell, but what can you do)\n\n2 things that annoy the hell out of me:\n\nThe boss talks so much bullshit. He has this thing that he talks about how great he feels and that he doesn't have any problems, and that there are no problems that you can't solve. Or if you can't solve them you just deal with it!\n\nTherefore the job interviews were annoying aswell. You get a 2 hour interrogation, including said ramblings. Then I had ro prepare the most basic presentation and present for 15 minutes. (this is a high trust/relationship industry where you wont be doing detailed product presentations) Now I have to prepare another thing.\n\nMan I'd like to shit on his table but it would be the easiest way to get employed and my options within the industry are limited now.",
+      "subreddit": "sales",
+      "title": "Should I take a job offer even though the sales manager is already annoying af?",
+      "url": "https://www.reddit.com/r/sales/comments/1ydfrhj/should_i_take_a_job_offer_even_though_the_sales/"
+    }
+  ]
+}

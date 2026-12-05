@@ -1,0 +1,67 @@
+{
+  "params": {
+    "subreddit": "saas",
+    "after": 1793883128,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url"
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "AlwaysDeepak",
+      "created_utc": 1796475071,
+      "id": "1ydh2n4",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "I graduated this September and instead of looking for a job, I went all in building this startup.   \n  \nWhen I started, I had no idea how I would even acquire a single customer. But it started slowly and then finally last month when I stopped adding new endpoints and started selling through various techniques, I crossed $1,000.  \n  \nIt's a small number I know but I am very early. Here is everything that got me here.  \n  \nLast 30 days:  \n$1,020 revenue  \n23 paying customers  \n237 signups  \n300,000+ API calls  \n  \nPeople are paying for 166 endpoints that pull public data from social platforms like LinkedIn, X, Instagram, Facebook and more.  \n  \nWhere the customers comes from  \n\\- Programmatic SEO  \nI published blogs, comparison pages, listicles and programmatic pages for each endpoint. To pick topics, I run DataForSEO with the Bridgly MCP to find content that already wins on Google and on social, then write our version where they are weak. I am already getting recommended by AI tools for long tail prompts.  \n  \n\\- Keyword watchers  \nI run watchers for the keywords on LinkedIn, X and Reddit through the Bridgly MCP. When someone posts about a problem I solve, I reply it while the thread is still fresh. Few of my customers also do the same to find their own leads.  \n  \n\\- My own cold email tool  \nI built it with Clay and Claude Code. It creates a narrow targeted lists, each written with extensive research, all done by Claude. Low volume but high reply rate.  \n  \n\\- Commenters on competitor posts  \nI used the Bridgly MCP to pull everyone who comments on our competitors' posts. Scored them on fit and message the best ones on LinkedIn. Best reply rate so far.  \n  \nBridgly runs most of the outreach itself. Let me know if you \n\n[](https://x.com/_deepakss_/status/2128945776919482769/photo/1)",
+      "subreddit": "SaaS",
+      "title": "How I crossed $1000 after months of no sales",
+      "url": "https://i.redd.it/aj8colb5mq5i1.jpeg"
+    },
+    {
+      "author": "Icy_Dance_1941",
+      "created_utc": 1796474763,
+      "id": "1ydgzf2",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "Hi! I’m an independent developer researching a potential SaaS idea related to preventing lost customer inquiries caused by website form failures.\n\nI’d like to start a discussion about whether business owners and web agencies experience this problem and how they currently solve it.\n\nThere is no existing product, promotional link, survey form, or email collection. My goal is to understand whether this is a real problem worth solving and share insights that could be useful to the SaaS community.\n\nWould it be okay to publish such a discussion in r/SaaS?\n\nThank you!",
+      "subreddit": "SaaS",
+      "title": "Market research post approval",
+      "url": "https://www.reddit.com/r/SaaS/comments/1ydgzf2/market_research_post_approval/"
+    },
+    {
+      "author": "Mediocre-Goose-380",
+      "created_utc": 1796474540,
+      "id": "1ydgx25",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "I’m building [Bytecrawl](https://bytecrawl.com), a website health management and monitoring platform, and I’m exploring an opportunity that I think could be particularly interesting for smaller web agencies and freelance developers.\n\nMost agencies build websites for clients, but what happens afterwards? Websites change, issues creep in, performance can deteriorate, pages become inaccessible, SEO problems appear, and things can easily go unnoticed.\n\n[Bytecrawl](https://bytecrawl.com) is designed to help with that.\n\nIt audits websites across technical SEO, performance, security, indexability, structured data and AI crawler accessibility. But it’s not just about producing another audit report. It helps identify and prioritise problems, track the fixes being made, verify whether they’ve actually worked, and monitor the website for new or recurring issues.\n\nI’m interested in exploring whether smaller agencies could use something like this to offer ongoing website health management to their clients as an additional monthly service.\n\nA few things I’d genuinely love your input on:\n\nWould you consider offering this to your existing website clients?\n\nDo you think clients would see value in paying for ongoing website health management?\n\nWhat would you consider a fair and competitive monthly price to charge for this service?\n\nI’m currently looking for a handful of small agencies and web professionals interested in trying [bytecrawl](https://bytecrawl.com) as beta users. You can try the free audit at [https://bytecrawl.com](https://bytecrawl.com), and if the idea interests you, feel free to message me. I’d be happy to give you beta access and talk through it.\n\nI’m not looking for people to tell me it’s a great idea. I’d much rather hear what you really think, including what wouldn’t work.\n\nThanks!",
+      "subreddit": "SaaS",
+      "title": "Small agency owners – would you offer website health management as an additional service to clients?",
+      "url": "https://www.reddit.com/r/SaaS/comments/1ydgx25/small_agency_owners_would_you_offer_website/"
+    },
+    {
+      "author": "Stock-Forever7074",
+      "created_utc": 1796474425,
+      "id": "1ydgvtf",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "Launching an early version to our first \\~20-30 users soon and want to catch crashes, UX drop-offs, and silent bugs without spending days wiring up dashboards.\n\nCurrent plan (all free tiers):\n\n* Sentry for frontend/backend exceptions\n* PostHog for session replays + a 5-event funnel\n* Structured JSON logs with a request ID on critical backend routes\n* A small in-app \"Report issue\" button wired to a Discord/Slack webhook (sends page URL + user ID)\n\nFor anyone who's shipped a v1 recently: is this overkill for day one, or is there a blind spot that bit you early on?",
+      "subreddit": "SaaS",
+      "title": "Minimal day-1 monitoring stack for a new web app - am I over-engineering or missing anything?",
+      "url": "https://www.reddit.com/r/SaaS/comments/1ydgvtf/minimal_day1_monitoring_stack_for_a_new_web_app/"
+    },
+    {
+      "author": "Stock-Forever7074",
+      "created_utc": 1796474414,
+      "id": "1ydgvoo",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "Launching an early version to our first \\~20-30 users soon and want to catch crashes, UX drop-offs, and silent bugs without spending days wiring up dashboards.\n\nCurrent plan (all free tiers):\n\n* Sentry for frontend/backend exceptions\n* PostHog for session replays + a 5-event funnel\n* Structured JSON logs with a request ID on critical backend routes\n* A small in-app \"Report issue\" button wired to a Discord/Slack webhook (sends page URL + user ID)\n\nFor anyone who's shipped a v1 recently: is this overkill for day one, or is there a blind spot that bit you early on?",
+      "subreddit": "SaaS",
+      "title": "Minimal day-1 monitoring stack for a new web app - am I over-engineering or missing anything?",
+      "url": "https://www.reddit.com/r/SaaS/comments/1ydgvoo/minimal_day1_monitoring_stack_for_a_new_web_app/"
+    }
+  ]
+}

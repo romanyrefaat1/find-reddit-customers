@@ -1,0 +1,67 @@
+{
+  "params": {
+    "subreddit": "saas",
+    "after": 1793878687,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url"
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "smmrapidcom",
+      "created_utc": 1796470141,
+      "id": "1ydfo2c",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "SaaS",
+      "title": "Why do some software rollouts stall right after the contract is signed?",
+      "url": "https://www.reddit.com/r/SaaS/comments/1ydfo2c/why_do_some_software_rollouts_stall_right_after/"
+    },
+    {
+      "author": "InfiniteShape5377",
+      "created_utc": 1796469413,
+      "id": "1ydfh47",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "I can build things. but getting the first people to pay for them or actually use it rather than the usual signup and ditch after a day or two is where I keep stalling.\n\nmy pattern so far is something like this: ship, post a launch somewhere, get a handful of upvotes and \"great idea\" comments, then drift back to building because that feels productive. then repeat.\n\nI'm trying to be more deliberate this time, so I need to know how others got past this stage, especially those hitting their couple 100s to 1000s MRR.\n\nmore specifically, what did you try first, and what actually brought in the first few customers.\n\nand how did you pick which channel to try, and how did you know when to drop one?\n\nlastly, what do you wish you'd done earlier?\n\nespecially interested in solo founders who started without an existing audience.\n\nI want to understand how people actually do it before I build the wrong thing - again.",
+      "subreddit": "SaaS",
+      "title": "dear solo founders(SaaSers), what actually got you your first paying/non-paying active users?",
+      "url": "https://www.reddit.com/r/SaaS/comments/1ydfh47/dear_solo_founderssaasers_what_actually_got_you/"
+    },
+    {
+      "author": "Ahmed-dev25",
+      "created_utc": 1796469123,
+      "id": "1ydfee0",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "I am software engineer with more than 10 years of experience in building software, I wanted to take up a new challenge and build my own SaaS.\n\nIt took 1 month for me to build it as I had to do my job and build during night or free time. I am happy with the product I have built, It generates launch video or product videos for your website by just pasting your website link. It also shows how AI reads your website and what is good and what you can change so it is easy to understand. \n\nI finally launched it but got 0 users, the starter plan is as cheap as $3 to generate 1 video and still not able to get users. What can I do to make my work visible to public and attract users. Need genuine advice. ",
+      "subreddit": "SaaS",
+      "title": "Launched my first SaaS, got 0 users",
+      "url": "https://www.reddit.com/r/SaaS/comments/1ydfee0/launched_my_first_saas_got_0_users/"
+    },
+    {
+      "author": "Gremius5",
+      "created_utc": 1796468910,
+      "id": "1ydfcc4",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "SaaS",
+      "title": "I've launched a few SaaS products. The ones that worked all had these 5 things in common",
+      "url": "https://www.reddit.com/r/SaaS/comments/1ydfcc4/ive_launched_a_few_saas_products_the_ones_that/"
+    },
+    {
+      "author": "mobnb",
+      "created_utc": 1796468750,
+      "id": "1ydfaqs",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "Hey everyone, I’m Zouhair. Mobnb started as a marketing agency for Airbnb hosts. When we reviewed a listing, we’d look for things a guest could easily miss. Imagine a place with a private rooftop terrace, but the title just says “Cozy apartment” and the first photo of the view is halfway down the gallery. Moving that photo up is a small change a host can make today.\n\nWe spent the last six months turning that hands-on work into a tool hosts can use themselves, and I’m excited to finally share it here.\n\n* **Free Listing Analyzer** reviews your title, description, and photos and suggests what to improve first.\n* **Rank Check** lets you see where your listing appears in Airbnb search.\n* **AI writing tools** help you draft titles and descriptions around what makes your place worth booking.\n* **Design Studio** lets you create welcome books, check-in guides, house rules, and Wi-Fi QR cards for your guests.\n\nWe also run Facebook and Instagram ads for hosts who want our team’s help promoting their listing.\n\nYou can try the free listing check at [mobnb.com](https://mobnb.com).\n\nIf you try it on your own place, I’d love to hear what you think. Did it catch something you’d actually change? I’m just as interested in what it missed.",
+      "subreddit": "SaaS",
+      "title": "After 6 months, my team and I launched Mobnb to help Airbnb hosts figure out what to improve on their listings",
+      "url": "https://i.redd.it/32v11nnq3q5i1.png"
+    }
+  ]
+}

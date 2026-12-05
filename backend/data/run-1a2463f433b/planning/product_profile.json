@@ -1,0 +1,63 @@
+{
+  "product_name": "Expandi",
+  "product_description": "Expandi is an all-in-one sales automation suite that synchronizes LinkedIn activity and cold email outreach, providing a shared inbox and signal-based lead management for teams.",
+  "core_capabilities": [
+    {
+      "name": "Multi-channel Sequencing",
+      "description": "Automated workflows that combine LinkedIn connection requests, messages, and email follow-ups.",
+      "problems_solved": [
+        "Disconnected outreach",
+        "Low meeting booking rates"
+      ],
+      "buyer_phrases": [
+        "how to combine linkedin and email outreach",
+        "best multi-channel sales automation"
+      ]
+    },
+    {
+      "name": "Shared Global Inbox",
+      "description": "Centralized communication hub for teams to manage replies across multiple LinkedIn accounts.",
+      "problems_solved": [
+        "Lost warm conversations",
+        "Team overlap/stepping on toes"
+      ],
+      "buyer_phrases": [
+        "shared inbox for linkedin messages",
+        "manage multiple linkedin accounts for sales"
+      ]
+    }
+  ],
+  "features": [
+    "LinkedIn automation",
+    "Cold email integration",
+    "Shared workspace",
+    "Signal-based lead filtering",
+    "AI-driven personalization",
+    "Campaign builder"
+  ],
+  "problems_by_feature": {},
+  "relevant_workflows": [
+    "Prospecting from LinkedIn search",
+    "Multi-step cold outreach sequences",
+    "Team-based lead management",
+    "Signal-triggered follow-ups"
+  ],
+  "ideal_customer_profiles": [
+    "B2B Sales Teams",
+    "Lead Generation Agencies",
+    "Startup Founders",
+    "Recruitment Agencies"
+  ],
+  "potential_buyer_roles": [
+    "VP of Sales",
+    "Sales Operations Manager",
+    "Founder/CEO",
+    "Head of Growth"
+  ],
+  "not_buyers": [
+    "B2C e-commerce store owners",
+    "Solo freelancers not doing outbound sales",
+    "Companies relying solely on inbound marketing",
+    "Small businesses with no budget for sales tools"
+  ]
+}

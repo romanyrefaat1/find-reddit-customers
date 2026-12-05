@@ -1,0 +1,68 @@
+{
+  "params": {
+    "subreddit": "salesforce",
+    "after": 1793878725,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url",
+    "before": 1796053648
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "Vickal",
+      "created_utc": 1796053605,
+      "id": "1y9bdu2",
+      "num_comments": 3,
+      "score": 0,
+      "selftext": "Hanging out with colleages, they really held my back all year long #AI, #Selfie\n\nTell me which one is your favorite?",
+      "subreddit": "salesforce",
+      "title": "AI Colleagues",
+      "url": "https://i.redd.it/632pwcdhtr4i1.jpeg"
+    },
+    {
+      "author": "MultiDatePick",
+      "created_utc": 1796051627,
+      "id": "1y9ajn8",
+      "num_comments": 0,
+      "score": 0,
+      "selftext": "I'm working on a Salesforce app that has a Gantt chart and I'm looking for feedback. Its not released yet so I can add new features or make changes on the fly if need be. \n\n[https://multidatepick.com/salesforce-gantt-chart.html](https://multidatepick.com/salesforce-gantt-chart.html)\n\n  \nThank you!",
+      "subreddit": "salesforce",
+      "title": "Looking for input from Salesforce Project Managers that Project Manage INSIDE Salesforce",
+      "url": "https://www.reddit.com/r/salesforce/comments/1y9ajn8/looking_for_input_from_salesforce_project/"
+    },
+    {
+      "author": "Neither-Book3682",
+      "created_utc": 1796050593,
+      "id": "1y9a4ct",
+      "num_comments": 0,
+      "score": 0,
+      "selftext": "[removed]",
+      "subreddit": "salesforce",
+      "title": "Built a tool to migrate Conga Composer Solutions into another doc-gen app: looking for feedback from admins who've done this by hand",
+      "url": "https://v.redd.it/qdixlbrgkr4i1"
+    },
+    {
+      "author": "Neither-Book3682",
+      "created_utc": 1796050373,
+      "id": "1y9a19z",
+      "num_comments": 0,
+      "score": 0,
+      "selftext": "[removed]",
+      "subreddit": "salesforce",
+      "title": "Built a tool to migrate Conga Composer Solutions into another doc-gen app: looking for feedback from admins who've done this by hand",
+      "url": "https://v.redd.it/kd5imxmpjr4i1"
+    },
+    {
+      "author": "RelevantPiccolo8053",
+      "created_utc": 1796034007,
+      "id": "1y94px8",
+      "num_comments": 12,
+      "score": 6,
+      "selftext": "I have 7+ years of experience in customer handling. Since I do not hold a formal degree, I am tired of feeling stuck skill-wise and career-wise. I am thinking of starting with the Salesforce Administrator certification and then moving on to the next one. Obviously, certifications alone are not enough, so I plan to do some projects on my own before looking for a job.\n\nAny genuine suggestions for someone who is truly willing to make it in csreer ? ",
+      "subreddit": "salesforce",
+      "title": "Is it too late to start ?",
+      "url": "https://www.reddit.com/r/salesforce/comments/1y94px8/is_it_too_late_to_start/"
+    }
+  ]
+}

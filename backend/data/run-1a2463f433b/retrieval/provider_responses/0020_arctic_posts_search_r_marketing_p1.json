@@ -1,0 +1,67 @@
+{
+  "params": {
+    "subreddit": "marketing",
+    "after": 1793883103,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url"
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "xboxhaxorz",
+      "created_utc": 1796435419,
+      "id": "1yd5mu4",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "marketing",
+      "title": "When people reply to your social media post, does that help alot?",
+      "url": "https://www.reddit.com/r/marketing/comments/1yd5mu4/when_people_reply_to_your_social_media_post_does/"
+    },
+    {
+      "author": "mcfcmani07",
+      "created_utc": 1796435077,
+      "id": "1yd5iui",
+      "num_comments": 15,
+      "score": 5,
+      "selftext": "What is your experience with the chatgpt ads in the US market especially for a service based business? \n\nPlease let me know?",
+      "subreddit": "marketing",
+      "title": "Anyone running ChatGPT ads?",
+      "url": "https://www.reddit.com/r/marketing/comments/1yd5iui/anyone_running_chatgpt_ads/"
+    },
+    {
+      "author": "__rychard__",
+      "created_utc": 1796416215,
+      "id": "1ycyk8k",
+      "num_comments": 10,
+      "score": 7,
+      "selftext": "This has been the story, since time began...",
+      "subreddit": "marketing",
+      "title": "Behold. The final meme.",
+      "url": "https://i.redd.it/uiy35noprl5i1.png"
+    },
+    {
+      "author": "makitoo23",
+      "created_utc": 1796408209,
+      "id": "1ycv8xx",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "marketing",
+      "title": "Upcoming Marketing Grad Struggling",
+      "url": "https://www.reddit.com/r/marketing/comments/1ycv8xx/upcoming_marketing_grad_struggling/"
+    },
+    {
+      "author": "403banana",
+      "created_utc": 1796406865,
+      "id": "1ycuobf",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "marketing",
+      "title": "Simon Sinek: Tactical vs strategic thinking",
+      "url": "https://www.reddit.com/r/marketing/comments/1ycuobf/simon_sinek_tactical_vs_strategic_thinking/"
+    }
+  ]
+}

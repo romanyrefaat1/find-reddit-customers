@@ -1,0 +1,67 @@
+{
+  "params": {
+    "subreddit": "growthhacking",
+    "after": 1793883120,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url"
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "AbleBranch6",
+      "created_utc": 1796464563,
+      "id": "1yde7dc",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "We have a few winning US video ads we want to roll out across Europe and LATAM, and basic voice dubbing alone keeps tanking CTR because all the hook banners, UI callouts, and pricing cards baked into the video are still in English. Reopening project files manually for every single language takes forever. Any options?",
+      "subreddit": "GrowthHacking",
+      "title": "what is the best AI video localization tool for translating paid ads into 10+ languages (including on-screen text, not just audio)?",
+      "url": "https://www.reddit.com/r/GrowthHacking/comments/1yde7dc/what_is_the_best_ai_video_localization_tool_for/"
+    },
+    {
+      "author": "Med-Bechir",
+      "created_utc": 1796432201,
+      "id": "1yd4kog",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "GrowthHacking",
+      "title": "Looking for Affiliate Marketing Partners Commission-Based Opportunity",
+      "url": "https://www.reddit.com/r/GrowthHacking/comments/1yd4kog/looking_for_affiliate_marketing_partners/"
+    },
+    {
+      "author": "Internal_Candle8175",
+      "created_utc": 1796415870,
+      "id": "1ycyf1x",
+      "num_comments": 15,
+      "score": 6,
+      "selftext": "I cant figure out with mixpanel why users dont make it to creating their first report, its supposed to be one of the first things they do after signing up but they leave before even getting to it. I thought there might be something wrong with that part of the flow but couldnt find anything broken. I looked into session replay to see what people are doing before leaving but i cant tell what made them leave. Some dont even try to create the report",
+      "subreddit": "GrowthHacking",
+      "title": "We have low activation in onboarding, mixpanel shows where users leave but not why",
+      "url": "https://www.reddit.com/r/GrowthHacking/comments/1ycyf1x/we_have_low_activation_in_onboarding_mixpanel/"
+    },
+    {
+      "author": "zion1994",
+      "created_utc": 1796396325,
+      "id": "1ycq8ez",
+      "num_comments": 10,
+      "score": 0,
+      "selftext": "Never thought I'd be making this kind of post, but here we are lol.\n\nA while back, I bought a small pet blog from Aff Blog Zone for $199. It was one of those ready-made affiliate sites, and I figured even if it went nowhere, it wasn't a huge amount to risk.\n\nFast forward to now, and I just had my best month ever. A little over $3,400 in Amazon Associates commissions. What's crazy is that I haven't done anything particularly groundbreaking. Mostly worked on improving some existing articles, adding internal links, and keeping the content updated.\n\nIt's definitely taken time to get here, and some months were pretty disappointing. But seeing the earnings slowly climb has been pretty satisfying. I know $3,400 isn't life-changing money for everyone, but having a little website bring that in during a single month still feels surreal.\n\nAnyone else here running niche affiliate blogs? Curious how things have been going for you lately.\n\nhttps://i.redd.it/x0gxuoej4k5i1.jpeg",
+      "subreddit": "GrowthHacking",
+      "title": "My $199 pet blog just had its first $3,400 month",
+      "url": "https://www.reddit.com/r/GrowthHacking/comments/1ycq8ez/my_199_pet_blog_just_had_its_first_3400_month/"
+    },
+    {
+      "author": "uvsaver",
+      "created_utc": 1796390752,
+      "id": "1yco34n",
+      "num_comments": 2,
+      "score": 2,
+      "selftext": "\n\nI make an AI visibility tool, so last week I pointed it at my own category. 50 questions a buyer might ask, each run about 3 times on ChatGPT, Google AI Overviews and Google AI Mode. 391 answers in total.\n\nOverall it's what you'd expect. Semrush got named in 30 of the 50, Otterly in 28, Ahrefs in 26. Mine got 1, and that was a question with my brand name in it, so really 0.\n\nWhat surprised me was the questions with \"cheaper\" or \"free\" in them. The big names mostly vanish:\n\n* cheaper Ahrefs alternative for startups: Mangools 7 of 7 answers, Ubersuggest 7 of 7, SE Ranking 6 of 7. Semrush isn't even in the top 5\n* free alternatives to Surfer SEO: NeuronWriter 6 of 9, Rank Math 5 of 9\n* cheaper Otterly alternative: Rankscale 5 of 7, LLMrefs 3 of 7\n\nMangools only showed up in 2 of the 50 questions, but it was in every single answer for those 2 (16 of 16).\n\nSo if you're small, I don't think it's worth fighting for \"best X tool\". The \"cheaper X\" or \"X for small teams\" questions look winnable, and the AI seems to pick whoever is known as the cheap or simple option.\n\nI'm going to test that on 5 of those questions in my niche and rerun everything in 30 days.\n\nAnyone here gone after \"X alternative\" questions on purpose and actually seen ChatGPT start naming you? How long did it take?",
+      "subreddit": "GrowthHacking",
+      "title": "Ran 50 buyer questions through ChatGPT and Google AI. Semrush wins almost everything, except the \"cheaper alternative\" questions",
+      "url": "https://v.redd.it/hi96u6kynj5i1"
+    }
+  ]
+}

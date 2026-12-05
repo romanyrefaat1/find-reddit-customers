@@ -159,15 +159,9 @@ class AgentRunner:
 
                     now_mono = time.monotonic()
                     if stage_changed or (now_mono - last_log_sync >= LIVE_LOG_SYNC_INTERVAL_SEC):
-                        live_log_path = run_dir / "log.md"
-                        current_log_md = (
-                            live_log_path.read_text(encoding="utf-8")
-                            if live_log_path.is_file()
-                            else _format_live_log(live_lines)
-                        )
                         self.store.update_run(
                             run_id,
-                            log_md=current_log_md,
+                            log_md=_format_live_log(live_lines),
                         )
                         last_log_sync = now_mono
 

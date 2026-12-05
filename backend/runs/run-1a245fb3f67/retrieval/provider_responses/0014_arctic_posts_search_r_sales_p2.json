@@ -1,0 +1,68 @@
+{
+  "params": {
+    "subreddit": "sales",
+    "after": 1793878662,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url",
+    "before": 1796269945
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "NylonMyWatch",
+      "created_utc": 1796269178,
+      "id": "1ybjpar",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "sales",
+      "title": "Navigating conflicting management direction and accountability without authority",
+      "url": "https://www.reddit.com/r/sales/comments/1ybjpar/navigating_conflicting_management_direction_and/"
+    },
+    {
+      "author": "Stellaaaa53",
+      "created_utc": 1796268532,
+      "id": "1ybjhds",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "sales",
+      "title": "Any sales tips for someone just starting out?",
+      "url": "https://www.reddit.com/r/sales/comments/1ybjhds/any_sales_tips_for_someone_just_starting_out/"
+    },
+    {
+      "author": "Stellaaaa53",
+      "created_utc": 1796268464,
+      "id": "1ybjgku",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "sales",
+      "title": "Any sales tips for someone just starting out?",
+      "url": "https://www.reddit.com/r/sales/comments/1ybjgku/any_sales_tips_for_someone_just_starting_out/"
+    },
+    {
+      "author": "crashcody",
+      "created_utc": 1796267389,
+      "id": "1ybj379",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "sales",
+      "title": "SaaS BDR vs Product Manager",
+      "url": "https://www.reddit.com/r/sales/comments/1ybj379/saas_bdr_vs_product_manager/"
+    },
+    {
+      "author": "ChargeInfamous7175",
+      "created_utc": 1796266463,
+      "id": "1ybird5",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "sales",
+      "title": "Seeking mentorship/Guidance",
+      "url": "https://www.reddit.com/r/sales/comments/1ybird5/seeking_mentorshipguidance/"
+    }
+  ]
+}

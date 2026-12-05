@@ -1,17 +1,17 @@
 [
   {
-    "id": "run-1a245af3dae",
+    "id": "run-1a2463f433b",
     "websiteUrl": "https://expandi.io",
     "targetAudience": "Expandi is designed for sales teams, lead generation agencies, and founders who rely on LinkedIn and cold email to generate leads and book meetings. It's particularly suited for teams managing multiple sales reps or client accounts that need to automate outreach, coordinate campaigns, track buyer signals, and manage conversations across both channels. Ideal for B2B businesses, sales agencies, SDR teams, and GTM teams looking to scale outbound without losing visibility or control.",
     "pricingTier": "private",
     "showcaseConsentGranted": false,
     "status": "completed",
-    "createdAt": "2026-12-05T10:10:42.222994+00:00",
-    "updatedAt": "2026-12-05T10:37:10.672518+00:00",
-    "completedAt": "2026-12-05T10:37:10.672485+00:00",
-    "prospectsCount": 4,
-    "aTierCount": 1,
-    "averageScore": 8.0,
+    "createdAt": "2026-12-05T12:48:00.827235+00:00",
+    "updatedAt": "2026-12-05T13:08:53.715753+00:00",
+    "completedAt": "2026-12-05T13:08:53.715742+00:00",
+    "prospectsCount": 3,
+    "aTierCount": 0,
+    "averageScore": 7.0,
     "errorMessage": null,
     "isDemo": false,
     "currentStageIndex": 6,
@@ -51,62 +51,6 @@
         "label": "Preparing the final deliverables",
         "description": "Compiling results.csv, results.md, and log.md.",
         "status": "completed"
-      }
-    ],
-    "notes": null
-  },
-  {
-    "id": "run-1a23ea8a030",
-    "websiteUrl": "https://expandi.io",
-    "targetAudience": "Expandi is designed for sales teams, lead generation agencies, and founders who rely on LinkedIn and cold email to generate leads and book meetings. It's particularly suited for teams managing multiple sales reps or client accounts that need to automate outreach, coordinate campaigns, track buyer signals, and manage conversations across both channels. Ideal for B2B businesses, sales agencies, SDR teams, and GTM teams looking to scale outbound without losing visibility or control.",
-    "pricingTier": "private",
-    "showcaseConsentGranted": false,
-    "status": "running",
-    "createdAt": "2026-12-04T01:26:08.176667+00:00",
-    "updatedAt": "2026-12-04T01:27:53.693615+00:00",
-    "completedAt": null,
-    "prospectsCount": null,
-    "aTierCount": null,
-    "averageScore": null,
-    "errorMessage": null,
-    "isDemo": false,
-    "currentStageIndex": 3,
-    "stages": [
-      {
-        "id": "understand_website",
-        "label": "Understanding the website",
-        "description": "Analyzing product positioning, features, and value proposition.",
-        "status": "completed"
-      },
-      {
-        "id": "identify_audience",
-        "label": "Identifying the target audience",
-        "description": "Extracting buyer pain points and high-intent search queries.",
-        "status": "completed"
-      },
-      {
-        "id": "discover_conversations",
-        "label": "Discovering relevant Reddit conversations",
-        "description": "Searching relevant subreddits for active problem discussions.",
-        "status": "completed"
-      },
-      {
-        "id": "evaluate_opportunities",
-        "label": "Evaluating candidate opportunities",
-        "description": "Reviewing excerpts, intent signals, and validation flags.",
-        "status": "active"
-      },
-      {
-        "id": "rank_prospects",
-        "label": "Ranking potential customers",
-        "description": "Applying semantic similarity and buyer scoring.",
-        "status": "pending"
-      },
-      {
-        "id": "prepare_deliverables",
-        "label": "Preparing the final deliverables",
-        "description": "Compiling results.csv, results.md, and log.md.",
-        "status": "pending"
       }
     ],
     "notes": null

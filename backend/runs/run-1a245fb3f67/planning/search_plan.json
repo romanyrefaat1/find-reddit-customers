@@ -1,0 +1,261 @@
+{
+  "product": "An all-in-one LinkedIn and email sales automation platform for scaling multi-channel outbound outreach.",
+  "buyer": "Sales managers, agency owners, and founders managing multiple LinkedIn accounts or SDR teams who need to unify outreach and track buyer signals.",
+  "specific_problem": "Fragmented outreach workflows, manual LinkedIn prospecting, and the inability to coordinate multi-channel sequences across teams without stepping on each other's toes.",
+  "not_buyers": [
+    "B2C e-commerce store owners",
+    "Solo freelancers not doing outbound sales",
+    "Marketing teams focused solely on content creation",
+    "Companies with no interest in cold outreach"
+  ],
+  "generic": false,
+  "subreddits": [
+    "sales",
+    "salesengineers",
+    "startups",
+    "marketing",
+    "leadgeneration",
+    "entrepreneur",
+    "saas",
+    "growthhacking",
+    "coldemail",
+    "linkedin",
+    "b2bmarketing",
+    "smallbusiness"
+  ],
+  "subreddit_queries": [
+    "sales",
+    "outreach",
+    "prospecting",
+    "automation",
+    "linkedin"
+  ],
+  "search_queries": [
+    "best linkedin automation tools for teams",
+    "alternatives to Waalaxy for agencies",
+    "how to scale linkedin outreach without getting banned",
+    "combining linkedin and email for outbound",
+    "Expandi vs Lemlist for cold outreach",
+    "tools for managing multiple linkedin accounts",
+    "how to track buyer signals on linkedin",
+    "best software for b2b lead generation",
+    "is Expandi worth the price for small teams",
+    "shared inbox for linkedin messages"
+  ],
+  "query_breakdown": {
+    "capability_queries": [
+      "best Multi-channel Sequencing tools",
+      "best Shared Global Inbox tools"
+    ],
+    "buyer_intent_queries": [
+      "looking for Multi-channel Sequencing software",
+      "how to combine linkedin and email outreach",
+      "best multi-channel sales automation",
+      "looking for Shared Global Inbox software",
+      "shared inbox for linkedin sales",
+      "manage multiple linkedin accounts for team"
+    ],
+    "competitor_queries": [
+      "alternatives to Waalaxy",
+      "switch from Waalaxy",
+      "Waalaxy issues OR restrictions OR frustrated",
+      "alternatives to Lemlist",
+      "switch from Lemlist",
+      "Lemlist issues OR restrictions OR frustrated",
+      "alternatives to Dripify",
+      "switch from Dripify",
+      "Dripify issues OR restrictions OR frustrated",
+      "Apollo.io alternative"
+    ],
+    "all_queries": [
+      "looking for Multi-channel Sequencing software",
+      "how to combine linkedin and email outreach",
+      "best multi-channel sales automation",
+      "looking for Shared Global Inbox software",
+      "shared inbox for linkedin sales",
+      "alternatives to Waalaxy",
+      "switch from Waalaxy",
+      "Waalaxy issues OR restrictions OR frustrated",
+      "alternatives to Lemlist",
+      "switch from Lemlist",
+      "Lemlist issues OR restrictions OR frustrated",
+      "best Multi-channel Sequencing tools",
+      "best Shared Global Inbox tools"
+    ]
+  },
+  "example_posts": [
+    "{'title': 'Best tool for managing 5+ LinkedIn accounts for my agency?', 'body': \"I'm running an agency and need a way to manage outreach for multiple clients without logging in and out constantly. Does anyone have experience with Expandi or similar tools for team management?\"}",
+    "{'title': 'How are you guys combining LinkedIn and Email?', 'body': \"I've been doing them separately but it's a mess. Looking for a platform that lets me run them as one sequence so I don't double-tap prospects. Any recommendations?\"}",
+    "{'title': 'Expandi vs Dripify - which one is safer?', 'body': \"I'm terrified of getting my LinkedIn account restricted. Which of these has better safety limits and proxy support for a team of 3 SDRs?\"}",
+    "{'title': 'Struggling to keep track of replies across channels', 'body': \"My team is losing track of warm leads because they're scattered between LinkedIn DMs and email. Is there a tool with a 'global inbox' that actually works?\"}"
+  ],
+  "product_profile": {
+    "product_name": "",
+    "product_description": "Expandi is a GTM automation platform that combines LinkedIn and email outreach into a single, unified workflow, featuring shared inboxes, campaign builders, and signal-based lead tracking.",
+    "core_capabilities": [
+      {
+        "name": "Multi-channel Sequencing",
+        "description": "Automated LinkedIn and email outreach combined into one sequence.",
+        "problems_solved": [
+          "Disconnected outreach",
+          "Low meeting booking rates"
+        ],
+        "buyer_phrases": [
+          "how to combine linkedin and email outreach",
+          "best multi-channel sales automation"
+        ]
+      },
+      {
+        "name": "Shared Global Inbox",
+        "description": "Centralized management of all prospect conversations across team members.",
+        "problems_solved": [
+          "Losing warm conversations",
+          "Team overlap/stepping on toes"
+        ],
+        "buyer_phrases": [
+          "shared inbox for linkedin sales",
+          "manage multiple linkedin accounts for team"
+        ]
+      }
+    ],
+    "features": [
+      "LinkedIn automation",
+      "Cold email integration",
+      "Shared workspace",
+      "Signal-based lead generation",
+      "AI-powered message personalization",
+      "Campaign builder"
+    ],
+    "problems_by_feature": {},
+    "relevant_workflows": [
+      "Prospecting from LinkedIn signals",
+      "Running shared campaigns across a team",
+      "Managing multiple client LinkedIn accounts"
+    ],
+    "ideal_customer_profiles": [
+      "B2B Sales Teams",
+      "Lead Generation Agencies",
+      "Startup Founders",
+      "Recruitment Agencies"
+    ],
+    "potential_buyer_roles": [
+      "Head of Sales",
+      "Sales Operations Manager",
+      "Founder/CEO",
+      "SDR Manager"
+    ],
+    "not_buyers": [
+      "B2C e-commerce store owners",
+      "Solo freelancers not doing outbound sales",
+      "Marketing teams focused solely on content creation",
+      "Companies with no interest in cold outreach"
+    ]
+  },
+  "competitors": [
+    {
+      "name": "Waalaxy",
+      "category": "direct",
+      "aliases": [
+        "Waalaxy"
+      ],
+      "relevant_capabilities": [
+        "LinkedIn automation",
+        "Email sequences"
+      ],
+      "ambiguous": false,
+      "context_terms": [
+        "software",
+        "tool",
+        "automation",
+        "outreach",
+        "linkedin",
+        "email",
+        "crm",
+        "campaign",
+        "account",
+        "pricing",
+        "alternative",
+        "switch"
+      ]
+    },
+    {
+      "name": "Lemlist",
+      "category": "direct",
+      "aliases": [
+        "Lemlist"
+      ],
+      "relevant_capabilities": [
+        "Cold email",
+        "Multi-channel outreach"
+      ],
+      "ambiguous": false,
+      "context_terms": [
+        "software",
+        "tool",
+        "automation",
+        "outreach",
+        "linkedin",
+        "email",
+        "crm",
+        "campaign",
+        "account",
+        "pricing",
+        "alternative",
+        "switch"
+      ]
+    },
+    {
+      "name": "Dripify",
+      "category": "direct",
+      "aliases": [
+        "Dripify"
+      ],
+      "relevant_capabilities": [
+        "LinkedIn automation",
+        "Team management"
+      ],
+      "ambiguous": false,
+      "context_terms": [
+        "software",
+        "tool",
+        "automation",
+        "outreach",
+        "linkedin",
+        "email",
+        "crm",
+        "campaign",
+        "account",
+        "pricing",
+        "alternative",
+        "switch"
+      ]
+    },
+    {
+      "name": "Apollo.io",
+      "category": "adjacent",
+      "aliases": [
+        "Apollo.io",
+        "Apollo"
+      ],
+      "relevant_capabilities": [
+        "Lead database",
+        "Email outreach"
+      ],
+      "ambiguous": true,
+      "context_terms": [
+        "software",
+        "tool",
+        "automation",
+        "outreach",
+        "linkedin",
+        "email",
+        "crm",
+        "campaign",
+        "account",
+        "pricing",
+        "alternative",
+        "switch"
+      ]
+    }
+  ]
+}

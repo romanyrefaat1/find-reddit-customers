@@ -1,0 +1,67 @@
+{
+  "params": {
+    "subreddit": "entrepreneur",
+    "after": 1793883124,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url"
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "DependentGuidance791",
+      "created_utc": 1796460910,
+      "id": "1ydd9u4",
+      "num_comments": 2,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "Entrepreneur",
+      "title": "Looking for a technical co-founder for AI/automation startup",
+      "url": "https://www.reddit.com/r/Entrepreneur/comments/1ydd9u4/looking_for_a_technical_cofounder_for/"
+    },
+    {
+      "author": "AutoModerator",
+      "created_utc": 1796457662,
+      "id": "1ydceiw",
+      "num_comments": 6,
+      "score": 3,
+      "selftext": "Big or small, a win is a win. First sale, first client, or first time paying yourself, share it here. This community loves to celebrate with you. No win is too minor to mention.",
+      "subreddit": "Entrepreneur",
+      "title": "Success Saturday: What's Going Right | December 05, 2026",
+      "url": "https://www.reddit.com/r/Entrepreneur/comments/1ydceiw/success_saturday_whats_going_right_december_05/"
+    },
+    {
+      "author": "Nervous_Ladder_9796",
+      "created_utc": 1796443903,
+      "id": "1yd8c24",
+      "num_comments": 1,
+      "score": 0,
+      "selftext": "[removed]",
+      "subreddit": "Entrepreneur",
+      "title": "Validating an idea: flat-fee collection after you win small claims",
+      "url": "https://www.reddit.com/r/Entrepreneur/comments/1yd8c24/validating_an_idea_flatfee_collection_after_you/"
+    },
+    {
+      "author": "Roodut",
+      "created_utc": 1796404998,
+      "id": "1yctw2x",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "Entrepreneur",
+      "title": "Building with AI is breaking the economics of business.",
+      "url": "https://www.reddit.com/r/Entrepreneur/comments/1yctw2x/building_with_ai_is_breaking_the_economics_of/"
+    },
+    {
+      "author": "AutoModerator",
+      "created_utc": 1796371252,
+      "id": "1ycinx6",
+      "num_comments": 44,
+      "score": 8,
+      "selftext": "Share your website, pitch, logo, idea, pricing, copy, or anything else you want honest eyes on. Tell us what you're looking for: brutal honesty, general impressions, or specific questions. \n\nReturn the favour and leave feedback for someone else while you're here.",
+      "subreddit": "Entrepreneur",
+      "title": "Feedback Friday: Rate My Ideas | December 04, 2026",
+      "url": "https://www.reddit.com/r/Entrepreneur/comments/1ycinx6/feedback_friday_rate_my_ideas_december_04_2026/"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "params": {
+    "subreddit": "salesengineers",
+    "after": 1793878666,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url",
+    "before": 1794193684
+  },
+  "count": 19,
+  "sample": [
+    {
+      "author": "alphaK12",
+      "created_utc": 1794112285,
+      "id": "1xqpt8w",
+      "num_comments": 8,
+      "score": 0,
+      "selftext": "I just received an offer from a late-stage startup in the same space. My current OTE is $250k (80/20), and I earned $280k last year. The latest counteroffer is $270k (80/20) within a range of $200k–$300k, but I am losing the 401k match and education credit. What is the best way to negotiate if the hiring team will not move? ",
+      "subreddit": "salesengineers",
+      "title": "What is the most effective strategy for negotiating an offer that sits just under the maximum amount shown in the job posting?",
+      "url": "https://www.reddit.com/r/salesengineers/comments/1xqpt8w/what_is_the_most_effective_strategy_for/"
+    },
+    {
+      "author": "shwiftyyy_",
+      "created_utc": 1794111401,
+      "id": "1xqpjuh",
+      "num_comments": 2,
+      "score": 1,
+      "selftext": "I understand the general transition path and realize everyone’s experience differs from one another.\n\nI was wondering what you would do in my position to make this transition. For reference, I have 2 YOE as a UX/UI Designer and 3 as a Frontend Product Engineer (essentially a hybrid of design and development). I primarily design and develop CRM and CMS systems.\n\nI love SaaS, particularly CRMs and CMSes and understand these two platforms deeply from an architectural and user experience perspective. \n\nMy current portfolio reads as a designer more than anything. I showcase some case studies of my designs, process, and how I built them.\n\nHow would you recommend I pivot my resume/portfolio and what skills specifically should I hone in on? I understand soft skills, selling, etc etc. I mean moreso skills I can study or learn in a linear sense.\n\nThanks!!",
+      "subreddit": "salesengineers",
+      "title": "Transitioning from Frontend Product Engineer to Sales Engineer",
+      "url": "https://www.reddit.com/r/salesengineers/comments/1xqpjuh/transitioning_from_frontend_product_engineer_to/"
+    },
+    {
+      "author": "Nothrowawayaccount7",
+      "created_utc": 1794110740,
+      "id": "1xqpcnw",
+      "num_comments": 23,
+      "score": 2,
+      "selftext": "I live in the Bay Area right now but have been thinking about moving with my family to Europe, where there aren’t really any jobs similar to what I do. I’m considering asking my company if I’d be able to keep my current job and make the move, while continuing to work PST hours.  \nI’m a Sales Engineer at a mid-sized tech company and have 10+ years of experience, including a few years at a Fortune 500. I make $250k+ OTE. I’m sure some of that comp is tied to being in the Bay Area, since it makes onsite demos and customer visits easier. That said, since the pandemic I’ve only been doing around two onsites a year. I’ve also been with the company for about five years.  \nIf they were open to the move, I’d be willing to fly back to the US for the occasional onsite at my own expense, especially if they were willing to keep most of my current comp.  \nI’ve actually worked remotely from Europe before while keeping California hours, without really advertising that I was doing it, and it worked surprisingly well. I’m a night owl anyway, so I don’t mind having my daytime free and working later into the evening.  \nAm I crazy for even bringing this up with my manager at some point? Has anyone successfully done something similar?",
+      "subreddit": "salesengineers",
+      "title": "Working remotely from EMEA long term",
+      "url": "https://www.reddit.com/r/salesengineers/comments/1xqpcnw/working_remotely_from_emea_long_term/"
+    },
+    {
+      "author": "Gloomy_Hotel_6298",
+      "created_utc": 1794092133,
+      "id": "1xqjb2x",
+      "num_comments": 5,
+      "score": 0,
+      "selftext": "Hi guys - I completed med school and did not do residency. Prior to medicine I was in strategy consulting and tech bizops. I have two paths in front of me I’d like advice on pursuing:\n\n1) Tech Healthcare Life Science SE/SA/FDE - have an opportunity at Salesforce and a number of healthcare startups. I understand most big tech have HCLS groups too and could be longer term bets. TC caps at 300k (split cash and RSU); Pros: Remote / Less competitive nice; Cons: Perpetual layoff uncertainty..longer, more conservative sales process vs other verticals\n\n2) Medical Science Liason - essentially field SE for pharma companies: work with prescribers and educate them on new drugs/pipeline etc; TC caps at 300k (cash heavy with pharma RSU); Pros: Gated to advanced degrees, Pharma pipeline is endless; Cons: Perpetual layoffs due to uncertain pipelines, field based with heavy travel requirements (some offer company car which can be a +). Role requires experience - need to hustle for your first role, after 1-2 yrs you should remain in demand if you move into a growing therapeutic area\n\n  \nif you were in my shoes which route would you go? I want to work in Atlanta/GA and 1 offers more remote flexibility // 2 has southeast opportunities but most opportunities are in the NE by traditional Pharma hubs. I personally enjoy tech more but not sure if my background is better suited in Pharma proper",
+      "subreddit": "salesengineers",
+      "title": "SE/SA or MSL",
+      "url": "https://www.reddit.com/r/salesengineers/comments/1xqjb2x/sesa_or_msl/"
+    },
+    {
+      "author": "aurelian_light",
+      "created_utc": 1794061415,
+      "id": "1xq7js5",
+      "num_comments": 10,
+      "score": 4,
+      "selftext": "Does anyone use CRM to track anything related to deals? If so is it a couple of fields in the opportunity record? Do you have your own objects to track things in? Are you using Activities? Interested in how others interact with the company CRM (mainly Salesforce). ",
+      "subreddit": "salesengineers",
+      "title": "SE CRM Space for tracking",
+      "url": "https://www.reddit.com/r/salesengineers/comments/1xq7js5/se_crm_space_for_tracking/"
+    }
+  ]
+}

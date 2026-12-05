@@ -1,0 +1,67 @@
+{
+  "params": {
+    "subreddit": "sales",
+    "after": 1793878662,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url"
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "sweetbutcrazy",
+      "created_utc": 1796469961,
+      "id": "1ydfmcw",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "sales",
+      "title": "Looking for feedback on proposed sales framework",
+      "url": "https://www.reddit.com/r/sales/comments/1ydfmcw/looking_for_feedback_on_proposed_sales_framework/"
+    },
+    {
+      "author": "Stunning-Extension80",
+      "created_utc": 1796467449,
+      "id": "1ydeyg8",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "sales",
+      "title": "Question for sales development agency founders",
+      "url": "https://www.reddit.com/r/sales/comments/1ydeyg8/question_for_sales_development_agency_founders/"
+    },
+    {
+      "author": "Defiant-Item2832",
+      "created_utc": 1796463369,
+      "id": "1yddwfk",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "sales",
+      "title": "Agreement with prospect in appointment setting.",
+      "url": "https://www.reddit.com/r/sales/comments/1yddwfk/agreement_with_prospect_in_appointment_setting/"
+    },
+    {
+      "author": "RedditUser448",
+      "created_utc": 1796457046,
+      "id": "1ydc8cx",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "sales",
+      "title": "Life Insurance vs Tax Relief vs Merchant Cash Advance Sales - Best Option?",
+      "url": "https://www.reddit.com/r/sales/comments/1ydc8cx/life_insurance_vs_tax_relief_vs_merchant_cash/"
+    },
+    {
+      "author": "RedditUser1468",
+      "created_utc": 1796456265,
+      "id": "1ydc0sr",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "sales",
+      "title": "Life Insurance vs Tax Relief vs Merchant Cash Advance Sales - Best Option?",
+      "url": "https://www.reddit.com/r/sales/comments/1ydc0sr/life_insurance_vs_tax_relief_vs_merchant_cash/"
+    }
+  ]
+}

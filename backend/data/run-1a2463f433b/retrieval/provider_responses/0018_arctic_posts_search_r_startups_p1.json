@@ -1,0 +1,67 @@
+{
+  "params": {
+    "subreddit": "startups",
+    "after": 1793883098,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url"
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "lord_manjot",
+      "created_utc": 1796472126,
+      "id": "1ydg7uo",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "startups",
+      "title": "Which VCs fund B2B tech companies based on product growth metrics instead of just revenue? (I will not promote)",
+      "url": "https://www.reddit.com/r/startups/comments/1ydg7uo/which_vcs_fund_b2b_tech_companies_based_on/"
+    },
+    {
+      "author": "lord_manjot",
+      "created_utc": 1796472019,
+      "id": "1ydg6b6",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "startups",
+      "title": "Which VCs fund B2B tech companies based on product growth metrics instead of just revenue? (I will not promote)",
+      "url": "https://www.reddit.com/r/startups/comments/1ydg6b6/which_vcs_fund_b2b_tech_companies_based_on/"
+    },
+    {
+      "author": "lord_manjot",
+      "created_utc": 1796471767,
+      "id": "1ydg3nd",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "startups",
+      "title": "Which VCs fund B2B tech companies based on product growth metrics instead of just revenue?(I will not promote)",
+      "url": "https://www.reddit.com/r/startups/comments/1ydg3nd/which_vcs_fund_b2b_tech_companies_based_on/"
+    },
+    {
+      "author": "Agitated-Long-71",
+      "created_utc": 1796466036,
+      "id": "1ydelan",
+      "num_comments": 8,
+      "score": 2,
+      "selftext": "I'm a final-year engineering student at IIIT Delhi, India. I have a Microsoft PPO, but I've always wanted to build something of my own rather than follow the conventional corporate path.\n\nA little about me: I'm a technical generalist with experience across full-stack development, AI/ML, and building end-to-end products. I'm comfortable exploring unfamiliar domains, learning quickly, and using AI tools to build things and get things done. I've worked on multiple projects, explored startup ideas, and participated in hackathons.\n\nI have around **6 months** that I want to dedicate seriously to trying entrepreneurship before joining my job.\n\nThe problem is that while I know how to build products, I don't really know how to identify the right problems, find customers, validate ideas, or turn a product into a sustainable business. More importantly, **I don't know where or how to find genuine startup opportunities** rather than just brainstorming random ideas.\n\nI don't have a co-founder or a strong startup network either.\n\nI'd love advice from people who've built startups or been in a similar situation:\n\n1. How do you discover genuine startup opportunities and problems worth solving?\n2. How would you approach these 6 months?\n3. Should I join an early-stage startup to learn how businesses work or build independently?\n4. How do you find potential co-founders, mentors, or people to build with?\n5. What milestones would you set before deciding to pursue a startup full-time?\n\nI'm genuinely looking to give entrepreneurship a serious shot and would appreciate practical advice, personal experiences, and honest opinions.",
+      "subreddit": "startups",
+      "title": "I will not promote | Have a Microsoft PPO, but want to try building a startup. How should I approach the next 6 months?",
+      "url": "https://www.reddit.com/r/startups/comments/1ydelan/i_will_not_promote_have_a_microsoft_ppo_but_want/"
+    },
+    {
+      "author": "Agitated-Long-71",
+      "created_utc": 1796465854,
+      "id": "1ydejk5",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "I'm a final-year engineering student at IIIT Delhi, India. I have a Microsoft PPO, but I've always wanted to build something of my own rather than follow the conventional corporate path.\n\nA little about me: I'm a technical generalist with experience across full-stack development, AI/ML, and building end-to-end products. I'm comfortable exploring unfamiliar domains, learning quickly, and using AI tools to build things and get things done. I've worked on multiple projects, explored startup ideas, and participated in hackathons.\n\nI have around **6 months** that I want to dedicate seriously to trying entrepreneurship before joining my job.\n\nThe problem is that while I know how to build products, I don't really know how to identify the right problems, find customers, validate ideas, or turn a product into a sustainable business. More importantly, **I don't know where or how to find genuine startup opportunities** rather than just brainstorming random ideas.\n\nI don't have a co-founder or a strong startup network either.\n\nI'd love advice from people who've built startups or been in a similar situation:\n\n1. How do you discover genuine startup opportunities and problems worth solving?\n2. How would you approach these 6 months?\n3. Should I join an early-stage startup to learn how businesses work or build independently?\n4. How do you find potential co-founders, mentors, or people to build with?\n5. What milestones would you set before deciding to pursue a startup full-time?\n\nI'm genuinely looking to give entrepreneurship a serious shot and would appreciate practical advice, personal experiences, and honest opinions.",
+      "subreddit": "startups",
+      "title": "I will not promote | Have a Microsoft PPO, but want to try building a startup. How should I approach the next 6 months?",
+      "url": "https://www.reddit.com/r/startups/comments/1ydejk5/i_will_not_promote_have_a_microsoft_ppo_but_want/"
+    }
+  ]
+}

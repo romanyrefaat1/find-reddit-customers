@@ -1,0 +1,68 @@
+{
+  "params": {
+    "subreddit": "startups",
+    "after": 1793878670,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url",
+    "before": 1796205890
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "SadDelay4729",
+      "created_utc": 1796204794,
+      "id": "1yaujrp",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "startups",
+      "title": "I spent 6 months building a product. Here’s what I got wrong (I will not promote)",
+      "url": "https://www.reddit.com/r/startups/comments/1yaujrp/i_spent_6_months_building_a_product_heres_what_i/"
+    },
+    {
+      "author": "SadDelay4729",
+      "created_utc": 1796203962,
+      "id": "1yaubyn",
+      "num_comments": 2,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "startups",
+      "title": "I spent 6 months building a furniture assembly tool. Here’s what I got wrong （I will not promote)",
+      "url": "https://www.reddit.com/r/startups/comments/1yaubyn/i_spent_6_months_building_a_furniture_assembly/"
+    },
+    {
+      "author": "maa-zuda-2093",
+      "created_utc": 1796203603,
+      "id": "1yau8g7",
+      "num_comments": 3,
+      "score": 0,
+      "selftext": "&#x200B;\n\nHey everyone!\n\nYou might have heard of global brands/companies making dedicated slip-on covers so athletes can walk on concrete in their track spikes without ruining them, instead of changing to shoes or getting a piggyback ride on their friends to the bathroom.\n\nThey’re blowing up in the US and Australia. Yet, if you search \"shoe spike cover\" on Amazon India or Flipkart today, you’ll find zero dedicated options. India being the cheapest manufacturing and labor market. And, the international products cost around $60, while in india, you can manufacture it for 3-4$\n\nWith over 1.5–2 million active track, cricket, and football athletes in India wearing metal spikes, why hasn't anyone built this here yet? I did a basic manufacturing cost research, and it definitely seems feasible wrt the cost of these sports shoes? So, I'm building my company. I already have the product in testing. We just need an investor to fire it off. The demand is there, specially with run clubs and sports coaching centres coming up everywhere. Lets see where it goes. ",
+      "subreddit": "startups",
+      "title": "To da atheletes, cricketers and footballers tired of walking on your heels (I will not promote)",
+      "url": "https://www.reddit.com/r/startups/comments/1yau8g7/to_da_atheletes_cricketers_and_footballers_tired/"
+    },
+    {
+      "author": "nickvaliotti",
+      "created_utc": 1796203495,
+      "id": "1yau7el",
+      "num_comments": 27,
+      "score": 7,
+      "selftext": "Okay, so I worked with a company that had already bought an AI analytics tool, and 3 months later nobody on the leadership team was using its numbers in meetings.\n\nWe didn't touch the tool at all. We opened a doc and wrote down what their 11 main metrics actually meant, stuff like what counts as an active customer and which month a refund belongs to. It took 3 weeks, and half of the 11 had 2 different answers depending on who you asked. One had 4.\n\nNobody in the company had ever sat down and decided what a customer is. Once each definition was written down and signed off by someone who had the authority to do that, the tool they already had started giving numbers people actually used to make decisions.\n\nHow does this work on your team? Is there one person who owns each definition, or does it just get argued out whenever two numbers don't match?",
+      "subreddit": "startups",
+      "title": "If you asked 2 people on your startup (or SaaS) team what an \"active customer\" is, would they give you the same answer? (I will not promote)",
+      "url": "https://www.reddit.com/r/startups/comments/1yau7el/if_you_asked_2_people_on_your_startup_or_saas/"
+    },
+    {
+      "author": "vasaya",
+      "created_utc": 1796200451,
+      "id": "1yateep",
+      "num_comments": 16,
+      "score": 14,
+      "selftext": "Deciding between 2 biz ideas and would like third party unbiased POVs on which has better potential to be a steady, long term, viable business.\n\n**Option A:** Platform where corporates and communities and lifestyle spaces like coworking, hotels, coliving can book plug n play experiences - workshops, activities, wellness, webinars etc for their team, spaces, audience members etc either on site or at their chosen venue. \n\n**Option B**: A creative collective connecting businesses, brands and event organizers with photographers, videographers, content creator live shoots, drone operators for live event shoots like offsites or creating social media content for tiktok/ig (not ugc)\n\nI'm not looking at fun or exciting but at market demand, ease of acquiring first customers, ease of recruiting partners/suppliers, ability to operate without constant handholding of customers, recurring revenue, margins and operational complexity.\n\nIdeally, I want to build something that doesn't depend on the founder constantly doing sales, managing projects and maintaining relationships to keep the business running.\n\nIf you were starting from scratch with limited capital, which would you commit to for a steady, sustainable business over the next 5–10 years, and why? What blind spots, risks or challenges am I underestimating with either model?\n\nAny the **blind spots or risks** in either model that I’m probably underestimating?",
+      "subreddit": "startups",
+      "title": "Which business would you commit to? I will not promote",
+      "url": "https://www.reddit.com/r/startups/comments/1yateep/which_business_would_you_commit_to_i_will_not/"
+    }
+  ]
+}

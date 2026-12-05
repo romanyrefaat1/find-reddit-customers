@@ -1,0 +1,68 @@
+{
+  "params": {
+    "subreddit": "growthhacking",
+    "after": 1793883120,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url",
+    "before": 1795590030
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "TunbridgeWellsGirl",
+      "created_utc": 1795553360,
+      "id": "1y4oeug",
+      "num_comments": 17,
+      "score": 2,
+      "selftext": "Think of content like pizza.\n\nInstead of creating more content, cut the content you have into slices & distribute it.\n\nFor example one blog post can be repurposed into a newsletter, social media post & a video clip.\n\nYou'll save loads of time, especially if you use templates so you don't have to create from scratch every time.\n\nDo you repurpose your content? \n\nP.S. What's your fav pizza?🍕 \n\n  \n\n\n  \n",
+      "subreddit": "GrowthHacking",
+      "title": "You don't need to create more content!",
+      "url": "https://i.redd.it/91lnvro38m3i1.jpeg"
+    },
+    {
+      "author": "theroimaniac",
+      "created_utc": 1795552622,
+      "id": "1y4o3xn",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "GrowthHacking",
+      "title": "Why is no one talking about AI Agents in LinkedIn Outreach? 🤔",
+      "url": "https://www.reddit.com/r/GrowthHacking/comments/1y4o3xn/why_is_no_one_talking_about_ai_agents_in_linkedin/"
+    },
+    {
+      "author": "kailouissss",
+      "created_utc": 1795548374,
+      "id": "1y4mam5",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "GrowthHacking",
+      "title": "The gap between a visitor and a buyer is not trust. It is the fear of looking stupid",
+      "url": "https://www.reddit.com/r/GrowthHacking/comments/1y4mam5/the_gap_between_a_visitor_and_a_buyer_is_not/"
+    },
+    {
+      "author": "Palunath",
+      "created_utc": 1795537486,
+      "id": "1y4hku8",
+      "num_comments": 0,
+      "score": 0,
+      "selftext": "Hey everyone!  \nI’ve recently launched **Repiks**, a free online image optimizer that allows users to compress and resize images directly in their browser.  \nThe goal is to make image optimization simple, fast, and accessible without requiring users to install anything or create an account.  \nI’m currently facing a challenge that I think many indie hackers experience: **getting people to actually discover and use the product.**  \nHere’s where I’m at:  \nThe product is publicly launched.  \nThe website is live.  \nCurrent traffic is still very low (less than 100 visitors/month).  \nI haven’t really started working on SEO yet.  \nI’m building this as a solo project with a very limited budget.  \nI’d love to hear from people who have successfully grown a small SaaS or a free online tool.  \nA few questions:  \nWhat would you prioritize to get the first 1,000 monthly visitors?  \nIs SEO the best long-term strategy for this type of tool, or would you focus on communities like Reddit, Product Hunt, and other platforms?  \nHow do you find relevant keywords when competing against established image optimization tools?  \nWhat are some underrated ways to get organic traffic without spending money on ads?  \nI’m not looking for overnight growth. I want to build a sustainable source of organic traffic over time.  \nAny advice, personal experience, or criticism of my approach would be greatly appreciated!  \nThanks!",
+      "subreddit": "GrowthHacking",
+      "title": "How would you get your first consistent traffic for a newly launched SaaS?",
+      "url": "https://www.reddit.com/r/GrowthHacking/comments/1y4hku8/how_would_you_get_your_first_consistent_traffic/"
+    },
+    {
+      "author": "Senior-Ad-4968",
+      "created_utc": 1795533505,
+      "id": "1y4fvka",
+      "num_comments": 8,
+      "score": 3,
+      "selftext": "*Formatted for scannability, speaking directly to technical founders, engineers, and product leaders who are tired of vanity metrics.*\n\nMost B2B and software marketing is run on vibes. You pick a few hashtags, watch a post collect a dozen likes, and convince yourself it worked.\n\nFor an engineering consultancy with finite capacity, guessing is too expensive. So we built **RocketAdds**—an automated testing engine—and set it loose on a live, untouched 28-day experiment across four of our product pipelines.\n\nInstead of waiting until we have a cherry-picked case study, we just published the live methods paper and opened up the experiment log on Day 5.\n\nHere is the mathematical architecture running under the hood:\n\n**1. Weighting Intent, Not Vanity**  \nA passive \"like\" is cheap evidence. A link tap predicts revenue. We separate signals at collection and apply strict weights:  \n• Like / Reaction = 1  \n• Comment = 3  \n• Tap-out / Link Click = 6\n\n**2. Exponential Attention Decay (\\\\(t\\_{1/2} = 6\\\\text{ hours}\\\\))**  \nA reaction in the first 60 minutes proves the hook stopped a scroll. A reaction 48 hours later is usually someone clearing notifications. Every signal is discounted by delay:  \n\\\\(\\\\text{Value} = \\\\text{Weight} \\\\times e\\^{(-\\\\ln(2) \\\\times \\\\text{delay\\\\\\_hours} / 6)}\\\\)\n\n**3. Controlling for Noise & Volume**  \n• **Sample Floor:** No tag bucket is ranked until it clears \\\\(n=8\\\\) completed posts. Ranking three posts is just ranking noise with confidence.  \n• **Six Sigma & Sample Weighting:** Low-volume pipelines (like our B2B vs. B2C splits for ChangingRoom) are mathematically held down until they earn statistical confidence, preventing a single lucky spike from distorting our percentage overlook graph.  \n• **25% Exploration Allowance:** To keep the automated loop from getting greedy and converging on the past, a quarter of all entries are rotated into unproven micro-niche tags.\n\n**4. Hard Guardrails**  \nA 4-hour proximity cap prevents platform automation throttling. Furthermore, an automated verification step checks generated copy before publishing—if a line makes a superlative claim or promises a feature the app doesn't have, it is regenerated, not edited.\n\nWe are on Day 5 of a 28-day run. Right now, the system is actively flagging broad generic terms with a \"Drop\" status and rotating in hyper-specific variants.\n\nWe’ve published the full methodology, the scoring math, and the conditions under which our entire model would be proven wrong.\n\nRead the live field paper and follow the experiment log here: [pmdservices.uk](http://pmdservices.uk)\n\n\\#SoftwareEngineering #DataScience #GrowthEngineering #BuildInPublic #MarketingAnalytics",
+      "subreddit": "GrowthHacking",
+      "title": "# Hashtag Experiment",
+      "url": "https://www.reddit.com/r/GrowthHacking/comments/1y4fvka/hashtag_experiment/"
+    }
+  ]
+}

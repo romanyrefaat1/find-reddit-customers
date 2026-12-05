@@ -1,0 +1,68 @@
+{
+  "params": {
+    "subreddit": "leadgeneration",
+    "after": 1793880957,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url",
+    "before": 1794173706
+  },
+  "count": 12,
+  "sample": [
+    {
+      "author": "ystudio3d",
+      "created_utc": 1794161730,
+      "id": "1xr5023",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "LeadGeneration",
+      "title": "We audited 50 B2B companies that were actively hiring Engineers 30 days ago. Today 44% are closed, and 35% of the live ones hide on 'invisible' ATS boards.",
+      "url": "https://www.reddit.com/r/LeadGeneration/comments/1xr5023/we_audited_50_b2b_companies_that_were_actively/"
+    },
+    {
+      "author": "mrbodycatcher13",
+      "created_utc": 1794153124,
+      "id": "1xr1j50",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "Hello, I'm an agency owner. I've been the owner of this agency for 3 years now and worked on so many campaigns with amrican clients in CA NY NJ WV VA CT MA NH AZ \n\nMostly, my company is known for delivering high-quality leads, but lately I been facing a problem racism yes racism \n\nClients have been really rude towards my agents. One client told me you \"they get paid a fortune they should do better.\" he really has been paying the norm when it comes to money. Another one called a girl \"this monkey.\" I couldn't get it. I lost my shit I was really rude, and I felt like I should stop all sorts of connections with this company, and I did, and payroll was out of my pocket money \n\nSo I started looking for new clients, and some literally said \n\n\"You Muslims have no place in the Western world, let alone the solar industry go feed your camals.\" I'm from North Africa. That shit wasn't even accurate \n\nI don't understand it, and I don't like it, and I'm looking for solar clients who are actually decent and respectful and looking to make money not to feel better about themselves \n\n\\+ Most potential clients start talking, like when I tell them how much we charge per appointment that he can sell for even more money\n\nSo, if you are looking for a lead provider for long-term, let me know.",
+      "subreddit": "LeadGeneration",
+      "title": "Looking to be vendor (solar/real estate)",
+      "url": "https://www.reddit.com/r/LeadGeneration/comments/1xr1j50/looking_to_be_vendor_solarreal_estate/"
+    },
+    {
+      "author": "escapefromallreality",
+      "created_utc": 1794125376,
+      "id": "1xqtc9a",
+      "num_comments": 12,
+      "score": 4,
+      "selftext": "I'm considering leaving my job at an established lead generation company to start my own operation, and I'd appreciate some honest outside perspectives on the idea.\n\nI'm in the financial services lead generation space, and the business model I'm considering is built around one main selling point which is genuine exclusive leads.\n\nFrom what I've seen and heard in the industry, one of the biggest issues among lead buyers (plus what i’ve read on here) is how hard it is to find a reliable source of leads that are actually exclusive. Leads are advertised as exclusive but end up being sold to like 8 buyers. \n\nMy thinking is that there's an opportunity to build a business around doing the opposite of that. That i can build something around being transparent, reliable, and making sure that when a buyer pays for an exclusive lead, they're honestly the only buyer receiving it. Mostly because i need something that is straightforward operationally speaking and i don't have to spend oodles of time convincing someone i'm not screwing them over. I’m too lazy and scatter-brained for all of the stuff i’ve seen on the relationship end of things with the 'oh it’s exclusive' when it's really shared. If that makes sense. \n\nObviously, consent, TCPA compliance, and the other regulatory requirements would be taken seriously, but I see those as the baseline requirements for operating in this space, not necessarily the differentiator. The real selling point would be trust and exclusivity.\n\nMy question is: Is there a sustainable business opportunity in positioning yourself purely as a source of trulyy exclusive leads?\n\nIf this is such a common pain point, why aren’t more lead generation companies building their businesses around it? Is there a fundamental reason exclusive leads are difficult to scale profitably, whether that's acquisition costs, buyer demand, conversion rates, or something else I'm overlooking?\n\nI’m also conscious of the practical challenges. I’d be starting as a relatively small operation with a limited budget and would like to stay small but just enough that i have a personal life. I’d likely have to be quite selective about the buyers I work with, and my standards for what constitutes a good buyer are fairly high. I don’t want many, i am not aiming to become a huge business, i want just enough to have an operation that makes a truly liveable income and allows me time with my kids which is what is most important to me. \n\nI’m willing to put in the work and accept that building something from scratch comes with risks. However, I don’t want to confuse an attractive business idea with a viable one.\n\nFor anyone who has experience buying or selling leads in financial services:\n\n\\- Would you pay a premium for a supplier you could genuinely trust to deliver exclusive leads?  \n\\- Is exclusivity enough of a differentiator to build a sustainable business around?  \n\\- What are the biggest operational or financial challenges I'm likely underestimating?  \n\\- If this model is viable, why don't we see more companies successfully operating this way?\n\nI'd appreciate some criticism, especially from people who have been on either side of the lead generation business.",
+      "subreddit": "LeadGeneration",
+      "title": "Starting a business built around exclusivity. Viable or unrealistic?",
+      "url": "https://www.reddit.com/r/LeadGeneration/comments/1xqtc9a/starting_a_business_built_around_exclusivity/"
+    },
+    {
+      "author": "VoiiD-thymme",
+      "created_utc": 1794064235,
+      "id": "1xq8llj",
+      "num_comments": 33,
+      "score": 10,
+      "selftext": "Hey everyone,  \nI’m starting a small B2B software development business focused on building custom internal tools for SMEs. Think planning and scheduling systems, workflow automation, administrative tools, and basically anything that helps businesses reduce manual work and improve efficiency.  \nI’m currently figuring out the best way to find and approach potential clients.\n\nI’ve been considering LinkedIn outreach and personalized cold emails, mainly targeting business owners and operations managers. My main concern now is literally just booking meetings and calls\n\nFor those with experience in B2B sales or selling custom software:  \n\\- How would you go about finding companies that actually need these solutions?  \n\\- Would you prioritize LinkedIn, cold email, cold calling, or something else?  \n\\- What’s worked best for you when reaching out to businesses that might not even realize custom software could solve their problems?\n\nI’d appreciate any advice",
+      "subreddit": "LeadGeneration",
+      "title": "How would you find B2B clients for custom business software?",
+      "url": "https://www.reddit.com/r/LeadGeneration/comments/1xq8llj/how_would_you_find_b2b_clients_for_custom/"
+    },
+    {
+      "author": "ystudio3d",
+      "created_utc": 1794051772,
+      "id": "1xq4fm1",
+      "num_comments": 0,
+      "score": 1,
+      "selftext": "[removed]",
+      "subreddit": "LeadGeneration",
+      "title": "We benchmarked 1,000 B2B domains: 62% of data enrichment spend is wasted on empty rows and dead sites (and how we fixed it)",
+      "url": "https://www.reddit.com/r/LeadGeneration/comments/1xq4fm1/we_benchmarked_1000_b2b_domains_62_of_data/"
+    }
+  ]
+}

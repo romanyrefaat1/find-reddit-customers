@@ -1,0 +1,8 @@
+[2026-12-05T11:37:06.459673+00:00] run_started: {"url": "https://expandi.io"}
+[2026-12-05T11:37:06.461098+00:00] plan_generated: {"subreddits": 12, "search_queries": 10}
+[2026-12-05T11:39:07.274399+00:00] retrieval_completed: {"posts_fetched": 2228, "posts_valid": 1264, "comments_fetched": 0, "comments_valid": 0, "duplicates": 0, "filtered_out": 964}
+[2026-12-05T11:43:52.386041+00:00] pass1_started: {"eligible_count": 1250, "batches": 125}
+[2026-12-05T11:48:43.824371+00:00] pass1_completed: {"evaluated": 1250, "accepted": 122}
+[2026-12-05T11:48:43.825461+00:00] pass2_started: {"count": 122}
+[2026-12-05T11:56:02.899124+00:00] pass2_completed: {"evaluated": 122, "qualified": 50, "unverified": 3}
+[2026-12-05T11:56:03.112792+00:00] run_finished: {"status": "completed", "tiers": {"P1": 3, "P2": 7, "P3": 40}}

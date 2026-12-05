@@ -1,0 +1,67 @@
+{
+  "params": {
+    "subreddit": "smallbusiness",
+    "after": 1793878711,
+    "sort": "desc",
+    "limit": 100,
+    "fields": "id,title,selftext,subreddit,author,created_utc,score,num_comments,url"
+  },
+  "count": 100,
+  "sample": [
+    {
+      "author": "Fun-Beautiful5272",
+      "created_utc": 1796469799,
+      "id": "1ydfkt2",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "Idk if this is the right community for this question, but I want to understand how you get clients for your business never learned that in college when studying business. Is there any platforms you use etc. My goal is to have my own business, I have 1 new innovative idea which will benefit society greatly and other 2 are kinda just a side hustle and a medium side business idea. ",
+      "subreddit": "smallbusiness",
+      "title": "How do you guys get clients for your business and retain them?",
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1ydfkt2/how_do_you_guys_get_clients_for_your_business_and/"
+    },
+    {
+      "author": "smmrapidcom",
+      "created_utc": 1796469769,
+      "id": "1ydfki6",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "Every HR platform demo shows off ten modules we won't touch for two years, while basic permission controls and audit trails get glossed over. Sorting actual day-to-day usefulness from flashy slides takes work.\n\nI was browsing a [neutral platform comparison guide](https://statvix.com) the other day to see how core capabilities stack up across different business tools before booking any more vendor calls.\n\nWhen picking HR or people-ops tools, what's the one feature you always test first?",
+      "subreddit": "smallbusiness",
+      "title": "Evaluating HR and onboarding software without getting buried in feature bloat",
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1ydfki6/evaluating_hr_and_onboarding_software_without/"
+    },
+    {
+      "author": "smmrapidcom",
+      "created_utc": 1796469706,
+      "id": "1ydfjwz",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "Managing different tools for every client creates messy handoffs and extra training overhead. Standardizing on a tight core stack usually makes delivery smoother.\n\nI was looking through a [software comparison platform](https://statvix.com) to compare how different solutions fit repeatable agency workflows.\n\nDo you force clients onto your preferred tools, or adapt to whatever they already use?",
+      "subreddit": "smallbusiness",
+      "title": "Standardizing client reporting and ops tools across multiple accounts",
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1ydfjwz/standardizing_client_reporting_and_ops_tools/"
+    },
+    {
+      "author": "ahemahemgag",
+      "created_utc": 1796468980,
+      "id": "1ydfczx",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "Is cold out reach along with a parallel social media presence thing work ? \n\nWhat platforms feel more legit to get in touch with businesses ? \n\nI’ve got a site that explains all the work that we can do and the price but I have no previous work done , is that a deal breaker for businesses? \n\nWilling to provide more context without revealing exact usp info, I’m looking for tips on marketing a business like this along with actual client acquisition (the business part of business lol) thank you ",
+      "subreddit": "smallbusiness",
+      "title": "I’m thinking of starting a small remotely run b2b post production business",
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1ydfczx/im_thinking_of_starting_a_small_remotely_run_b2b/"
+    },
+    {
+      "author": "Haunting_Cherry_5321",
+      "created_utc": 1796468778,
+      "id": "1ydfb1i",
+      "num_comments": 1,
+      "score": 1,
+      "selftext": "Running a restaurant in Dallas is already expensive enough. Between rent, staff, ingredients, utilities and everything else, there's always something demanding your attention. One thing we honestly neglected for a long time was our website. We had an old website that looked like it hadn't been touched in years. The menu was difficult to find, it wasn't particularly mobile-friendly, and honestly, it didn't represent the restaurant we had worked so hard to build.\n\nMost people discover restaurants on Google or Instagram these days. When someone finds your restaurant and visits your website, you want them to feel confident enough to actually visit or place an order. Our old website wasn't doing that job.\n\nWe eventually decided to get it redesigned. The new version looks considerably more professional, works properly on mobile, makes the menu easier to access and gives visitors a much clearer idea of what we offer. We've also been paying more attention to how people move from discovering the restaurant to actually contacting us.\n\nI'm not going to throw around some ridiculous 300% sales growth figure, but having a website that actually represents the business has made a noticeable difference to how we present ourselves online.\n\nOne thing I wanted to mention: I came across the designer through a recommendation, and I was genuinely impressed with the work.\n\nI know a lot of small restaurant owners, cafes and other local businesses struggle with the same website problem.\n\nIf anyone around this subreddit is looking to get their business website redesigned, I can share the designer's contact details.\n\nJust thought I'd share in case it helps another small business owner.",
+      "subreddit": "smallbusiness",
+      "title": "Finally got our restaurant website redesigned, and I wish we'd done it sooner.",
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1ydfb1i/finally_got_our_restaurant_website_redesigned_and/"
+    }
+  ]
+}
